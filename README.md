@@ -7,12 +7,13 @@ An exam results tracker for Nat Salisbury's classes at St James School, Exeter (
   - **Class switcher**: everything below is for the chosen class.
   - **Overview**: every student against every exam set to the class, showing grade, marks, latest grade and change since the previous exam. Click a student to see their dashboard.
   - **Exam Results**: set up an exam with grade boundaries, upload its QLA (or leave the marks blank) and set it to one or more classes. You can also enter marks online, view results with red/amber/green colours and question pictures, use whiteboard view, and export a QLA in Nat's Marksheet / Pupils Report / Teacher Report format. **Students enter own marks** can be switched on or off for each exam in each class. Exams set to other classes are listed in the **Exam library**.
+  - **Sets of papers**: GCSE papers usually come in sets of 3. Make a set and add Paper 1, 2 and 3 to it. The set page shows each student's score on every paper, their running total, and the overall grade. Until every paper is sat, the grade is projected from the boundaries of the papers sat so far. The overall boundaries are the papers' boundaries added up, unless you enter the set's own in Set settings. The Overview adds a set total column.
   - **Students**: create accounts for the class, with printable login slips. You can also reset passwords, move students to another class, or remove them.
   - **Classes**: add, rename or delete classes.
   - **▶ View as student**: a read-only view of any student's dashboard.
 - **Students**:
   - **Dashboard**: estimated GCSE grade from the latest exam, recent exams, what to work on, and an exam tracker chart showing grade and marks.
-  - **My Exams**: results question by question with RAG colours and question pictures. When marks entry is open, students enter their own marks, which count straight away.
+  - **My Exams**: sets first, each with every paper's score, a running-total bar and the overall or projected grade. Then single papers. Each paper shows results question by question with RAG colours and question pictures. When marks entry is open, students enter their own marks, which count straight away.
 
 Each student belongs to one class. Saving marks for one class never changes another class's results.
 

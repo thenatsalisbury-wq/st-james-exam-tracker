@@ -54,7 +54,19 @@ async function studentExams(DB, username, classId) {
       LEFT JOIN exam_results r ON r.exam_id = e.id AND r.username = ?
       LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
-  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1 }));
+  const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
+  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null }));
+}
+// Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
+// so a student's running total can be shown out of the whole set even before they have sat every paper.
+async function setInfo(DB, ids) {
+  const out = {}; if (!ids.length) return out;
+  const q = ids.map(() => '?').join(',');
+  (await DB.prepare(`SELECT * FROM sets WHERE id IN (${q})`).bind(...ids).all()).results.forEach(s => out[s.id] = { id: s.id, name: s.name, tier: s.tier, count: s.papers, boundaries: JSON.parse(s.boundaries || '{}'), papers: [] });
+  (await DB.prepare(`SELECT id, set_id, paper, name, date, boundaries, questions FROM exams WHERE set_id IN (${q}) ORDER BY paper, id`).bind(...ids).all()).results.forEach(e => {
+    if (out[e.set_id]) out[e.set_id].papers.push({ id: e.id, paper: e.paper, name: e.name, date: e.date, boundaries: JSON.parse(e.boundaries), max: JSON.parse(e.questions).reduce((a, x) => a + (+x.max || 0), 0) });
+  });
+  return out;
 }
 const clsId = v => { const n = parseInt(v); return Number.isInteger(n) && n > 0 ? n : null; };
 
@@ -199,16 +211,19 @@ async function api(req, env, url) {
       const classes = {}, counts = {};
       ec.filter(x => x.exam_id === r.id).forEach(x => classes[x.class_id] = { selfEntry: x.self_entry === 1 });
       cnt.filter(x => x.exam_id === r.id).forEach(x => counts[x.class_id || 0] = x.n);
-      return { id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), meta: JSON.parse(r.meta || '{}'), classes, counts };
+      return { id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), meta: JSON.parse(r.meta || '{}'), classes, counts, setId: r.set_id || null, paper: r.paper || 0 };
     }));
   }
   if (p === '/api/t/exams' && m === 'POST') {
     const b = await body(req), name = String(b.name || '').trim().slice(0, 80);
     if (!name) return err('Give the exam a name');
-    const vals = [name, String(b.date || ''), String(b.tier || ''), JSON.stringify(b.boundaries || {}), JSON.stringify(b.questions || []), JSON.stringify(b.meta || {})];
+    let setId = clsId(b.setId);
+    if (setId && !(await DB.prepare('SELECT 1 FROM sets WHERE id = ?').bind(setId).first())) setId = null;
+    const paper = setId ? Math.max(1, Math.min(9, parseInt(b.paper) || 1)) : 0;
+    const vals = [name, String(b.date || ''), String(b.tier || ''), JSON.stringify(b.boundaries || {}), JSON.stringify(b.questions || []), JSON.stringify(b.meta || {}), setId, paper];
     let id = b.id;
-    if (id) await DB.prepare('UPDATE exams SET name = ?, date = ?, tier = ?, boundaries = ?, questions = ?, meta = ? WHERE id = ?').bind(...vals, id).run();
-    else id = (await DB.prepare('INSERT INTO exams (name, date, tier, boundaries, questions, meta) VALUES (?, ?, ?, ?, ?, ?)').bind(...vals).run()).meta.last_row_id;
+    if (id) await DB.prepare('UPDATE exams SET name = ?, date = ?, tier = ?, boundaries = ?, questions = ?, meta = ?, set_id = ?, paper = ? WHERE id = ?').bind(...vals, id).run();
+    else id = (await DB.prepare('INSERT INTO exams (name, date, tier, boundaries, questions, meta, set_id, paper) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(...vals).run()).meta.last_row_id;
     if (Array.isArray(b.classes)) {
       // Set the exam's classes; keep each class's marks-entry switch as it was.
       const want = [...new Set(b.classes.map(clsId).filter(Boolean))];
@@ -217,6 +232,21 @@ async function api(req, env, url) {
       await DB.batch(stmts);
     }
     return json({ id });
+  }
+  // Sets of papers (e.g. Paper 1, 2 and 3 of a GCSE mock series)
+  if (p === '/api/t/sets' && m === 'GET')
+    return json((await DB.prepare('SELECT * FROM sets ORDER BY id DESC').all()).results.map(s => ({ id: s.id, name: s.name, tier: s.tier, count: s.papers, boundaries: JSON.parse(s.boundaries || '{}') })));
+  if (p === '/api/t/sets' && m === 'POST') {
+    const b = await body(req), name = String(b.name || '').trim().slice(0, 80);
+    if (!name) return err('Give the set a name');
+    const vals = [name, String(b.tier || ''), JSON.stringify(b.boundaries || {}), Math.max(1, Math.min(9, parseInt(b.count) || 3))];
+    if (b.id) { await DB.prepare('UPDATE sets SET name = ?, tier = ?, boundaries = ?, papers = ? WHERE id = ?').bind(...vals, +b.id).run(); return json({ id: +b.id }); }
+    return json({ id: (await DB.prepare('INSERT INTO sets (name, tier, boundaries, papers) VALUES (?, ?, ?, ?)').bind(...vals).run()).meta.last_row_id });
+  }
+  if ((mm = p.match(/^\/api\/t\/sets\/(\d+)$/)) && m === 'DELETE') {
+    // The papers stay, as single papers.
+    await DB.batch([DB.prepare('UPDATE exams SET set_id = NULL, paper = 0 WHERE set_id = ?').bind(+mm[1]), DB.prepare('DELETE FROM sets WHERE id = ?').bind(+mm[1])]);
+    return json({ ok: true });
   }
   if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/classes\/(\d+)$/)) && m === 'PUT') {
     // Set an exam to a class, and/or switch students' own marks entry on or off for that class.

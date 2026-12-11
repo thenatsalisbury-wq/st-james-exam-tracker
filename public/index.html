@@ -65,6 +65,9 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
 #demoPick{display:none;margin:-4px 0 12px}#demoPick.show{display:flex}
 .libcard{opacity:.85;border-style:dashed}
+.setcard{border-left:4px solid var(--blue)}.pchip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#8a94a3}.pchip.on{background:#e3eefb;color:var(--blue)}
+.setbar{display:flex;gap:4px;margin-top:10px}.seg{position:relative;height:34px;background:#eef1f5;border-radius:6px;overflow:hidden}.segfill{height:100%}.segfill.ov3{background:#00b050}.segfill.ov2{background:#ffc000}.segfill.ov1{background:#ff6b6b}.seg span{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.setgrid th{vertical-align:bottom}.settot{background:#f3f8ff}
 .hidden{display:none}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
@@ -140,6 +143,50 @@ function doLogin(e){e.preventDefault();var u=$('lUser').value.trim().toLowerCase
 function examScore(e){var got=0,max=0;e.questions.forEach(function(q,k){max+=+q.max||0;got+=+e.marks[k]||0});return{got:got,max:max,pct:max?Math.round(100*got/max):0}}
 function gradeFor(e,got){var g=Object.keys(e.boundaries||{}).filter(function(k){return e.boundaries[k]!==''&&e.boundaries[k]!==null&&!isNaN(+e.boundaries[k])}).sort(function(a,b){return b-a});if(!g.length)return null;for(var i=0;i<g.length;i++)if(got>=+e.boundaries[g[i]])return g[i];return 'U'}
 function latestExam(){var l=EXAMS.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id});return l[l.length-1]}
+// ---- Sets of papers (e.g. Paper 1, 2 and 3): running totals and overall grades ----
+var GRADES=['9','8','7','6','5','4','3','2','1'];
+function okB(v){return v!==''&&v!==null&&v!==undefined&&!isNaN(+v)}
+function sumBounds(P){var b={};if(!P.length)return b;GRADES.forEach(function(g){if(P.every(function(p){return okB((p.boundaries||{})[g])}))b[g]=P.reduce(function(a,p){return a+ +p.boundaries[g]},0)});return b}
+// Overall boundaries: the set's own if any are entered, otherwise the papers' boundaries added up (once every paper is in).
+function setBounds(set){var b={},any=false,P=set.papers||[];Object.keys(set.boundaries||{}).forEach(function(k){if(okB(set.boundaries[k])){b[k]=+set.boundaries[k];any=true}});if(any)return b;
+ return P.length&&P.length>=(set.count||P.length)?sumBounds(P):{}}
+// set: {count, boundaries, papers:[{id,paper,max,boundaries}]}; scores: {examId: marks got}
+function setScore(set,scores){var P=(set.papers||[]).slice().sort(function(a,b){return a.paper-b.paper}),cnt=Math.max(set.count||0,P.length);
+ var sat=P.filter(function(p){return scores[p.id]!==undefined&&scores[p.id]!==null});
+ var got=sat.reduce(function(a,p){return a+scores[p.id]},0),soFar=sat.reduce(function(a,p){return a+p.max},0),known=P.reduce(function(a,p){return a+p.max},0);
+ var full=P.length?Math.round(known+(cnt-P.length)*known/P.length):0,done=cnt>0&&P.length>=cnt&&sat.length===P.length,g=null;
+ if(sat.length&&soFar){if(done)g=gradeFor({boundaries:setBounds(set)},got);
+  else{var bs=sumBounds(sat),B=setBounds(set);g=Object.keys(bs).length?gradeFor({boundaries:bs},got):Object.keys(B).length?gradeFor({boundaries:B},Math.round(got/soFar*full)):null}}
+ return{papers:P,count:cnt,sat:sat.length,got:got,soFar:soFar,full:full,done:done,grade:g,projected:!done&&g!==null,pct:soFar?Math.round(100*got/soFar):0}}
+function examMax(e){return e.questions.reduce(function(a,q){return a+(+q.max||0)},0)}
+function pctCls(p){return p>=.7?'ov3':p>=.4?'ov2':'ov1'}
+// One bar split into a segment per paper, each filled by the marks got on it.
+function setBar(ss,scores){var h='<div class="setbar">';for(var n=1;n<=ss.count;n++){var p=ss.papers.filter(function(x){return x.paper===n})[0],w=ss.full?100*(p?p.max:ss.full/ss.count)/ss.full:100/ss.count,s=p?scores[p.id]:undefined,has=s!==undefined&&s!==null;
+  h+='<div class="seg" style="width:'+w+'%"><div class="segfill '+(has?pctCls(s/p.max):'')+'" style="width:'+(has&&p.max?100*s/p.max:0)+'%"></div><span>P'+n+(has?' · '+s+'/'+p.max:' · not sat')+'</span></div>'}
+ return h+'</div>'}
+
+var SETSEL=null;
+function myScores(){var s={};EXAMS.forEach(function(e){s[e.id]=examScore(e).got});return s}
+function setCardHtml(set){var ss=setScore(set,myScores());
+ return '<div class="card topic setcard" data-set="'+set.id+'" style="cursor:pointer"><div style="flex:1"><div class="small" style="font-weight:700;color:var(--blue)">SET OF '+ss.count+' PAPERS</div><h3>'+esc(set.name)+'</h3><div class="stat">'+ss.sat+' of '+ss.count+' papers · running total '+ss.got+' / '+ss.soFar+'</div></div><div style="text-align:center"><div style="font-size:28px;font-weight:800">'+(ss.grade||'–')+'</div><div class="small">'+(ss.projected?'projected':'grade')+'</div></div></div>'}
+function renderMySet(){var any=ALLEX.filter(function(x){return x.setId===SETSEL&&x.set})[0];if(!any){SETSEL=null;return renderMock()}
+ var set=any.set,sc=myScores(),ss=setScore(set,sc),run=0;
+ var h='<button class="btn ghost" id="bSetBack" style="padding:6px 12px;margin-bottom:12px">← All my exams</button>';
+ h+='<div class="card gradeCard"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+esc(set.name)+'</strong><div class="small">'+(set.tier?set.tier+' · ':'')+(ss.done?'Overall grade from all '+ss.count+' papers':ss.grade?'Projected grade from '+ss.sat+' of '+ss.count+' papers':'Grade boundaries not set yet')+'</div><div style="font-size:22px;font-weight:800;margin-top:6px">'+ss.got+' / '+ss.soFar+' <span class="small" style="font-weight:400">running total ('+ss.pct+'%)</span></div>'+(ss.done?'':'<div class="small">Out of '+ss.full+' marks for the whole set</div>')+'</div></div>';
+ h+='<div class="card"><strong>Running total</strong>'+setBar(ss,sc)+'</div>';
+ h+='<div class="card" style="padding:4px 12px">';
+ for(var n=1;n<=ss.count;n++){var p=ss.papers.filter(function(x){return x.paper===n})[0],e=p&&ALLEX.filter(function(x){return x.id===p.id})[0];
+  h+='<div class="lrow"><div class="grow"><div style="font-weight:700">Paper '+n+(p?' · '+esc(p.name):'')+'</div>';
+  if(e&&e.marks){var s=examScore(e),g=gradeFor(e,s.got);run+=s.got;h+='<div class="small">'+(e.date?niceIso(e.date)+' · ':'')+s.got+' / '+s.max+' ('+s.pct+'%)'+(g?' · grade '+g:'')+' · running total '+run+'</div></div><button class="btn ghost" style="padding:6px 12px" data-e="'+e.id+'">View</button></div>'}
+  else if(e&&e.selfEntry&&!DEMO)h+='<div class="small">Your teacher has opened this paper for you to enter your marks.</div></div><button class="btn" style="padding:6px 12px" data-ent="'+e.id+'">Enter my marks</button></div>';
+  else h+='<div class="small">Not sat yet</div></div></div>'}
+ h+='</div>';
+ $('sMock').innerHTML=h;
+ $('bSetBack').onclick=function(){SETSEL=null;renderMock()};
+ $('sMock').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;renderMock();window.scrollTo(0,0)}});
+ $('sMock').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
+}
+
 function niceIso(d){if(!d)return '';var x=new Date(d.length<=10?d+'T12:00':d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 // ---- Student view (also used by the teacher's read-only "View as student") ----
 function goHome(tab){
@@ -149,11 +196,13 @@ function goHome(tab){
 function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===t)});
  ['dash','mock'].forEach(function(x){$('s'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(t==='dash')renderDash();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
-document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null}sTab(b.dataset.s)}});
+document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null;SETSEL=null}sTab(b.dataset.s)}});
 function renderDash(){
  var name=DEMO?DEMOU:USER.username;
  var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
- if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+ if(e&&e.set){var ss=setScore(e.set,myScores());
+  h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div></div></div>';}
+ else if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
   h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div></div></div>';}
  else h+='<div class="card gradeCard"><div class="gradeBig" style="color:#cfd6df">–</div><div><strong>Estimated GCSE grade</strong><div class="small">This will appear after your first exam.</div></div></div>';
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>My exams</strong>'+(EXAMS.length?'<button class="linkbtn" data-go="mock">See all</button>':'')+'</div>';
@@ -167,8 +216,9 @@ function renderDash(){
   h+='</div>'}
  $('sDash').innerHTML=h+'</div></div>'+trackerCard();
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
- $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;sTab(b.dataset.go)}});
- $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;sTab('mock');window.scrollTo(0,0)}});
+ $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go)}});
+ $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;SETSEL=null;sTab('mock');window.scrollTo(0,0)}});
+ $('sDash').querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=+b.dataset.set;sTab('mock');window.scrollTo(0,0)}});
 }
 
 // Exam tracker: two lines across mock exams — grade (left axis, 0–9) and marks (right axis, 0–max)
@@ -222,18 +272,21 @@ function weakTopics(e){var m={};e.questions.forEach(function(q,k){var t=q.topic|
  return Object.keys(m).map(function(k){var x=m[k];x.pct=x.max?x.got/x.max:1;return x}).filter(function(x){return x.max&&x.pct<1}).sort(function(a,b){return a.pct-b.pct||(b.max-b.got)-(a.max-a.got)})}
 function renderMock(){
  var h='';
+ if(MOCKSEL===null&&SETSEL!==null)return renderMySet();
  if(MOCKSEL===null){
   h+='<h2 style="margin:4px 0 12px">My Exams</h2>';
   ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).forEach(function(x){h+='<div class="card entcta"><div><strong>'+x.name+'</strong><div class="small">Your teacher has opened this exam for you to enter your marks.</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'});
   if(!EXAMS.length&&!ALLEX.some(function(x){return x.selfEntry}))h+='<div class="card" style="text-align:center;color:#5b6575">No exam results yet.</div>';
+  var seen={},sets=[],singles=[];EXAMS.slice().reverse().forEach(function(e){if(e.set){if(!seen[e.setId]){seen[e.setId]=1;sets.push(e.set)}}else singles.push(e)});
+  if(sets.length)h+='<div class="mockList">'+sets.map(setCardHtml).join('')+'</div>'+(singles.length?'<h3 style="margin:14px 0 8px">Single papers</h3>':'');
   h+='<div class="mockList">';
-  EXAMS.slice().reverse().forEach(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+  singles.forEach(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
    h+='<div class="card topic" data-e="'+e.id+'" style="cursor:pointer"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+sc.got+' / '+sc.max+' ('+sc.pct+'%)</div></div><div style="text-align:center"><div style="font-size:28px;font-weight:800">'+(g||'–')+'</div><div class="small">grade</div></div></div>'});
-  h+='</div>';$('sMock').innerHTML=h;$('sMock').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});$('sMock').querySelectorAll('[data-e]').forEach(function(c){c.onclick=function(){MOCKSEL=+c.dataset.e;renderMock();window.scrollTo(0,0)}});return;
+  h+='</div>';$('sMock').innerHTML=h;$('sMock').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});$('sMock').querySelectorAll('[data-e]').forEach(function(c){c.onclick=function(){MOCKSEL=+c.dataset.e;renderMock();window.scrollTo(0,0)}});$('sMock').querySelectorAll('[data-set]').forEach(function(c){c.onclick=function(){SETSEL=+c.dataset.set;renderMock();window.scrollTo(0,0)}});return;
  }
  var e=EXAMS.filter(function(x){return x.id===MOCKSEL})[0],sc=examScore(e),g=gradeFor(e,sc.got),w=weakTopics(e);
  if(!e._imgs){e._imgs=[];call('GET','/api/exams/'+e.id+'/images').then(function(L){e._imgs=L;if(L.length&&MOCKSEL===e.id)renderMock()}).catch(function(){});}
- h+='<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:12px"><button class="btn ghost" id="bMockBack" style="padding:6px 12px">← All my exams</button>'+(e.selfEntry&&!DEMO?'<button class="btn ghost" id="bEditMine" style="padding:6px 12px">✎ Edit my marks</button>':'')+'</div>';
+ h+='<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:12px"><button class="btn ghost" id="bMockBack" style="padding:6px 12px">'+(SETSEL!==null&&e.set?'← '+esc(e.set.name):'← All my exams')+'</button>'+(e.selfEntry&&!DEMO?'<button class="btn ghost" id="bEditMine" style="padding:6px 12px">✎ Edit my marks</button>':'')+'</div>';
  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>'+e.name+'</strong><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier||'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)</div></div></div>';
  h+='<div class="mgrid"><div class="card"><strong>What to work on</strong>';
  if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
@@ -258,63 +311,126 @@ function loadClasses(){return API.classes().then(function(L){CLASSES=L;var saved
  if(!CLASSES.some(function(c){return c.id===CLS}))CLS=CLASSES.some(function(c){return c.id===saved})?saved:(CLASSES[0]?CLASSES[0].id:null);drawClsBar()})}
 function drawClsBar(){var s=$('clsSel');s.innerHTML=CLASSES.length?CLASSES.map(function(c){return '<option value="'+c.id+'"'+(c.id===CLS?' selected':'')+'>'+esc(c.name)+'</option>'}).join(''):'<option>No classes yet</option>';s.disabled=!CLASSES.length;
  var c=CLASSES.filter(function(x){return x.id===CLS})[0];$('clsCount').textContent=c?c.students+' student'+(c.students===1?'':'s'):'';$('bDemo').disabled=!c}
-$('clsSel').onchange=function(){CLS=+this.value;saveCls();RESV=null;MKED=null;EXED=null;$('demoPick').classList.remove('show');drawClsBar();tTab(TT)};
+$('clsSel').onchange=function(){CLS=+this.value;saveCls();RESV=null;MKED=null;EXED=null;SETNEW=false;$('demoPick').classList.remove('show');drawClsBar();tTab(TT)};
 function goTeacher(){show('teacher');return loadClasses().then(function(){tTab(CLASSES.length?TT:'cls')})}
 function tTab(t){TT=t;document.querySelectorAll('#tTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
  ['over','exam','stu','cls'].forEach(function(x){$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(!CLS&&t!=='cls'){$('t'+t[0].toUpperCase()+t.slice(1)).innerHTML='<div class="card">Create your first class in the <b>Classes</b> tab to get started.</div>';return}
  if(t==='over')renderOverview();if(t==='exam')renderExams();if(t==='stu')renderStu();if(t==='cls')renderClasses()}
-document.querySelectorAll('#tTabs button').forEach(function(b){b.onclick=function(){RESV=null;MKED=null;EXED=null;tTab(b.dataset.t)}});
+document.querySelectorAll('#tTabs button').forEach(function(b){b.onclick=function(){RESV=null;MKED=null;EXED=null;SETV=null;SETNEW=false;tTab(b.dataset.t)}});
 $('bDemo').onclick=function(){var p=$('demoPick');if(p.classList.contains('show')){p.classList.remove('show');return}
  API.listStudents(CLS).then(function(S){if(!S.length){$('demoStu').innerHTML='<option>No students in this class yet</option>';$('bDemoGo').disabled=true}else{$('demoStu').innerHTML=S.map(function(s){return '<option>'+s.username+'</option>'}).join('');$('bDemoGo').disabled=false}p.classList.add('show')})};
 $('bDemoGo').onclick=function(){if($('demoStu').value)enterDemo($('demoStu').value)};
 function examsForClass(L){return L.filter(function(e){return e.classes[CLS]||e.counts[CLS]})}
 
 // Overview: every student in the class against every exam set to it.
-function renderOverview(){Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS)]).then(function(r){
+function renderOverview(){Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS),call('GET','/api/t/sets')]).then(function(r){
+ EXLIST=r[0];SETLIST=r[3];
  var X=examsForClass(r[0]).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id}),S=r[1].map(function(s){return s.username}),R=r[2];
- var h='<div class="card"><strong>'+esc(clsName())+' overview</strong><div class="small">Grade and marks for every exam set to this class. Click a student to see their dashboard.</div></div>';
+ var h='<div class="card"><strong>'+esc(clsName())+' overview</strong><div class="small">Grade and marks for every exam set to this class. Sets of papers end with a set total column. Click a student to see their dashboard.</div></div>';
  if(!S.length){$('tOver').innerHTML=h+'<div class="card">No students in this class yet. Add them in the <b>Students</b> tab.</div>';return}
  if(!X.length){$('tOver').innerHTML=h+'<div class="card">No exams set to this class yet. Add one in the <b>Exam Results</b> tab.</div>';return}
- var info=function(e,u){var m=(R[e.id]||{})[u];if(!m)return null;var got=m.reduce(function(a,b){return a+(+b||0)},0),max=e.questions.reduce(function(a,q){return a+(+q.max||0)},0);return{got:got,max:max,pct:max?got/max:0,g:gradeFor(e,got)}};
+ // Columns: single papers, and each set's papers followed by its set total.
+ var cols=[],placed={};X.forEach(function(e){var st=setOf(e);if(!st){cols.push({e:e});return}if(placed[st.id])return;placed[st.id]=1;
+  X.filter(function(x){return x.setId===st.id}).sort(function(a,b){return a.paper-b.paper}).forEach(function(x){cols.push({e:x,inSet:true})});cols.push({set:fullSet(st)})});
+ var got=function(e,u){var m=(R[e.id]||{})[u];return m?m.reduce(function(a,b){return a+(+b||0)},0):undefined};
  var gnum=function(g){return g===null||g===undefined?null:(g==='U'?0:+g)};
- h+='<div class="card grid" style="padding:4px"><table class="ovgrid"><tr><th>Student</th>'+X.map(function(e){return '<th title="'+esc(e.name)+'">'+esc(e.name.length>22?e.name.slice(0,21)+'…':e.name)+(e.date?'<br><span class="small">'+niceIso(e.date)+'</span>':'')+'</th>'}).join('')+'<th>Latest<br>grade</th><th>Change</th></tr>';
- var sums=X.map(function(){return{got:0,n:0,max:0}});
- S.forEach(function(u){var seen=[];h+='<tr><td><button class="stuname" data-u="'+u+'">'+u+'</button></td>'+X.map(function(e,i){var x=info(e,u);if(!x)return '<td><span class="ovc ov0">–</span></td>';sums[i].got+=x.got;sums[i].n++;sums[i].max=x.max;seen.push(x);
-   var c=x.pct>=.7?'ov3':x.pct>=.4?'ov2':'ov1';return '<td><span class="ovc '+c+'"><b>'+(x.g||'–')+'</b><span>'+x.got+'/'+x.max+'</span></span></td>'}).join('');
+ h+='<div class="card grid" style="padding:4px"><table class="ovgrid"><tr><th>Student</th>'+cols.map(function(c){if(c.set)return '<th class="settot">'+esc(c.set.name.length>20?c.set.name.slice(0,19)+'…':c.set.name)+'<br><span class="small">set total</span></th>';var e=c.e;return '<th title="'+esc(e.name)+'">'+(c.inSet?'Paper '+e.paper:esc(e.name.length>22?e.name.slice(0,21)+'…':e.name))+(e.date?'<br><span class="small">'+niceIso(e.date)+'</span>':'')+'</th>'}).join('')+'<th>Latest<br>grade</th><th>Change</th></tr>';
+ var sums=cols.map(function(){return{got:0,n:0,max:0,soFar:0}});
+ S.forEach(function(u){var seen=[];h+='<tr><td><button class="stuname" data-u="'+u+'">'+u+'</button></td>'+cols.map(function(c,i){
+   if(c.set){var sc={};c.set.papers.forEach(function(p){var v=got({id:p.id},u);if(v!==undefined)sc[p.id]=v});var ss=setScore(c.set,sc);if(!ss.sat)return '<td class="settot"><span class="ovc ov0">–</span></td>';
+    sums[i].got+=ss.got;sums[i].soFar+=ss.soFar;sums[i].n++;seen.push({g:ss.grade});return '<td class="settot"><span class="ovc '+pctCls(ss.got/ss.soFar)+'"><b>'+(ss.grade||'–')+(ss.projected?'<sup>*</sup>':'')+'</b><span>'+ss.got+'/'+ss.soFar+'</span></span></td>'}
+   var e=c.e,v=got(e,u),mx=examMax(e);if(v===undefined)return '<td><span class="ovc ov0">–</span></td>';var g=gradeFor(e,v);sums[i].got+=v;sums[i].n++;sums[i].max=mx;if(!c.inSet)seen.push({g:g});
+   return '<td><span class="ovc '+pctCls(mx?v/mx:0)+'"><b>'+(g||'–')+'</b><span>'+v+'/'+mx+'</span></span></td>'}).join('');
   var last=seen[seen.length-1],prev=seen[seen.length-2],ch='';
   if(last&&prev&&gnum(last.g)!==null&&gnum(prev.g)!==null){var d=gnum(last.g)-gnum(prev.g);ch=d>0?'<span class="up">▲ '+d+'</span>':d<0?'<span class="down">▼ '+(-d)+'</span>':'<span class="small">=</span>'}
   h+='<td class="mktot" style="font-size:18px">'+(last&&last.g?last.g:'–')+'</td><td>'+ch+'</td></tr>'});
- h+='<tr class="avgrow"><td>Class average</td>'+X.map(function(e,i){var s=sums[i];if(!s.n)return '<td>–</td>';var a=s.got/s.n;return '<td>'+a.toFixed(1)+'/'+s.max+'<br><span class="small">'+(gradeFor(e,Math.round(a))?'grade '+gradeFor(e,Math.round(a))+' · ':'')+s.n+' sat</span></td>'}).join('')+'<td></td><td></td></tr></table></div>';
- h+='<div class="key small"><span><i style="background:#e8f5e9"></i>70%+ of marks</span><span><i style="background:#fff3e0"></i>40–69%</span><span><i style="background:#ffebee"></i>under 40%</span></div>';
+ h+='<tr class="avgrow"><td>Class average</td>'+cols.map(function(c,i){var s=sums[i];if(!s.n)return '<td'+(c.set?' class="settot"':'')+'>–</td>';
+  if(c.set)return '<td class="settot">'+Math.round(100*s.got/s.soFar)+'%<br><span class="small">'+s.n+' sat</span></td>';
+  var a=s.got/s.n,g=gradeFor(c.e,Math.round(a));return '<td>'+a.toFixed(1)+'/'+s.max+'<br><span class="small">'+(g?'grade '+g+' · ':'')+s.n+' sat</span></td>'}).join('')+'<td></td><td></td></tr></table></div>';
+ h+='<div class="key small"><span><i style="background:#e8f5e9"></i>70%+ of marks</span><span><i style="background:#fff3e0"></i>40–69%</span><span><i style="background:#ffebee"></i>under 40%</span>'+(cols.some(function(c){return c.set})?'<span>* projected: not every paper in the set sat yet</span><span>Latest grade uses set totals and single papers</span>':'')+'</div>';
  $('tOver').innerHTML=h;
  $('tOver').querySelectorAll('.stuname').forEach(function(b){b.onclick=function(){enterDemo(b.dataset.u)}});
 })}
 
-// Exam Results: the exams set to the current class, plus the rest of the exam library.
-var EXLIST=[],EXED=null;
-function renderExams(){call('GET','/api/t/exams').then(function(L){EXLIST=L;if(RESV)return drawResults();if(MKED)return drawMarks();if(EXED)return drawExamEditor();
- var mine=L.filter(function(e){return e.classes[CLS]}),other=L.filter(function(e){return !e.classes[CLS]});
- var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>Exam Results · '+esc(clsName())+'</strong><div class="small">Set up an exam, upload its QLA or enter marks online, and each student sees their own results.</div></div><button class="btn" id="bNewEx">+ New exam</button></div></div>';
- if(!mine.length)h+='<div class="card small">No exams set to '+esc(clsName())+' yet. Add a new one, or set one from the exam library below.</div>';
- h+='<div class="cgrid">';
- mine.forEach(function(e){var n=e.counts[CLS]||0,se=e.classes[CLS].selfEntry,others=Object.keys(e.classes).filter(function(c){return +c!==CLS}).map(function(c){return clsName(+c)}).filter(Boolean);
-  h+='<div class="card topic"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions · '+n+' student'+(n===1?'':'s')+' with marks</div>'+(others.length?'<div class="small" style="margin-top:4px">Also set to: '+others.map(esc).join(', ')+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn" style="padding:6px 12px" data-vr="'+e.id+'">View results</button><button class="btn ghost" style="padding:6px 12px" data-ed="'+e.id+'">Edit</button><button class="btn ghost" style="padding:6px 12px" data-mk="'+e.id+'">Enter marks</button><label class="selfsw" title="Let students in this class enter their own marks"><span class="switch"><input type="checkbox" data-se="'+e.id+'"'+(se?' checked':'')+'><span></span></span><span class="small">Students enter own marks</span></label><button class="linkbtn" data-xp="'+e.id+'">⬇ Export QLA</button><button class="linkbtn" data-rm="'+e.id+'">Remove from class</button><button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button></div></div>'});
- h+='</div>';
- if(other.length){h+='<h3 style="margin:18px 0 8px">Exam library</h3><div class="small" style="margin:-4px 0 10px">Exams set to other classes. Set one to '+esc(clsName())+' to use it here.</div><div class="cgrid">';
-  other.forEach(function(e){var to=Object.keys(e.classes).map(function(c){return clsName(+c)}).filter(Boolean);h+='<div class="card topic libcard"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions'+(to.length?' · set to '+to.map(esc).join(', '):'')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn ghost" style="padding:6px 12px" data-add="'+e.id+'">+ Set to '+esc(clsName())+'</button>'+(to.length?'':'<button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button>')+'</div></div>'});
+// Exam Results: sets of papers and single papers set to the current class, plus the rest of the exam library.
+var EXLIST=[],SETLIST=[],EXED=null,SETV=null,SETNEW=false;
+function setPapers(set){return EXLIST.filter(function(e){return e.setId===set.id}).sort(function(a,b){return a.paper-b.paper||a.id-b.id}).map(function(e){return{id:e.id,paper:e.paper,name:e.name,date:e.date,max:examMax(e),boundaries:e.boundaries}})}
+function fullSet(set){return Object.assign({},set,{papers:setPapers(set)})}
+function setOf(e){return e.setId?SETLIST.filter(function(s){return s.id===e.setId})[0]:null}
+function exCard(e){var n=e.counts[CLS]||0,se=e.classes[CLS].selfEntry,others=Object.keys(e.classes).filter(function(c){return +c!==CLS}).map(function(c){return clsName(+c)}).filter(Boolean),st=setOf(e);
+ return '<div class="card topic"><div style="flex:1">'+(st?'<div class="small" style="font-weight:700;color:var(--blue)">PAPER '+e.paper+'</div>':'')+'<h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions · '+examMax(e)+' marks · '+n+' student'+(n===1?'':'s')+' with marks</div>'+(others.length?'<div class="small" style="margin-top:4px">Also set to: '+others.map(esc).join(', ')+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn" style="padding:6px 12px" data-vr="'+e.id+'">View results</button><button class="btn ghost" style="padding:6px 12px" data-ed="'+e.id+'">Edit</button><button class="btn ghost" style="padding:6px 12px" data-mk="'+e.id+'">Enter marks</button><label class="selfsw" title="Let students in this class enter their own marks"><span class="switch"><input type="checkbox" data-se="'+e.id+'"'+(se?' checked':'')+'><span></span></span><span class="small">Students enter own marks</span></label><button class="linkbtn" data-xp="'+e.id+'">⬇ Export QLA</button><button class="linkbtn" data-rm="'+e.id+'">Remove from class</button><button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button></div></div>'}
+function libCard(e){var to=Object.keys(e.classes).map(function(c){return clsName(+c)}).filter(Boolean),st=setOf(e);
+ return '<div class="card topic libcard"><div style="flex:1">'+(st?'<div class="small" style="font-weight:700;color:var(--blue)">PAPER '+e.paper+(SETV?'':' · '+esc(st.name))+'</div>':'')+'<h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions'+(to.length?' · set to '+to.map(esc).join(', '):' · not set to any class')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn ghost" style="padding:6px 12px" data-add="'+e.id+'">+ Set to '+esc(clsName())+'</button>'+(to.length?'':'<button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button>')+'</div></div>'}
+function bindExamCards(){var root=$('tExam'),find=function(id){return EXLIST.filter(function(x){return x.id===+id})[0]};
+ root.querySelectorAll('[data-vr]').forEach(function(b){b.onclick=function(){openResults(find(b.dataset.vr))}});
+ root.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.ed);EXED=JSON.parse(JSON.stringify(e));EXED.rows=null;EXED.existing=e.counts[CLS]||0;EXED.classIds=Object.keys(e.classes).map(Number);drawExamEditor()}});
+ root.querySelectorAll('[data-se]').forEach(function(c){c.onchange=function(){c.disabled=true;call('PUT','/api/t/exams/'+c.dataset.se+'/classes/'+CLS,{selfEntry:c.checked}).then(function(){c.disabled=false;var e=find(c.dataset.se);if(e)e.classes[CLS].selfEntry=c.checked}).catch(function(){c.checked=!c.checked;c.disabled=false})}});
+ root.querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){openMarks(find(b.dataset.mk))}});
+ root.querySelectorAll('[data-xp]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.xp);b.textContent='Preparing…';call('GET','/api/t/exams/'+e.id+'/results?cls='+CLS).then(function(R){return exportQLA(Object.assign({},e,{meta:Object.assign({},e.meta,{cls:clsName()})}),R)}).then(function(){b.textContent='⬇ Export QLA'}).catch(function(x){b.textContent='Export failed';console.error(x)})}});
+ root.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.rm);if(confirmBox('Remove '+e.name+' from '+clsName()+'? Students in this class who already have marks for it will still see their results.'))call('DELETE','/api/t/exams/'+e.id+'/classes/'+CLS).then(renderExams)}});
+ root.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){call('PUT','/api/t/exams/'+b.dataset.add+'/classes/'+CLS,{selfEntry:false}).then(renderExams)}});
+ root.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.del),n=Object.keys(e.counts).reduce(function(a,c){return a+e.counts[c]},0);if(confirmBox('Delete '+e.name+' for every class, with all '+n+' students’ results for it? This cannot be undone.'))call('DELETE','/api/t/exams/'+e.id).then(renderExams)}});
+ root.querySelectorAll('[data-newp]').forEach(function(b){b.onclick=function(){var st=SETLIST.filter(function(s){return s.id===SETV})[0],n=+b.dataset.newp;EXED={name:st.name+' Paper '+n,date:'',tier:st.tier||'Higher',boundaries:{},questions:[],rows:null,existing:0,meta:{},classIds:[CLS],setId:st.id,paper:n};drawExamEditor()}});
+}
+function renderExams(){Promise.all([call('GET','/api/t/exams'),call('GET','/api/t/sets')]).then(function(r){EXLIST=r[0];SETLIST=r[1];if(RESV)return drawResults();if(MKED)return drawMarks();if(EXED)return drawExamEditor();if(SETV)return drawSet();
+ var L=EXLIST,mine=L.filter(function(e){return e.classes[CLS]}),other=L.filter(function(e){return !e.classes[CLS]});
+ var mySets=SETLIST.filter(function(s){return mine.some(function(e){return e.setId===s.id})||!L.some(function(e){return e.setId===s.id})}),singles=mine.filter(function(e){return !setOf(e)});
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><strong>Exam Results · '+esc(clsName())+'</strong><div class="small">GCSE papers usually come in sets of 3: make a set, add each paper to it, and you and your students see each paper and the running total.</div></div><div style="display:flex;gap:6px"><button class="btn ghost" id="bNewSet">+ New set</button><button class="btn" id="bNewEx">+ New exam</button></div></div></div>';
+ if(SETNEW)h+='<div class="card" style="border:2px solid var(--blue)"><strong>New set of papers</strong><div class="row" style="margin-top:10px"><input type="text" id="nsName" placeholder="e.g. November Mocks 2026" style="flex:2"><select id="nsTier" style="flex:1"><option>Higher</option><option>Foundation</option></select><select id="nsCount" style="flex:0 0 120px"><option value="3" selected>3 papers</option><option value="2">2 papers</option><option value="4">4 papers</option><option value="1">1 paper</option></select></div><div class="nav" style="margin-top:4px"><span class="small bad" id="nsMsg"></span><div><button class="btn ghost" id="bNsCancel">Cancel</button> <button class="btn" id="bNsSave">Create set</button></div></div></div>';
+ if(!mine.length)h+='<div class="card small">No exams set to '+esc(clsName())+' yet. Add a new set or exam, or set one from the exam library below.</div>';
+ if(mySets.length){h+='<h3 style="margin:18px 0 8px">Sets of papers</h3><div class="cgrid">';
+  mySets.forEach(function(s){var fs=fullSet(s),cnt=Math.max(s.count,fs.papers.length),parts=[];for(var n=1;n<=cnt;n++){var p=fs.papers.filter(function(x){return x.paper===n})[0];parts.push('<span class="pchip'+(p?' on':'')+'">P'+n+(p?'':' –')+'</span>')}
+   h+='<div class="card topic setcard" data-sv="'+s.id+'" style="cursor:pointer"><div style="flex:1"><div class="small" style="font-weight:700;color:var(--blue)">SET OF '+cnt+' PAPERS</div><h3>'+esc(s.name)+'</h3><div class="stat">'+(s.tier?s.tier+' · ':'')+fs.papers.length+' of '+cnt+' papers added</div><div style="margin-top:6px">'+parts.join(' ')+'</div></div><button class="btn" style="padding:6px 12px">Open set</button></div>'});
   h+='</div>'}
- $('tExam').innerHTML=h;
- var find=function(id){return EXLIST.filter(function(x){return x.id===+id})[0]};
- $('tExam').querySelectorAll('[data-vr]').forEach(function(b){b.onclick=function(){openResults(find(b.dataset.vr))}});
- $('bNewEx').onclick=function(){EXED={name:'',date:'',tier:'Higher',boundaries:{},questions:[],rows:null,existing:0,meta:{},classIds:[CLS]};drawExamEditor()};
- $('tExam').querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.ed);EXED=JSON.parse(JSON.stringify(e));EXED.rows=null;EXED.existing=e.counts[CLS]||0;EXED.classIds=Object.keys(e.classes).map(Number);drawExamEditor()}});
- $('tExam').querySelectorAll('[data-se]').forEach(function(c){c.onchange=function(){c.disabled=true;call('PUT','/api/t/exams/'+c.dataset.se+'/classes/'+CLS,{selfEntry:c.checked}).then(function(){c.disabled=false}).catch(function(){c.checked=!c.checked;c.disabled=false})}});
- $('tExam').querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){openMarks(find(b.dataset.mk))}});
- $('tExam').querySelectorAll('[data-xp]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.xp);b.textContent='Preparing…';call('GET','/api/t/exams/'+e.id+'/results?cls='+CLS).then(function(R){return exportQLA(Object.assign({},e,{meta:Object.assign({},e.meta,{cls:clsName()})}),R)}).then(function(){b.textContent='⬇ Export QLA'}).catch(function(x){b.textContent='Export failed';console.error(x)})}});
- $('tExam').querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.rm);if(confirmBox('Remove '+e.name+' from '+clsName()+'? Students in this class who already have marks for it will still see their results.'))call('DELETE','/api/t/exams/'+e.id+'/classes/'+CLS).then(renderExams)}});
- $('tExam').querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){call('PUT','/api/t/exams/'+b.dataset.add+'/classes/'+CLS,{selfEntry:false}).then(renderExams)}});
- $('tExam').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.del),n=Object.keys(e.counts).reduce(function(a,c){return a+e.counts[c]},0);if(confirmBox('Delete '+e.name+' for every class, with all '+n+' students’ results for it? This cannot be undone.'))call('DELETE','/api/t/exams/'+e.id).then(renderExams)}});
+ if(singles.length){h+=(mySets.length?'<h3 style="margin:18px 0 8px">Single papers</h3>':'')+'<div class="cgrid">'+singles.map(exCard).join('')+'</div>'}
+ if(other.length){h+='<h3 style="margin:18px 0 8px">Exam library</h3><div class="small" style="margin:-4px 0 10px">Exams not set to '+esc(clsName())+'. Set one to this class to use it here.</div><div class="cgrid">'+other.map(libCard).join('')+'</div>'}
+ $('tExam').innerHTML=h;bindExamCards();
+ $('bNewEx').onclick=function(){EXED={name:'',date:'',tier:'Higher',boundaries:{},questions:[],rows:null,existing:0,meta:{},classIds:[CLS],setId:null,paper:1};drawExamEditor()};
+ $('bNewSet').onclick=function(){SETNEW=true;renderExams()};
+ if($('bNsCancel'))$('bNsCancel').onclick=function(){SETNEW=false;renderExams()};
+ if($('bNsSave'))$('bNsSave').onclick=function(){var n=$('nsName').value.trim();if(!n){$('nsMsg').textContent='Give the set a name';return}
+  call('POST','/api/t/sets',{name:n,tier:$('nsTier').value,count:+$('nsCount').value}).then(function(r){SETNEW=false;SETV=r.id;renderExams()}).catch(function(e){$('nsMsg').textContent=e.message})};
+ $('tExam').querySelectorAll('[data-sv]').forEach(function(c){c.onclick=function(){SETV=+c.dataset.sv;drawSet();window.scrollTo(0,0)}});
+})}
+
+// One set: every student's score on each paper, the running total and the overall (or projected) grade.
+function drawSet(){var set=SETLIST.filter(function(s){return s.id===SETV})[0];if(!set){SETV=null;return renderExams()}
+ var fs=fullSet(set),cnt=Math.max(set.count,fs.papers.length),EX=EXLIST.filter(function(e){return e.setId===set.id});
+ Promise.all([API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS)]).then(function(r){if(SETV!==set.id||RESV||MKED||EXED)return;
+ var S=r[0].map(function(s){return s.username}),R=r[1],byP={};fs.papers.forEach(function(p){byP[p.paper]=p});
+ var score=function(u){var s={};fs.papers.forEach(function(p){var m=(R[p.id]||{})[u];if(m)s[p.id]=m.reduce(function(a,b){return a+(+b||0)},0)});return s};
+ var h='<button class="btn ghost" id="bSetBack" style="padding:6px 12px;margin-bottom:12px">← All exams</button>';
+ h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><div class="small" style="font-weight:700;color:var(--blue)">SET OF '+cnt+' PAPERS</div><strong style="font-size:20px">'+esc(set.name)+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">'+(set.tier?set.tier+' · ':'')+fs.papers.length+' of '+cnt+' papers added · '+(Object.keys(set.boundaries||{}).some(function(k){return okB(set.boundaries[k])})?'overall grade boundaries set':'overall grade = paper boundaries added up')+'</div></div><button class="btn ghost" id="bSetCfg" style="padding:6px 12px">⚙ Set settings</button></div><div id="setCfg"></div></div>';
+ // breakdown table
+ h+='<div class="card grid" style="padding:4px"><table class="ovgrid setgrid"><tr><th>Student</th>';
+ for(var n=1;n<=cnt;n++){var p=byP[n];h+='<th>'+(p?'<button class="qbtn" data-vr="'+p.id+'">Paper '+n+'</button><br><span class="small">/'+p.max+'</span>':'Paper '+n+'<br><span class="small">not added</span>')+'</th>'}
+ h+='<th>Running total</th><th>Grade</th></tr>';
+ var col=[],tots={got:0,soFar:0,n:0};for(var n=1;n<=cnt;n++)col.push({got:0,n:0});
+ S.forEach(function(u){var sc=score(u),ss=setScore(fs,sc);h+='<tr><td><button class="stuname" data-u="'+u+'">'+u+'</button></td>';
+  for(var n=1;n<=cnt;n++){var p=byP[n],v=p?sc[p.id]:undefined;if(v===undefined){h+='<td><span class="ovc ov0">–</span></td>';continue}
+   var e=EX.filter(function(x){return x.id===p.id})[0],g=gradeFor(e,v);col[n-1].got+=v;col[n-1].n++;h+='<td><span class="ovc '+pctCls(v/p.max)+'"><b>'+v+'</b><span>'+(g?'grade '+g:Math.round(100*v/p.max)+'%')+'</span></span></td>'}
+  if(ss.sat){tots.got+=ss.got;tots.soFar+=ss.soFar;tots.n++}
+  h+='<td class="mktot">'+(ss.sat?ss.got+' / '+ss.soFar+'<br><span class="small" style="font-weight:400">'+ss.pct+'%'+(ss.done?'':' · '+ss.sat+' of '+ss.count)+'</span>':'–')+'</td><td class="mktot" style="font-size:20px">'+(ss.grade||'–')+(ss.projected?'<br><span class="small" style="font-weight:400">projected</span>':'')+'</td></tr>'});
+ h+='<tr class="avgrow"><td>Class average</td>';for(var n=1;n<=cnt;n++){var c=col[n-1],p=byP[n];h+='<td>'+(c.n?(c.got/c.n).toFixed(1)+' / '+p.max+'<br><span class="small">'+c.n+' sat</span>':'–')+'</td>'}
+ h+='<td>'+(tots.soFar?Math.round(100*tots.got/tots.soFar)+'%':'–')+'</td><td></td></tr></table></div>';
+ h+='<div class="small" style="margin:-4px 0 12px">Running total = marks on the papers sat so far. Until every paper is sat, the grade is projected from the boundaries of the papers sat so far. Click a paper to see its question-by-question results, or a student to see their dashboard.</div>';
+ // the papers
+ h+='<h3 style="margin:18px 0 8px">Papers</h3><div class="cgrid">';
+ for(var n=1;n<=cnt;n++){var e=EX.filter(function(x){return x.paper===n})[0];
+  if(e)h+=e.classes[CLS]?exCard(e):libCard(e);
+  else h+='<div class="card topic libcard"><div style="flex:1"><div class="small" style="font-weight:700;color:var(--blue)">PAPER '+n+'</div><h3>Not added yet</h3><div class="stat">Set it up when you have the paper or its QLA.</div></div><button class="btn" style="padding:6px 12px" data-newp="'+n+'">+ Add Paper '+n+'</button></div>'}
+ h+='</div>';
+ $('tExam').innerHTML=h;bindExamCards();
+ $('bSetBack').onclick=function(){SETV=null;renderExams()};
+ $('tExam').querySelectorAll('.stuname').forEach(function(b){b.onclick=function(){enterDemo(b.dataset.u)}});
+ $('bSetCfg').onclick=function(){var box=$('setCfg');if(box.innerHTML){box.innerHTML='';return}var sb=sumBounds(fs.papers);
+  box.innerHTML='<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div class="row"><div style="flex:2"><label class="small">Set name</label><br><input type="text" id="scName" value="'+esc(set.name)+'" style="width:100%"></div><div style="flex:1"><label class="small">Tier</label><br><select id="scTier" style="width:100%"><option'+(set.tier==='Higher'?' selected':'')+'>Higher</option><option'+(set.tier==='Foundation'?' selected':'')+'>Foundation</option></select></div><div style="flex:1"><label class="small">Papers</label><br><select id="scCount" style="width:100%">'+[1,2,3,4].map(function(k){return '<option value="'+k+'"'+(k===cnt?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div></div>'+
+  '<label class="small" style="display:block;margin-top:6px">Overall grade boundaries for the whole set (out of '+fs.papers.reduce(function(a,p){return a+p.max},0)+'). Leave blank to add up the papers’ boundaries (shown in grey).</label><div class="bgrid" id="scB">'+GRADES.map(function(g){var v=(set.boundaries||{})[g];return '<div><label>'+g+'</label><input type="text" inputmode="numeric" data-g="'+g+'" value="'+(okB(v)?v:'')+'" placeholder="'+(sb[g]!==undefined?sb[g]:'')+'"></div>'}).join('')+'</div>'+
+  '<div class="nav"><button class="linkbtn" style="color:var(--bad)" id="bScDel">Delete set (keeps the papers)</button><div><span class="small bad" id="scMsg"></span> <button class="btn" id="bScSave">Save</button></div></div></div>';
+  $('bScSave').onclick=function(){var b={};$('scB').querySelectorAll('input').forEach(function(i){if(okB(i.value.trim()))b[i.dataset.g]=+i.value.trim()});
+   call('POST','/api/t/sets',{id:set.id,name:$('scName').value.trim(),tier:$('scTier').value,count:+$('scCount').value,boundaries:b}).then(renderExams).catch(function(e){$('scMsg').textContent=e.message})};
+  $('bScDel').onclick=function(){if(confirmBox('Delete the set '+set.name+'? Its papers and results are kept, as single papers.'))call('DELETE','/api/t/sets/'+set.id).then(function(){SETV=null;renderExams()})}};
 })}
 
 // Classes tab
@@ -328,9 +444,10 @@ function renderClasses(){API.classes().then(function(L){CLASSES=L;drawClsBar();
 })}
 
 function drawExamEditor(){var E=EXED,G=['9','8','7','6','5','4','3','2','1'];
- var h='<button class="btn ghost" id="bExBack" style="padding:6px 12px;margin-bottom:12px">← All exams</button><div class="card"><strong>'+(E.id?'Edit exam':'New exam')+'</strong>';
+ var h='<button class="btn ghost" id="bExBack" style="padding:6px 12px;margin-bottom:12px">'+(SETV?'← Back to set':'← All exams')+'</button><div class="card"><strong>'+(E.id?'Edit exam':'New exam')+'</strong>';
  h+='<label class="small" style="display:block;margin-top:10px">Exam name</label><input type="text" id="exName" value="'+(E.name||'').replace(/"/g,'&quot;')+'" placeholder="e.g. November Mock Paper 1" style="width:100%">';
  h+='<div class="row" style="margin-top:10px"><div style="flex:1"><label class="small">Date sat</label><br><input type="date" id="exDate" value="'+(E.date||'')+'" style="font-size:15px;padding:6px;width:100%"></div><div style="flex:1"><label class="small">Tier</label><br><select id="exTier" style="width:100%"><option'+(E.tier==='Higher'?' selected':'')+'>Higher</option><option'+(E.tier==='Foundation'?' selected':'')+'>Foundation</option></select></div></div>';
+ h+='<div class="row" style="margin-top:4px"><div style="flex:2"><label class="small">Part of a set</label><br><select id="exSet" style="width:100%"><option value="">Not part of a set (single paper)</option>'+SETLIST.map(function(st){return '<option value="'+st.id+'"'+(E.setId===st.id?' selected':'')+'>'+esc(st.name)+'</option>'}).join('')+'<option value="new"'+(E.setId==='new'?' selected':'')+'>+ New set…</option></select>'+(E.setId==='new'?'<input type="text" id="exNewSet" placeholder="Set name, e.g. November Mocks 2026" value="'+esc(E.newSet||'')+'" style="width:100%;margin-top:6px">':'')+'</div><div style="flex:1"><label class="small">Paper</label><br><select id="exPaper" style="width:100%"'+(E.setId?'':' disabled')+'>'+[1,2,3,4].map(function(k){return '<option value="'+k+'"'+((E.paper||1)===k?' selected':'')+'>Paper '+k+'</option>'}).join('')+'</select></div></div>';
  h+='<label class="small" style="display:block;margin-top:6px">Set to classes</label><div class="clsChecks">'+CLASSES.map(function(c){return '<label><input type="checkbox" data-cc="'+c.id+'"'+(E.classIds.indexOf(c.id)>=0?' checked':'')+'> '+esc(c.name)+'</label>'}).join('')+'</div><label class="small" style="display:block;margin-top:10px">Grade boundaries (minimum mark for each grade; leave blank if not used)</label><div class="bgrid">'+G.map(function(g){return '<div><label>'+g+'</label><input type="text" inputmode="numeric" data-g="'+g+'" value="'+((E.boundaries||{})[g]!==undefined?E.boundaries[g]:'')+'"></div>'}).join('')+'</div></div>';
  h+='<div class="card"><strong>QLA</strong><div class="small" style="margin:4px 0 8px">'+(E.rows?E.rows.length+' students read from your file':E.existing?E.existing+' students already uploaded. Upload again to replace them.':'Upload your QLA workbook (.xlsx). Each student row needs a username (e.g. 11x07). Leave the marks blank to set the exam up and enter marks online.')+'</div><input type="file" id="exFile" accept=".xlsx,.xls,.csv"><div id="exMsg" class="small" style="margin-top:6px"></div></div>';
  if(E.questions.length){h+='<div class="card" style="padding:8px"><strong style="display:block;padding:6px 8px">Questions</strong><table><tr><th>Q</th><th>Max</th><th>Topic</th></tr>'+E.questions.map(function(q){return '<tr><td>'+q.q+'</td><td>'+q.max+'</td><td>'+(q.topic||'')+'</td></tr>'}).join('')+'</table></div>'}
@@ -341,9 +458,11 @@ function drawExamEditor(){var E=EXED,G=['9','8','7','6','5','4','3','2','1'];
  $('tExam').querySelectorAll('[data-cc]').forEach(function(c){c.onchange=function(){var id=+c.dataset.cc;E.classIds=E.classIds.filter(function(x){return x!==id});if(c.checked)E.classIds.push(id)}});
  $('exFile').onchange=function(){var f=this.files[0];if(!f)return;$('exMsg').textContent='Reading…';readQLA(f).then(function(r){keepForm();E.questions=r.questions;E.rows=r.rows.length?r.rows:null;E.meta=Object.assign(E.meta||{},r.meta);if(!E.name&&r.meta.paper)E.name=r.meta.paper;if(/1H|higher/i.test(r.meta.paper||''))E.tier='Higher';else if(/1F|foundation/i.test(r.meta.paper||''))E.tier='Foundation';var msg=[];if(!r.rows.length)msg.push('No marks in this file — the exam will be set up ready for you to enter marks online.');if(r.absent.length)msg.push('No marks entered (absent?): '+r.absent.join(', '));if(r.skipped.length)msg.push('Skipped rows without a username: '+r.skipped.slice(0,8).join(', ')+(r.skipped.length>8?'…':''));drawExamEditor();$('exMsg').innerHTML=msg.join('<br>')}).catch(function(e){$('exMsg').innerHTML='<span class="bad">'+e.message+'</span>'})};
  $('tExam').querySelectorAll('.bgrid input').forEach(function(i){i.onchange=function(){keepForm();drawExamEditor()}});
- $('bExSave').onclick=function(){keepForm();if(!E.name){$('exSaveMsg').textContent='Give the exam a name';return}if(!E.questions.length){$('exSaveMsg').textContent='Upload the QLA first';return}if(!E.classIds.length){$('exSaveMsg').textContent='Tick at least one class';return}
+ $('exSet').onchange=function(){keepForm();drawExamEditor()};
+ $('bExSave').onclick=function(){keepForm();if(!E.name){$('exSaveMsg').textContent='Give the exam a name';return}if(!E.questions.length){$('exSaveMsg').textContent='Upload the QLA first';return}if(!E.classIds.length){$('exSaveMsg').textContent='Tick at least one class';return}if(E.setId==='new'&&!E.newSet){$('exSaveMsg').textContent='Give the new set a name';return}
+  var clash=E.setId&&E.setId!=='new'&&EXLIST.filter(function(x){return x.setId===E.setId&&x.paper===E.paper&&x.id!==E.id})[0];if(clash){$('exSaveMsg').textContent='Paper '+E.paper+' of this set is already '+clash.name;return}
   $('bExSave').disabled=true;$('exSaveMsg').textContent='Saving…';
-  call('POST','/api/t/exams',{id:E.id,name:E.name,date:E.date,tier:E.tier,boundaries:E.boundaries,questions:E.questions,meta:E.meta||{},classes:E.classIds}).then(function(r){E.id=r.id;return E.rows&&E.rows.length?call('PUT','/api/t/exams/'+r.id+'/results',{rows:E.rows}):null}).then(function(){EXED=null;renderExams()}).catch(function(e){$('bExSave').disabled=false;$('exSaveMsg').innerHTML='<span class="bad">'+e.message+'</span>'})};
+  (E.setId==='new'?call('POST','/api/t/sets',{name:E.newSet,tier:E.tier,count:3}).then(function(r){E.setId=r.id;return r}):Promise.resolve()).then(function(){return call('POST','/api/t/exams',{id:E.id,name:E.name,date:E.date,tier:E.tier,boundaries:E.boundaries,questions:E.questions,meta:E.meta||{},classes:E.classIds,setId:E.setId||null,paper:E.paper||0})}).then(function(r){E.id=r.id;return E.rows&&E.rows.length?call('PUT','/api/t/exams/'+r.id+'/results',{rows:E.rows}):null}).then(function(){EXED=null;renderExams()}).catch(function(e){$('bExSave').disabled=false;$('exSaveMsg').innerHTML='<span class="bad">'+e.message+'</span>'})};
 }
 var RESV=null;
 function openResults(e){Promise.all([call('GET','/api/t/exams/'+e.id+'/results?who=1&cls='+CLS),call('GET','/api/t/exams/'+e.id+'/images').catch(function(){return []})]).then(function(r){RESV={exam:e,res:r[0].res,self:r[0].student||{},imgs:r[1],sel:null};drawResults();window.scrollTo(0,0)})}
@@ -352,7 +471,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function drawResults(){var V=RESV,e=V.exam,Q=e.questions,us=V.wb?V.order:Object.keys(V.res).sort(),tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
  var totals=us.map(function(u){return V.res[u].reduce(function(a,b){return a+(+b||0)},0)}),avg=totals.length?totals.reduce(function(a,b){return a+b},0)/totals.length:0;
  var gd={};us.forEach(function(u,i){var g=gradeFor(e,totals[i])||'–';gd[g]=(gd[g]||0)+1});
- var h='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn ghost" id="bResBack" style="padding:6px 12px">← All exams</button><div>'+(V.wb?'<button class="btn ghost" id="bWbShuf" style="padding:6px 12px">🔀 Shuffle again</button> <button class="btn" id="bWb" style="padding:6px 12px">✕ Exit whiteboard view</button>':'<button class="btn" id="bWb" style="padding:6px 12px">🖥 Whiteboard view</button>')+'</div></div>';
+ var h='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn ghost" id="bResBack" style="padding:6px 12px">'+(SETV?'← Back to set':'← All exams')+'</button><div>'+(V.wb?'<button class="btn ghost" id="bWbShuf" style="padding:6px 12px">🔀 Shuffle again</button> <button class="btn" id="bWb" style="padding:6px 12px">✕ Exit whiteboard view</button>':'<button class="btn" id="bWb" style="padding:6px 12px">🖥 Whiteboard view</button>')+'</div></div>';
  if(V.wb)h+='<div class="wbnote">Whiteboard view: names hidden and rows shuffled.</div>';
  h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong style="font-size:18px">'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+us.length+' students'+(Object.keys(V.self||{}).length&&!V.wb?' ('+Object.keys(V.self).length+' entered by students ✎)':'')+' · class average '+avg.toFixed(1)+' / '+tot+' ('+(tot?Math.round(100*avg/tot):0)+'%)</div></div><div class="small">'+Object.keys(gd).sort().reverse().map(function(g){return '<span class="mk" style="background:#eef1f5;margin:2px">Grade '+g+': '+gd[g]+'</span>'}).join(' ')+'</div></div>';
  h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px"><div class="small">Click a question number to see the question and how the class did. '+V.imgs.length+' of '+Q.length+' questions have pictures.</div><label class="btn ghost" style="padding:6px 12px;cursor:pointer'+(V.wb?';display:none':'')+'">Upload question pictures<input type="file" id="bulkImg" accept="image/*" multiple style="display:none"></label></div><div class="small" id="bulkMsg"></div></div>';
@@ -394,7 +513,7 @@ function openMarks(e){Promise.all([call('GET','/api/t/exams/'+e.id+'/results?cls
  Object.keys(R).forEach(function(u){if(S.indexOf(u)<0)S.push(u)});S.sort();
  MKED={exam:e,students:S,marks:{},dirty:false};S.forEach(function(u){MKED.marks[u]=R[u]?R[u].slice():e.questions.map(function(){return null})});drawMarks()})}
 function drawMarks(){var M=MKED,e=M.exam,Q=e.questions,tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
- var h='<button class="btn ghost" id="bMkBack" style="padding:6px 12px;margin-bottom:12px">← All exams</button><div class="card"><strong>'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">Type each student’s mark per question (Enter moves to the next box). Leave a row blank if they were absent. Saving here only changes this class. Green = full marks, amber = some marks, red = 0. A mark above the maximum gets a dashed outline and must be fixed before saving.</div></div>';
+ var h='<button class="btn ghost" id="bMkBack" style="padding:6px 12px;margin-bottom:12px">'+(SETV?'← Back to set':'← All exams')+'</button><div class="card"><strong>'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">Type each student’s mark per question (Enter moves to the next box). Leave a row blank if they were absent. Saving here only changes this class. Green = full marks, amber = some marks, red = 0. A mark above the maximum gets a dashed outline and must be fixed before saving.</div></div>';
  h+='<div class="card grid" style="padding:4px"><table class="mkgrid"><tr><th>Student</th>'+Q.map(function(q){return '<th title="'+(q.topic||'').replace(/"/g,'&quot;')+'">'+q.q+'<br><span class="small">/'+q.max+'</span></th>'}).join('')+'<th>Total<br><span class="small">/'+tot+'</span></th></tr>';
  M.students.forEach(function(u){var row=M.marks[u],t=row.reduce(function(a,b){return a+(+b||0)},0),any=row.some(function(x){return x!==null});
   h+='<tr><td>'+u+'</td>'+Q.map(function(q,k){var v=row[k];return '<td><input class="mkin '+ragCls(v,q.max)+'" data-u="'+u+'" data-k="'+k+'" inputmode="numeric" autocomplete="off" value="'+(v===null?'':v)+'"></td>'}).join('')+'<td class="mktot" data-t="'+u+'">'+(any?t:'–')+'</td></tr>'});
@@ -449,7 +568,7 @@ function buildQLA(e,R){
  return wb}
 function exportQLA(e,R){return loadExcelJS().then(function(){return buildQLA(e,R).xlsx.writeBuffer()}).then(function(buf){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=(e.name||'QLA').replace(/[^\w\- ]+/g,'').trim()+' QLA.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)})}
 function readBounds(){var b={};document.querySelectorAll('.bgrid input').forEach(function(i){var v=i.value.trim();if(v!==''&&!isNaN(+v))b[i.dataset.g]=+v});return b}
-function keepForm(){if(!$('exName'))return;EXED.name=$('exName').value.trim();EXED.date=$('exDate').value;EXED.tier=$('exTier').value;EXED.boundaries=readBounds()}
+function keepForm(){if(!$('exName'))return;EXED.name=$('exName').value.trim();EXED.date=$('exDate').value;EXED.tier=$('exTier').value;EXED.boundaries=readBounds();if($('exSet')){var v=$('exSet').value;EXED.setId=v==='new'?'new':(v?+v:null);EXED.paper=+$('exPaper').value||1;if($('exNewSet'))EXED.newSet=$('exNewSet').value.trim()}}
 function loadXLSX(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=ok;sc.onerror=function(){no(new Error('Could not load the spreadsheet reader. Check your connection.'))};document.head.appendChild(sc)})}
 var UNAME=/^(?=.*[a-z])(?=.*\d)[a-z0-9]{3,20}$/;
 // QLA reader. Layout: a header row with a "Username" cell; question labels to its right; rows labelled "Max" and "Topic"; one row per student.
