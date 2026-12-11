@@ -238,6 +238,35 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .ppkey table{border-collapse:collapse;width:100%;font-size:9.5pt;margin-top:3mm}.ppkey td,.ppkey th{border:1px solid #999;padding:1.2mm 2mm;text-align:left;vertical-align:top}
 .upgacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .upgacts .btn{padding:6px 12px;font-size:14px}
+
+.chlabel{font-weight:600;margin:6px 0 4px}.chrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chopt{border:2px solid #cfd6df;background:#fff;border-radius:10px;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer;min-width:56px;color:inherit}
+.chopt.sel{border-color:var(--blue);background:#e8f1fb}.chopt.ok{border-color:#00b050;background:#e8f5e9}.chopt.bad{border-color:#e53935;background:#ffebee}.chopt:disabled{cursor:default}
+.box.wide{width:180px}.unit.pre{margin-right:-2px}
+.pplines{margin-top:auto;display:flex;flex-direction:column;gap:1mm}.pplines .ppans{margin-top:0}
+.ppchoice{font-size:10pt;display:flex;flex-wrap:wrap;gap:3mm;align-items:center;padding-top:2mm}.ppbox{display:inline-block;width:3.5mm;height:3.5mm;border:1px solid #000;margin-right:1mm;vertical-align:-0.5mm}
+
+.settag{display:inline-block;background:#1565c0;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;letter-spacing:.3px;margin-bottom:4px;white-space:nowrap}
+.fixmore{background:#f6f9fd}
+.wonback{display:inline-block;margin-top:6px;background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:3px 10px;font-weight:700;font-size:13px}
+.uptick{display:inline-block;background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
+.uplist{margin-top:6px;display:flex;flex-direction:column;gap:6px}.uprow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.useg{display:inline-flex;border:1.5px solid #cfd6df;border-radius:8px;overflow:hidden;flex:0 0 auto}
+.useg button{border:0;background:#fff;padding:5px 10px;font-size:13px;font-weight:700;color:#5b6575;cursor:pointer}
+.useg button+button{border-left:1.5px solid #cfd6df}
+.useg button.on.off{background:#eceff3;color:#333}.useg button.on.on{background:#e8f1fb;color:#0d47a1}.useg button.on.set{background:#1565c0;color:#fff}
+
+.upgqn{white-space:nowrap}
+.upgrest{margin:6px 0 10px}.upgrest>summary{cursor:pointer;color:#5b6575;font-weight:700;font-size:14px;padding:10px 0}
+@media(max-width:600px){
+ .pdots{gap:3px!important}.pd{width:13px;height:7px}.pgap{width:4px}
+ .upgq{flex-wrap:wrap;padding-left:4px}.upgq>span:last-child{margin-left:auto}
+ .useg button{padding:5px 8px}
+}
+
+.upgpaper{display:block!important;cursor:pointer}.uphead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.uplist{margin-top:10px;border-top:1px solid #e8ecf1;padding-top:8px}.uprow{padding:3px 0}
+.upfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
 <div class="tabs hidden" id="userArea"><span id="who" style="margin-right:6px;font-size:14px;opacity:.85"></span><button id="bLogout">Log out</button></div></header>
@@ -371,7 +400,7 @@ function setCardHtml(set){var ss=setScore(set,myScores());
 function renderMySet(){var any=ALLEX.filter(function(x){return x.setId===SETSEL&&x.set})[0];if(!any){SETSEL=null;return renderMock()}
  var set=any.set,sc=myScores(),ss=setScore(set,sc),run=0;
  var h='<button class="btn ghost" id="bSetBack" style="padding:6px 12px;margin-bottom:12px">← All my exams</button>';
- h+='<div class="card gradeCard"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+esc(set.name)+'</strong><div class="small">'+(set.tier?set.tier+' · ':'')+(ss.done?'Overall grade from all '+ss.count+' papers':ss.grade?'Projected grade from '+ss.sat+' of '+ss.count+' papers':'Grade boundaries not set yet')+'</div><div style="font-size:22px;font-weight:800;margin-top:6px">'+ss.got+' / '+ss.soFar+' <span class="small" style="font-weight:400">running total ('+ss.pct+'%)</span></div>'+(ss.done?'':'<div class="small">Out of '+ss.full+' marks for the whole set</div>')+'</div></div>';
+ h+='<div class="card gradeCard"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+esc(set.name)+'</strong><div class="small">'+(set.tier?set.tier+' · ':'')+(ss.done?'Overall grade from all '+ss.count+' papers':ss.grade?'Projected grade from '+ss.sat+' of '+ss.count+' papers':'Grade boundaries not set yet')+'</div><div style="font-size:22px;font-weight:800;margin-top:6px">'+ss.got+' / '+ss.soFar+' <span class="small" style="font-weight:400">running total ('+ss.pct+'%)</span></div>'+(ss.done?'':'<div class="small">Out of '+ss.full+' marks for the whole set</div>')+wonLine(wonBackSet(any.setId))+'</div></div>';
  h+='<div class="card"><strong>Running total</strong>'+setBar(ss,sc)+'</div>';
  h+='<div class="card" style="padding:4px 12px">';
  for(var n=1;n<=ss.count;n++){var p=ss.papers.filter(function(x){return x.paper===n})[0],e=p&&ALLEX.filter(function(x){return x.id===p.id})[0];
@@ -396,15 +425,24 @@ function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(functio
  ['dash','mock','upg'].forEach(function(x){$('s'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(t==='dash')renderDash();if(t==='upg')renderUpg();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
 document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null;SETSEL=null}sTab(b.dataset.s)}});
-function fixCtas(){var h='';EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed||k<0||e.marks[k]>=+e.questions[k].max)return;
-  h+='<div class="card entcta fixcta"><div><strong>⬆ Upgrade Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. '+(f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
+// upgrades still to do: [{e,q,f}] — the ones set by the teacher first
+function todoUpgrades(){var L=[];EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed||k<0||e.marks[k]>=+e.questions[k].max)return;L.push({e:e,q:q,f:f})})});
+ return L.sort(function(a,b){return (b.f.set-a.f.set)||(b.f.started-a.f.started)})}
+function fixCtas(){var L=todoUpgrades(),set=L.filter(function(x){return x.f.set}),more=L.length-set.length,h='';
+ set.forEach(function(x){h+='<div class="card entcta fixcta"><div><div class="settag">Set by your teacher</div><strong>⬆ Upgrade Question '+esc(x.q)+'</strong><div class="small">'+esc(x.e.name)+' · '+esc(x.f.title)+'. '+(x.f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+x.e.id+'" data-fq="'+esc(x.q)+'">'+(x.f.started?'Carry on':'Start')+'</button></div>'});
+ if(more)h+='<div class="card entcta fixmore"><div><strong>⬆ '+more+' more upgrade'+(more===1?'':'s')+' you can do</strong><div class="small">'+(set.length?'Also available':'Ready for you')+' in the Upgrade tab.</div></div><button class="btn ghost" data-go="upg">See upgrades</button></div>';
+ return h}
+// marks won back by upgrading: for each upgraded question, the marks dropped in the exam
+function wonBack(e){var n=0;Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed&&k>=0&&e.marks)n+=Math.max(0,+e.questions[k].max-(+e.marks[k]||0))});return n}
+function wonBackSet(setId){return EXAMS.filter(function(x){return x.setId===setId}).reduce(function(a,x){return a+wonBack(x)},0)}
+function wonLine(n){return n?'<div class="wonback">⬆ '+n+' mark'+(n===1?'':'s')+' won back by upgrading</div>':''}
 function renderDash(){
  var name=DEMO?DEMOU:USER.username;
  var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+fixCtas()+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
  if(e&&e.set){var ss=setScore(e.set,myScores());
-  h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div></div></div>';}
+  h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div>'+wonLine(wonBackSet(e.setId))+'</div></div>';}
  else if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
-  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div></div></div>';}
+  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div>'+wonLine(wonBack(e))+'</div></div>';}
  else h+='<div class="card gradeCard"><div class="gradeBig" style="color:#cfd6df">–</div><div><strong>Estimated GCSE grade</strong><div class="small">This will appear after your first exam.</div></div></div>';
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>My exams</strong>'+(EXAMS.length?'<button class="linkbtn" data-go="mock">See all</button>':'')+'</div>';
  if(!EXAMS.length)h+='<div class="small" style="margin-top:8px">Your exam results will show here.</div>';
@@ -421,7 +459,7 @@ function renderDash(){
  $('sDash').querySelectorAll('[data-trk]').forEach(function(b){b.onclick=function(){TRKMODE=b.dataset.trk;try{localStorage.setItem('sj_trk',TRKMODE)}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(){openFix(+b.dataset.fix,b.dataset.fq)}});
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
- $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go)}});
+ $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go);window.scrollTo(0,0)}});
  $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;SETSEL=null;sTab('mock');window.scrollTo(0,0)}});
  $('sDash').querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=+b.dataset.set;sTab('mock');window.scrollTo(0,0)}});
 }
@@ -485,8 +523,10 @@ function drawEntry(){var E=ENTRY,e=E.exam,Q=e.questions,tot=Q.reduce(function(a,
   call('PUT','/api/exams/'+e.id+'/mymarks',{marks:E.marks.map(Number)}).then(function(){ENTRY=null;MOCKSEL=e.id;goHome('mock')}).catch(function(x){$('bEntSave').disabled=false;$('bEntSave').textContent='Submit my marks';$('entMsg').textContent=x.message})};
 }
 // "What to work on": tap a topic to see the question(s) it came from, with the student's mark.
-function wtRow(e,x,i){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';
- return '<div class="lrow wtrow" data-wt="'+i+'" data-ex="'+e.id+'" role="button" tabindex="0"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks · <span class="wtlink">Show question'+(x.n>1?'s':'')+' ▾</span></div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div><div class="wtbox" id="wt'+e.id+'_'+i+'"></div>'}
+function topicUp(e,topic){var qs=e.questions.map(function(q,k){return{q:q,k:k}}).filter(function(o){return (o.q.topic||'Other')===topic&&+e.marks[o.k]<+o.q.max}),f=e.fix||{};
+ return {n:qs.length,up:qs.filter(function(o){return f[o.q.q]&&f[o.q.q].fixed}).length}}
+function wtRow(e,x,i){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935',tu=topicUp(e,x.topic);
+ return '<div class="lrow wtrow" data-wt="'+i+'" data-ex="'+e.id+'" role="button" tabindex="0"><div class="grow"><div style="font-weight:600">'+x.topic+(tu.up?' <span class="uptick">⬆ '+(tu.up===tu.n?'Upgraded':tu.up+' of '+tu.n+' upgraded')+'</span>':'')+'</div><div class="small">'+x.got+' / '+x.max+' marks · <span class="wtlink">Show question'+(x.n>1?'s':'')+' ▾</span></div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div><div class="wtbox" id="wt'+e.id+'_'+i+'"></div>'}
 function wtQuestions(e,topic){var h='';e.questions.forEach(function(q,k){if((q.topic||'Other')!==topic)return;var m=e.marks[k],mx=+q.max||0,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1');
   var fx=(e.fix||{})[q.q];
   h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Question '+q.q+'</strong><span style="display:flex;gap:6px;align-items:center">'+(fx?(fx.fixed?'<span class="fixedtag">✓ Upgraded</span>':'<button class="fixbtn" data-fix="'+e.id+'" data-fq="'+esc(q.q)+'">⬆ '+(fx.started?'Carry on upgrading':'Upgrade this question')+'</button>'):'')+'<span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
@@ -513,13 +553,13 @@ function renderMock(){
  var e=EXAMS.filter(function(x){return x.id===MOCKSEL})[0],sc=examScore(e),g=gradeFor(e,sc.got),w=weakTopics(e);
  if(!e._imgs){e._imgs=[];call('GET','/api/exams/'+e.id+'/images').then(function(L){e._imgs=L;if(L.length&&MOCKSEL===e.id)renderMock()}).catch(function(){});}
  h+='<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:12px"><button class="btn ghost" id="bMockBack" style="padding:6px 12px">'+(SETSEL!==null&&e.set?'← '+esc(e.set.name):'← All my exams')+'</button>'+(e.selfEntry&&!DEMO?'<button class="btn ghost" id="bEditMine" style="padding:6px 12px">✎ Edit my marks</button>':'')+'</div>';
- h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>'+e.name+'</strong><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier||'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)</div></div></div>';
+ h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>'+e.name+'</strong><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier||'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)</div>'+wonLine(wonBack(e))+'</div></div>';
  h+='<div class="mgrid"><div class="card"><strong>What to work on</strong>';
  if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
  w.slice(0,6).forEach(function(x,i){h+=wtRow(e,x,i)});
  h+='</div><div class="card" style="padding:8px"><table><tr><th>Q</th><th>Topic</th><th style="text-align:right">Mark</th></tr>';
  if(e._imgs.length)h+='<tr><td colspan="3" class="small" style="padding:6px 8px">Tap a question number to see the question.</td></tr>';
- e.questions.forEach(function(q,k){var m=e.marks[k],mx=+q.max||0,v=m===null||m===undefined?'–':m,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1'),hasI=e._imgs.indexOf(q.q)>=0;h+='<tr><td>'+(hasI?'<button class="qbtn" data-qi="'+k+'">'+q.q+'</button>':q.q)+'</td><td>'+(q.topic||'')+'</td><td style="text-align:right"><span class="mk '+cls+'">'+v+' / '+mx+'</span></td></tr>'});
+ e.questions.forEach(function(q,k){var m=e.marks[k],mx=+q.max||0,v=m===null||m===undefined?'–':m,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1'),hasI=e._imgs.indexOf(q.q)>=0;var up=(e.fix||{})[q.q]&&e.fix[q.q].fixed;h+='<tr><td>'+(hasI?'<button class="qbtn" data-qi="'+k+'">'+q.q+'</button>':q.q)+'</td><td>'+(q.topic||'')+'</td><td style="text-align:right;white-space:nowrap"><span class="mk '+cls+'">'+v+' / '+mx+'</span>'+(up?' <span class="uptick" title="Upgraded: you got this exam question right">⬆ ✓</span>':'')+'</td></tr>'});
  h+='</table></div></div>';
  $('sMock').innerHTML=h;bindWt($('sMock'),EXAMS);$('bMockBack').onclick=function(){MOCKSEL=null;renderMock()};if($('bEditMine'))$('bEditMine').onclick=function(){openEntry(e.id)};
  $('sMock').querySelectorAll('[data-qi]').forEach(function(b){b.onclick=function(){var tr=b.closest('tr'),nx=tr.nextElementSibling;
@@ -662,7 +702,7 @@ function drawSet(){var set=SETLIST.filter(function(s){return s.id===SETV})[0];if
 // One question (or 3 at a time), tap / Space-free reveal, arrows, swipe, clicker keys, blank screen, pen with
 // colours, widths, rubber, undo and clear, squared paper, text and diagram size, visualiser camera.
 var PR={on:false,items:[],i:0,rev:{},three:false,single:0,pen:false,col:'#111',w:3.5,erase:false,stylus:true,store:{},cur:null,lastAt:0,lastType:'mouse',s:1,d:1,swipeAt:0,stream:null,cams:[],cam:0};
-function prAns(q){var p=q.parts[0],lb=p.label||'';return (/=\s*$/.test(lb)?lb+' ':'')+p.answer+(p.unit||'')}
+function prAns(q){return ansAll(q.parts)}
 function presentOpen(C,title){var sh=C.shadow;if(!sh){alert('No shadow questions have been written for this upgrade yet.');return}
  PR.items=sh.qs.map(function(q,k){var si=Math.floor(k/3);return {q:q.question,a:prAns(q),w:q.workedAnswer,label:'Set '+(si+1)+' of '+C.sets.length+' · '+C.sets[si]}})
   .concat([{q:sh.exam.question,a:prAns(sh.exam),w:sh.exam.workedAnswer,label:'Exam-style question'}]);
@@ -770,11 +810,14 @@ function prResetPos(){$('prCard').style.transform='';$('pr3').style.transform=''
 // ── PRINT: the 15 upgrade questions (5 sets of 3) and the exam question on 2 sides of A4 ──
 // which: 'main' (the questions students answer, with the real exam question) or 'shadow'. answers: add a 3rd side with answers.
 function printUpgrade(C,e,q,which,answers){var sh=which==='shadow',S=sh?C.shadow:C,qs=S.qs,ex=sh?C.shadow.exam:C.exam;
- var cell=function(x,k){var p=x.parts[0],lb=p.label||'';return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppt">'+x.question+'</div><div class="ppans">'+(lb?'<span>'+esc(lb.replace(/\s*=\s*$/,''))+(/=\s*$/.test(lb)?' =':'')+'</span>':'')+'<span class="ppline"></span>'+(p.unit?'<span>'+esc(p.unit)+'</span>':'')+'</div></div>'};
+ var line=function(p){var lb=p.label||'',ty=p.type||'num';if(ty==='choice')return '<div class="ppchoice">'+(lb?'<span>'+lb+'</span>':'')+p.options.map(function(o){return '<span><span class="ppbox"></span>'+o+'</span>'}).join(' ')+'</div>';
+  return '<div class="ppans">'+(lb?'<span>'+lb+'</span>':'')+(ty==='money'?'<span>£</span>':'')+'<span class="ppline"></span>'+(p.unit&&ty!=='money'?'<span>'+p.unit+'</span>':'')+'</div>'};
+ var lines=function(ps){return '<div class="pplines">'+ps.map(line).join('')+'</div>'};
+ var cell=function(x,k){return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppt">'+x.question+'</div>'+lines(x.parts)+'</div>'};
  var set=function(si){return '<div class="ppset"><div class="ppsh"><b>Set '+(si+1)+'</b> · '+esc(C.sets[si])+'</div><div class="ppgrid">'+qs.slice(si*3,si*3+3).map(function(x,j){return cell(x,si*3+j)}).join('')+'</div></div>'};
  var head='<div class="pphead"><div><div class="ppk">'+(sh?'Practice questions':'Upgrade')+' · '+esc(e.name)+(sh?'':' · Question '+esc(q))+'</div><div class="pptitle">'+esc(C.title)+'</div></div><div class="ppname">Name <span></span><br>Class <span></span></div></div>';
- var exP=ex.parts[0],exQ=sh?'<div class="ppt">'+ex.question+'</div>':'<img class="ppimg" src="/api/t/exams/'+e.id+'/img?q='+encodeURIComponent(q)+'" alt="Exam question">';
- var exam='<div class="ppset ppexam"><div class="ppsh"><b>'+(sh?'Exam-style question':'Exam question')+'</b> · now try the exam question'+(sh?'':' again')+' ('+ex.marks+' marks)</div><div class="ppq">'+exQ+''+(sh?'<div class="ppans" style="margin-top:auto"><span>'+esc(exP.label||'Answer')+'</span><span class="ppline"></span>'+(exP.unit?'<span>'+esc(exP.unit)+'</span>':'')+'</div>':'')+'</div></div>';
+ var exQ=sh?'<div class="ppt">'+ex.question+'</div>':'<img class="ppimg" src="/api/t/exams/'+e.id+'/img?q='+encodeURIComponent(q)+'" alt="Exam question">';
+ var exam='<div class="ppset ppexam"><div class="ppsh"><b>'+(sh?'Exam-style question':'Exam question')+'</b> · now try the exam question'+(sh?'':' again')+' ('+ex.marks+' marks)</div><div class="ppq">'+exQ+''+(sh?lines(ex.parts):'')+'</div></div>';
  var h='<div class="pppage">'+head+set(0)+set(1)+set(2)+'</div><div class="pppage">'+set(3)+set(4)+exam+'</div>';
  if(answers){h+='<div class="pppage ppkey">'+head.replace('Name <span></span><br>Class <span></span>','<b>Answers</b>')+'<table><tr><th>Q</th><th>Set</th><th>Answer</th><th>Working</th></tr>'+qs.map(function(x,k){return '<tr><td>'+(k+1)+'</td><td>'+(Math.floor(k/3)+1)+'</td><td><b>'+esc(prAns(x))+'</b></td><td>'+x.workedAnswer+'</td></tr>'}).join('')+
   '<tr><td>★</td><td>Exam</td><td><b>'+esc(prAns(ex))+'</b></td><td>'+ex.workedAnswer+'</td></tr></table></div>'}
@@ -787,6 +830,11 @@ window.addEventListener('afterprint',function(){document.body.classList.remove('
 var UPGV=null,UPGOPEN={},UPGPANEL=null,UPGTIMER=null;
 function fmtT(s){s=Math.round(s||0);if(!s)return '–';var m=Math.floor(s/60),x=s%60;return m?m+'m '+(x<10?'0':'')+x+'s':x+'s'}
 function prTime(d){if(!d)return 0;var t=0;(d.res||[]).forEach(function(r){if(r)t+=r.t||0});if(d.cur)t+=d.cur.t||0;if(d.ex)t+=d.ex.t||0;return t}
+var USTATE={off:'Off',on:'Available',set:'Set'};
+function segHtml(examId,q,st){return '<span class="useg" data-ust="'+examId+'|'+esc(q)+'">'+['off','on','set'].map(function(v){return '<button type="button" data-v="'+v+'" class="'+(st===v?'on '+v:'')+'">'+USTATE[v]+'</button>'}).join('')+'</span>'}
+function bindSeg(root){root.querySelectorAll('.useg').forEach(function(g){g.onclick=function(ev){ev.stopPropagation()};g.querySelectorAll('button').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var p=g.dataset.ust.split('|'),v=b.dataset.v,was=g.querySelector('.on');
+  g.querySelectorAll('button').forEach(function(x){x.className=x===b?'on '+v:''});
+  call('PUT','/api/t/upgrades/'+p[0]+'/'+CLS,{q:p.slice(1).join('|'),state:v}).catch(function(){g.querySelectorAll('button').forEach(function(x){x.className=x===was?was.className:''})})}})})}
 function upgStatus(u,pr,mk,mx){var d=pr&&pr.data;
  if(pr&&pr.fixed)return{t:'✓ Upgraded',c:'up3',o:3};
  if(!pr)return mk===undefined||mk===null?{t:'Didn’t sit',c:'up0',o:6}:+mk>=mx?{t:'Full marks',c:'up0',o:5}:{t:'Not started',c:'up1',o:4};
@@ -804,14 +852,15 @@ function renderUpgrades(){clearTimeout(UPGTIMER);if(UPGV)return drawUpgPaper();
   U.forEach(function(u){var qi=e.questions.findIndex(function(q){return q.q===u.q}),mx=qi<0?0:+e.questions[qi].max;
    S.forEach(function(st){var m=(RES[e.id]||{})[st],mk=m?m[qi]:undefined,pr=F.progress.filter(function(x){return x.username===st&&x.exam_id===e.id&&x.q===u.q})[0];
     if(mk!==undefined&&mk!==null&&+mk<mx)need++;if(pr&&pr.fixed)up++;else if(pr)prog++})});
-  h+='<div class="card topic upgpaper'+(U.length?'':' libcard')+'" data-up="'+e.id+'"><div style="flex:1">'+(e.setId?'<div class="small" style="font-weight:700;color:var(--blue)">PAPER '+e.paper+'</div>':'')+'<h3>'+esc(e.name)+'</h3>'+
-   (U.length?'<div class="stat">'+U.length+' upgrade'+(U.length===1?'':'s')+' ready: '+U.map(function(u){return 'Q'+esc(u.q)}).join(', ')+'</div><div class="upsum" style="margin-top:8px"><span><b>'+need+'</b>need it</span><span class="up2"><b>'+prog+'</b>in progress</span><span class="up3"><b>'+up+'</b>upgraded</span></div>':'<div class="stat">No upgrades written for this paper yet</div>')+
-   '</div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><label class="selfsw" data-stop="1"><span class="switch"><input type="checkbox" data-uon="'+e.id+'"'+(on?' checked':'')+'><span></span></span><span class="small">Upgrades '+(on?'on':'off')+'</span></label>'+(U.length?'<button class="btn" style="padding:6px 12px">Open live view</button>':'')+'</div></div>'});
+  h+='<div class="card upgpaper'+(U.length?'':' libcard')+'" data-up="'+e.id+'"><div class="uphead"><div style="flex:1;min-width:0">'+(e.setId?'<div class="small" style="font-weight:700;color:var(--blue)">PAPER '+e.paper+'</div>':'')+'<h3 style="margin:2px 0 0">'+esc(e.name)+'</h3></div>'+
+   '<label class="selfsw" data-stop="1" title="Switch every upgrade on this paper on or off"><span class="switch"><input type="checkbox" data-uon="'+e.id+'"'+(on?' checked':'')+'><span></span></span><span class="small">Upgrades '+(on?'on':'off')+'</span></label></div>'+
+   (U.length?'<div class="uplist">'+U.map(function(u){return '<div class="uprow"><span><b>Q'+esc(u.q)+'</b> · '+esc(u.title)+'</span>'+segHtml(e.id,u.q,u.state)+'</div>'}).join('')+'</div><div class="upfoot"><div class="upsum"><span><b>'+need+'</b>need it</span><span class="up2"><b>'+prog+'</b>in progress</span><span class="up3"><b>'+up+'</b>upgraded</span></div><button class="btn" style="padding:6px 12px">Open live view →</button></div>':'<div class="stat" style="margin-top:8px">No upgrades written for this paper yet</div>')+'</div>'});
  h+='</div>';
  $('tUpg').innerHTML=h;
  $('tUpg').querySelectorAll('[data-uon]').forEach(function(c){c.onclick=function(ev){ev.stopPropagation()};c.onchange=function(){var lb=c.closest('label').querySelector('.small');c.disabled=true;
   call('PUT','/api/t/exams/'+c.dataset.uon+'/upgrades/'+CLS,{on:c.checked}).then(function(){c.disabled=false;lb.textContent='Upgrades '+(c.checked?'on':'off')}).catch(function(){c.checked=!c.checked;c.disabled=false})}});
  $('tUpg').querySelectorAll('[data-stop]').forEach(function(l){l.onclick=function(ev){ev.stopPropagation()}});
+ bindSeg($('tUpg'));
  $('tUpg').querySelectorAll('.upgpaper:not(.libcard)').forEach(function(c){c.onclick=function(){UPGV=+c.dataset.up;UPGOPEN={};UPGPANEL=null;drawUpgPaper();window.scrollTo(0,0)}});
 })}
 // One paper: a dropdown per upgrade (topic) with a live grid of students x practice questions.
@@ -832,6 +881,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   var open=UPGOPEN[key]!==false;   // open by default
   h+='<details class="card upgdet" data-key="'+key+'"'+(open?' open':'')+'><summary><span><b>Question '+esc(u.q)+' · '+esc(u.title)+'</b><span class="small"> · '+C.sets.length+' sets of 3, then the exam question</span></span><span class="upsum"><span><b>'+cnt.need+'</b>need it</span><span class="up2"><b>'+cnt.prog+'</b>in progress</span><span class="up3"><b>'+cnt.up+'</b>upgraded</span></span></summary>';
   // grid header: set groups, then question numbers (click a number to see the whole class on it)
+  h+='<div class="upgacts"><span class="small" style="font-weight:700">For '+esc(clsName())+':</span>'+segHtml(id,u.q,u.state)+'<span class="small ustxt">'+({off:'Students can’t see this upgrade',on:'Students can choose this upgrade',set:'Set: shown first to students as “Set by your teacher”'})[u.state]+'</span></div>';
   h+='<div class="upgacts"><button class="btn" data-pres="'+key+'">▶ Present shadow questions</button><button class="btn ghost" data-print="'+key+'|main">🖨 Print upgrade questions</button><button class="btn ghost" data-print="'+key+'|shadow">🖨 Print shadow questions</button><label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-anskey="'+key+'"> add an answers page</label></div>';
   h+='<div class="grid mkscroll" style="margin-top:10px"><table class="lqla"><tr><th rowspan="2">Student</th>'+C.sets.map(function(sn,si){return '<th colspan="3" class="lset'+(si%2?' alt':'')+'" title="'+esc(sn)+'">Set '+(si+1)+'<br><span>'+esc(sn)+'</span></th>'}).join('')+'<th rowspan="2" class="lset">Exam<br>question</th><th rowspan="2">Status</th><th rowspan="2">Time</th></tr><tr>'+
    C.qs.map(function(q,k){return '<th class="'+(Math.floor(k/3)%2?'alt':'')+'"><button class="qbtn" data-col="'+key+'|'+k+'">'+(k+1)+'</button></th>'}).join('')+'</tr>';
@@ -856,18 +906,19 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
  var findU=function(key){return U.filter(function(u){return id+'_'+u.q===key})[0]};
  var showPanel=function(){if(!UPGPANEL)return;var u=findU(UPGPANEL.key),box=$('lp_'+UPGPANEL.key);if(!u||!box)return;var C=u.content;
   var qOf=function(k){return k==='ex'?{question:'<div class="qimg exq"><img src="/api/t/exams/'+id+'/img?q='+encodeURIComponent(u.q)+'" alt="Exam question"></div>',parts:C.exam.parts,workedAnswer:C.exam.workedAnswer}:C.qs[k]};
-  var attHtml=function(q,att,ok){return (att&&att.length?att.map(function(a,j){var r=markPart(q.parts[0],a);return '<span class="latt '+(r?'ok':'bad')+'">'+(r?'✓ ':'✗ ')+esc(a||'(blank)')+(q.parts[0].unit&&a?q.parts[0].unit:'')+'</span>'}).join(''):'<span class="small">No answers yet</span>')};
+  var attHtml=function(q,att){return (att&&att.length?att.map(function(a){var r=attOk(q,a);return '<span class="latt '+(r?'ok':'bad')+'">'+(r?'✓ ':'✗ ')+esc(attShow(q,a))+'</span>'}).join(''):'<span class="small">No answers yet</span>')};
   var h2='';
   if(UPGPANEL.type==='cell'){var pr=F.progress.filter(function(x){return x.username===UPGPANEL.u&&x.q===u.q})[0],d=(pr&&pr.data)||{},k=UPGPANEL.k,q=qOf(k),rr,att,t,label;
    if(k==='ex'){rr=d.ex||{};att=rr.att;t=rr.t;label='Exam question'}else{rr=(d.res||[])[k];if(!rr&&d.cur&&d.cur.i===k)rr={att:d.cur.att,t:d.cur.t,live:true};rr=rr||{};att=rr.att;t=rr.t;label='Set '+(Math.floor(k/3)+1)+', question '+(k%3+1)+' (question '+(k+1)+' of '+C.qs.length+')'}
-   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · '+label+'</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'</div><div><div class="small">Correct answer</div><div class="lans">'+fmtAns(q.parts[0])+'</div><div class="small" style="margin-top:10px">'+(rr.live?'Answers so far (on it now)':'Their answers, in order')+'</div><div>'+attHtml(q,att)+'</div><div class="small" style="margin-top:10px">Time spent</div><div class="lans" style="font-size:20px">'+fmtT(t)+'</div>'+(k!=='ex'&&rr.ok===false?'<div class="small" style="color:var(--bad);margin-top:6px">Ran out of tries — shown the answer and mark scheme.</div>':'')+(k==='ex'&&pr&&pr.fixed?'<div class="small" style="color:var(--ok);margin-top:6px">Upgraded ✓</div>':'')+'</div></div>';
+   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · '+label+'</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'</div><div><div class="small">Correct answer</div><div class="lans">'+ansAll(q.parts)+'</div><div class="small" style="margin-top:10px">'+(rr.live?'Answers so far (on it now)':'Their answers, in order')+'</div><div>'+attHtml(q,att)+'</div><div class="small" style="margin-top:10px">Time spent</div><div class="lans" style="font-size:20px">'+fmtT(t)+'</div>'+(k!=='ex'&&rr.ok===false?'<div class="small" style="color:var(--bad);margin-top:6px">Ran out of tries — shown the answer and mark scheme.</div>':'')+(k==='ex'&&pr&&pr.fixed?'<div class="small" style="color:var(--ok);margin-top:6px">Upgraded ✓</div>':'')+'</div></div>';
   }else{var k=UPGPANEL.k,q=qOf(k),list=[],first=0,n=0,tt=0;
    F.progress.filter(function(x){return x.q===u.q}).forEach(function(pr){var d=pr.data||{},rr=(d.res||[])[k],live=false;if(!rr&&d.cur&&d.cur.i===k){rr={att:d.cur.att,t:d.cur.t};live=true}if(!rr)return;
     if(!live){n++;if(rr.ok&&rr.tries===1)first++;tt+=rr.t||0}list.push({u:pr.username,rr:rr,live:live})});
    list.sort(function(a,b){return a.u.localeCompare(b.u)});
-   h2='<div class="lphead"><strong>Question '+(k+1)+' · whole class</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'<div class="small" style="margin-top:8px">Correct answer: <b>'+fmtAns(q.parts[0])+'</b></div></div><div><div class="upsum" style="margin-bottom:8px"><span><b>'+n+'</b>answered</span><span class="up3"><b>'+first+'</b>right first time</span><span><b>'+fmtT(n?tt/n:0)+'</b>average time</span></div>'+
+   h2='<div class="lphead"><strong>Question '+(k+1)+' · whole class</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'<div class="small" style="margin-top:8px">Correct answer: <b>'+ansAll(q.parts)+'</b></div></div><div><div class="upsum" style="margin-bottom:8px"><span><b>'+n+'</b>answered</span><span class="up3"><b>'+first+'</b>right first time</span><span><b>'+fmtT(n?tt/n:0)+'</b>average time</span></div>'+
     (list.length?'<table class="lattt">'+list.map(function(x){return '<tr><td><b>'+x.u+'</b>'+(x.live?' <span class="small">(on it now)</span>':'')+'</td><td>'+attHtml(q,x.rr.att)+'</td><td class="small">'+fmtT(x.rr.t)+'</td></tr>'}).join('')+'</table>':'<div class="small">Nobody has reached this question yet.</div>')+'</div></div>'}
   box.innerHTML=h2;math(box);box.querySelector('[data-close]').onclick=function(){UPGPANEL=null;box.innerHTML='';$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')})}};
+ bindSeg($('tUpg'));$('tUpg').querySelectorAll('.useg button').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.upgacts').querySelector('.ustxt');if(t)t.textContent=({off:'Students can’t see this upgrade',on:'Students can choose this upgrade',set:'Set: shown first to students as “Set by your teacher”'})[b.dataset.v]})});
  $('tUpg').querySelectorAll('[data-pres]').forEach(function(b){b.onclick=function(){var u=findU(b.dataset.pres);presentOpen(u.content,u.content.title)}});
  $('tUpg').querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){var p=b.dataset.print.split('|'),u=findU(p[0]),a=$('tUpg').querySelector('[data-anskey="'+p[0]+'"]');
   if(p[1]==='shadow'&&!u.content.shadow){alert('No shadow questions have been written for this upgrade yet.');return}printUpgrade(u.content,e,u.q,p[1],a&&a.checked)}});
@@ -1096,18 +1147,92 @@ function unmountLogin(){$('loginSlot').innerHTML=''}
 var FX=null,state={};
 var SYMS=[['−','-'],['.','.'],['/','/'],['⌫','BS'],['Clear','CLR']];
 function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false})}
-function fmtAns(p){var v=p.answer;if(Math.abs(v-Math.round(v))>1e-9)v=+v.toFixed(2);return v+(p.unit||'')}
 function toNum(t){t=String(t).replace(/[−–]/g,'-').replace(/[£,°\s]+$/g,'').replace(/°/g,'').trim();
  var m=t.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m)return (+m[1])+(m[1][0]==='-'?-1:1)*(+m[2])/(+m[3]);
  t=t.replace(/[£,\s]/g,'');if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(t)){var f=t.split('/');return +f[0]/+f[1]}return t===''?NaN:Number(t)}
-function markPart(p,val){var x=toNum(val);if(isNaN(x))return null;return Math.abs(x-p.answer)<=(p.tol||0)+1e-9}
+// ── ANSWER TYPES ──
+// Each question has parts: [{type, label, unit, answer, ...}]. A try is right when every box is right.
+//  num    answer:12.5  tol:0.05  (or min/max for a range, e.g. a rounded answer 3.14–3.15)
+//  money  answer:4.5   (pounds; "£4.50", "4.5", "4.50" all fine; "450p" too)
+//  frac   answer:"3/4" (equal values marked right: 6/8, 0.75; form:'fraction' needs a fraction; simplest:true needs lowest terms)
+//  ratio  answer:"2:3" (equal ratios marked right: 4:6; simplest:true needs whole numbers in lowest terms)
+//  alg    answer:"3x+2" (any equal expression; form:'factorised' needs brackets, 'expanded' needs none, 'simplified' no brackets and like terms collected)
+//  choice options:["A","B","C"] answer:1 (index of the right option)
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t}return a}
+function cleanT(t){return String(t==null?'':t).replace(/[−–—]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim()}
+// a fraction / mixed number / whole number / decimal -> {n,d} (d>0) or null
+function toFrac(t){t=cleanT(t).replace(/\s+/g,' ');var m;
+ if((m=t.match(/^(-?)(\d+) (\d+)\/(\d+)$/))){var d=+m[4];if(!d)return null;var n=+m[2]*d+ +m[3];return{n:m[1]?-n:n,d:d,mixed:true}}
+ if((m=t.match(/^(-?\d+)\s*\/\s*(-?\d+)$/))){var n2=+m[1],d2=+m[2];if(!d2)return null;if(d2<0){n2=-n2;d2=-d2}return{n:n2,d:d2,slash:true}}
+ if((m=t.match(/^-?\d+(\.\d+)?$/))){var dp=(m[1]||'').length?m[1].length-1:0,p=Math.pow(10,dp);return{n:Math.round(+t*p),d:p,dec:dp>0}}
+ return null}
+function fracVal(f){return f.n/f.d}
+function toRatio(t){t=cleanT(t).replace(/\s+/g,'');if(!/^-?\d+(\.\d+)?(:-?\d+(\.\d+)?)+$/.test(t))return null;return t.split(':').map(Number)}
+function ratioEq(a,b){if(a.length!==b.length)return false;var k=null;for(var i=0;i<a.length;i++){if(b[i]===0){if(Math.abs(a[i])>1e-9)return false;continue}var r=a[i]/b[i];if(k===null)k=r;else if(Math.abs(r-k)>1e-9*Math.max(1,Math.abs(k)))return false}return k!==null&&k>0}
+// ---- algebra: parse to a function of the letters, then compare at random values ----
+function algParse(src){var s=cleanT(src).replace(/\s+/g,'').replace(/²/g,'^2').replace(/³/g,'^3'),i=0,vars={};
+ if(!s||/[^0-9a-zA-Z.+\-*/^()]/.test(s))return null;
+ // tokens with implicit multiplication: 3x, 2(x+1), (x+1)(x-1), xy, x(…)
+ var tk=[];while(i<s.length){var c=s[i];
+  if(/[0-9.]/.test(c)){var j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;tk.push({t:'n',v:parseFloat(s.slice(i,j))});i=j}
+  else if(/[a-zA-Z]/.test(c)){tk.push({t:'v',v:c});vars[c]=1;i++}
+  else{tk.push({t:c});i++}}
+ var out=[];tk.forEach(function(x,k){var p=out[out.length-1];if(p&&(p.t==='n'||p.t==='v'||p.t===')')&&(x.t==='n'||x.t==='v'||x.t==='('))out.push({t:'*'});out.push(x)});
+ var pos=0;function peek(){return out[pos]}function eat(t){if(out[pos]&&out[pos].t===t){pos++;return true}return false}
+ function expr(){var f=term();if(!f)return null;while(peek()&&(peek().t==='+'||peek().t==='-')){var op=out[pos++].t,g=term();if(!g)return null;f=(function(a,b,o){return o==='+'?function(e){return a(e)+b(e)}:function(e){return a(e)-b(e)}})(f,g,op)}return f}
+ function term(){var f=unary();if(!f)return null;while(peek()&&(peek().t==='*'||peek().t==='/')){var op=out[pos++].t,g=unary();if(!g)return null;f=(function(a,b,o){return o==='*'?function(e){return a(e)*b(e)}:function(e){return a(e)/b(e)}})(f,g,op)}return f}
+ function unary(){if(eat('-')){var f=unary();return f&&function(e){return -f(e)}}if(eat('+'))return unary();return power()}
+ function power(){var b=atom();if(!b)return null;if(eat('^')){var x=unary();if(!x)return null;return function(e){return Math.pow(b(e),x(e))}}return b}
+ function atom(){var x=peek();if(!x)return null;
+  if(x.t==='n'){pos++;return function(){return x.v}}
+  if(x.t==='v'){pos++;return function(e){return e[x.v]}}
+  if(eat('(')){var f=expr();if(!f||!eat(')'))return null;return f}return null}
+ var f=expr();if(!f||pos!==out.length)return null;return{f:f,vars:Object.keys(vars),src:s}}
+function algTerms(s){var d=0,n=1;for(var i=1;i<s.length;i++){var c=s[i];if(c==='(')d++;else if(c===')')d--;else if(d===0&&(c==='+'||c==='-')&&!/[*/^(]/.test(s[i-1]))n++}return n}
+function algEq(a,b){var vs={};a.vars.concat(b.vars).forEach(function(v){vs[v]=1});vs=Object.keys(vs);
+ for(var k=0;k<8;k++){var e={};vs.forEach(function(v,j){e[v]=1.3+((k*7+j*3)%11)*0.37+k*0.11});var x=a.f(e),y=b.f(e);
+  if(!isFinite(x)||!isFinite(y)||Math.abs(x-y)>1e-7*Math.max(1,Math.abs(y)))return false}return true}
+// mark one box: true / false, or null when it's empty or can't be read
+function ansMark(p,val){var t=cleanT(val);if(t==='')return null;var ty=p.type||'num';
+ if(ty==='choice'){return +val===p.answer}
+ if(ty==='money'){var m=t.replace(/\s+/g,'');var pence=/p$/i.test(m)&&!/^£/.test(m);m=m.replace(/^£/,'').replace(/p$/i,'').replace(/,/g,'');if(!/^-?\d+(\.\d+)?$/.test(m))return null;var v=+m;if(pence)v=v/100;
+  if(/\.\d$/.test(m)&&!pence&&p.strict)return false;return Math.abs(v-p.answer)<0.005}
+ if(ty==='frac'){var f=toFrac(t);if(!f)return null;var a=toFrac(p.answer);if(Math.abs(fracVal(f)-fracVal(a))>1e-9)return false;
+  if(p.form==='fraction'&&!(f.slash||f.mixed)&&a.d!==1)return false;
+  if(p.simplest&&(f.dec||(f.slash&&gcd(f.n,f.d)!==1)||(f.mixed&&gcd(f.n,f.d)!==1)))return false;return true}
+ if(ty==='ratio'){var r=toRatio(t);if(!r)return null;var ar=toRatio(p.answer);if(!ratioEq(r,ar))return false;
+  if(p.simplest){if(r.some(function(x){return x!==Math.round(x)}))return false;if(r.reduce(gcd)!==1)return false}return true}
+ if(ty==='alg'){var g=algParse(t);if(!g)return null;var h=algParse(p.answer);if(!algEq(g,h))return false;
+  if(p.form==='factorised'&&g.src.indexOf('(')<0)return false;
+  if(p.form==='expanded'&&g.src.indexOf('(')>=0)return false;
+  if(p.form==='simplified'&&(g.src.indexOf('(')>=0||algTerms(g.src)>algTerms(h.src)))return false;return true}
+ // num
+ var x=toNum(t);if(isNaN(x))return null;
+ if(p.min!=null||p.max!=null)return x>=(p.min!=null?p.min:-Infinity)-1e-9&&x<=(p.max!=null?p.max:Infinity)+1e-9;
+ return Math.abs(x-p.answer)<=(p.tol||0)+1e-9}
+// the right answer, for showing
+function ansText(p){var ty=p.type||'num';
+ if(p.show)return p.show;
+ if(ty==='choice')return p.options[p.answer];
+ if(ty==='money')return '£'+(+p.answer).toFixed(2);
+ if(ty==='frac'||ty==='ratio'||ty==='alg')return String(p.answer)+(p.unit||'');
+ var v=p.answer;if(v==null&&p.min!=null)return p.min+' to '+p.max+(p.unit||'');if(Math.abs(v-Math.round(v))>1e-9)v=+(+v).toFixed(4);return v+(p.unit||'')}
+function fmtAns(p){return ansText(p)}
+// every box's answer with its label, e.g. "x = 108°" or "a = 3, b = 5"
+function ansAll(parts){return parts.map(function(p){var lb=p.label||'';return (parts.length>1||/=\s*$/.test(lb)?(lb?lb.replace(/\s*=?\s*$/,'')+' = ':''):'')+ansText(p)}).join(', ')}
+function markPart(p,val){return ansMark(p,val)}
+// a saved attempt for a whole question: boxes joined with " | "
+function attParts(a,n){var s=String(a==null?'':a);return n>1?s.split(' | '):[s]}
+function attOk(q,a){var v=attParts(a,q.parts.length);return q.parts.every(function(p,k){return ansMark(p,v[k])===true})}
+function attShow(q,a){var v=attParts(a,q.parts.length);return q.parts.map(function(p,k){var x=v[k]||'';if((p.type||'num')==='choice')x=p.options[+x]!=null&&x!==''?p.options[+x]:x;return (q.parts.length>1&&p.label?p.label.replace(/\s*=?\s*$/,'')+' ':'')+(x===''?'(blank)':x)+(p.unit&&x&&(p.type||'num')==='num'?p.unit:'')}).join(', ')}
+
 // Sets of 3: Q1 = 2 tries, no help · Q2 = 3 tries, can see Q1's mark scheme and worked answer ·
 // Q3 = unlimited tries, can see Q1 and Q2's mark schemes and worked answers, must be right to move on.
 // After a missed Q1 or Q2 the answer and mark scheme show, then they move on.
 var RULE={1:{tries:2,help:0},2:{tries:3,help:1},3:{tries:Infinity,help:2}};
 function cur(){return FX.qs[state.i]}
 function partEl(k){return document.querySelector('#qArea .part[data-k="'+k+'"]')}
-function lockPart(el){el.querySelectorAll('input,button.symbtn').forEach(function(x){x.disabled=true})}
+function lockPart(el){el.querySelectorAll('input,button.symbtn,button.chopt').forEach(function(x){x.disabled=true})}
 function qMarks(q){return q.marks||q.parts.length}
 function msHtml(q){if(!q.ms||!q.ms.length)return '<div class="msbody" style="padding:12px 14px">'+q.workedAnswer+'</div>';
  return '<table><tr><th>Mark</th><th>Answer</th><th>Guidance</th></tr>'+q.ms.map(function(r){return '<tr><td class="code '+r[0]+'">'+r[1]+'</td><td>'+r[2]+'</td><td class="guide">'+(r[3]||'')+'</td></tr>'}).join('')+'</table><div class="mskey"><b>M</b> = method mark · <b>A</b> = accuracy mark (needs the method) · <b>B</b> = independent mark · <b>cao</b> = correct answer only · <b>oe</b> = or equivalent</div>'}
@@ -1125,8 +1250,21 @@ function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})
 function closeFix(){var id=FX?FX.exam.id:null;FX=null;if(FXFROM==='upg'){UPGSEL=id;goHome('upg').then(function(){window.scrollTo(0,0)});return}MOCKSEL=id;SETSEL=null;goHome('mock').then(function(){window.scrollTo(0,0)})}
 function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex,cur:state.i<FX.qs.length&&state.att.length?{i:state.i,att:state.att,t:secs()}:null},fixed:!!state.ex.fixed}).catch(function(){netError()})}
 function fixBar(){var d=$('pDots');if(!d||!FX)return;d.innerHTML=FX.qs.map(function(q,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.ok?(r.tries===1?'ok':'part'):'bad';return (q.pos===1&&k?'<span class="pgap"></span>':'')+'<span class="pd '+c+'" title="Set '+setNo(q)+', question '+q.pos+'"></span>'}).join('')+'<span class="pgap"></span><span class="pd exq '+(state.ex.fixed?'ok':state.i>=FX.qs.length?'cur':'')+'" title="Exam question">★</span>'}
-function partHtml(p,k){return '<div class="part" data-k="'+k+'"><div class="ansline"><label>'+p.label+'</label><input type="text" class="box" name="ans'+k+'_'+Date.now()+'" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="decimal" autocomplete="off">'+(p.unit?'<span class="unit">'+p.unit+'</span>':'')+'<button type="button" class="symbtn">±</button></div><div class="symrow hidden">'+SYMS.map(function(k){return '<button type="button" data-s="'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><div class="fb"></div></div>'}
+var SYMX={ratio:[[':',':']],alg:[['x','x'],['²','^2'],['(','('],[')',')']]};
+function partHtml(p,k){var ty=p.type||'num';
+ if(ty==='choice')return '<div class="part" data-k="'+k+'">'+(p.label?'<div class="chlabel">'+p.label+'</div>':'')+'<div class="chrow">'+p.options.map(function(o,j){return '<button type="button" class="chopt" data-v="'+j+'">'+o+'</button>'}).join('')+'</div><input type="hidden" class="box chval" value=""><div class="fb"></div></div>';
+ var syms=(SYMX[ty]||[]).concat(SYMS);
+ return '<div class="part" data-k="'+k+'"><div class="ansline"><label>'+(p.label||'')+'</label>'+(ty==='money'?'<span class="unit pre">£</span>':'')+'<input type="text" class="box'+(ty==='alg'?' wide':'')+'" name="ans'+k+'_'+Date.now()+'" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="'+(ty==='alg'?'text':'decimal')+'" autocomplete="off">'+(p.unit&&ty!=='money'?'<span class="unit">'+p.unit+'</span>':'')+'<button type="button" class="symbtn">±</button></div><div class="symrow hidden">'+syms.map(function(k){return '<button type="button" data-s="'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><div class="fb"></div></div>'}
+// read every box of a question; boxes already right from an earlier try are locked
+function readParts(parts){var vals=[],res=[],empty=false,unread=false;parts.forEach(function(p,k){var el=partEl(k),inp=el.querySelector('input.box'),v=inp.value;vals.push(String(v).slice(0,40));var r=ansMark(p,v);
+  if(r===null&&!inp.disabled){if(String(v).trim()==='')empty=true;else unread=true}res.push(r)});
+ return{vals:vals,res:res,empty:empty,unread:unread,all:res.every(function(r){return r===true})}}
+function needMsg(R,parts){var fb=partEl(parts.length-1).querySelector('.fb');fb.className='fb bad';fb.textContent=R.empty?(parts.length>1?'Fill in every answer first':'Enter an answer first'):'We can’t read that answer — check how you’ve written it'}
+function showParts(parts,R,final){parts.forEach(function(p,k){var el=partEl(k),fb=el.querySelector('.fb'),box=el.querySelector('.box'),r=R.res[k]===true;
+  box.classList.toggle('ok',r);box.classList.toggle('bad',!r);el.querySelectorAll('.chopt.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});
+  if(r){fb.className='fb ok';fb.textContent='✓';lockPart(el)}else{fb.className='fb bad';fb.textContent=final?'✗ Answer: '+ansText(p):'✗';if(final)lockPart(el)}})}
 function bindParts(){document.querySelectorAll('#qArea .part').forEach(function(pe){var inp=pe.querySelector('input'),sb=pe.querySelector('.symbtn'),row=pe.querySelector('.symrow');
+  if(!sb){pe.querySelectorAll('.chopt').forEach(function(b){b.onclick=function(){if(b.disabled)return;pe.querySelectorAll('.chopt').forEach(function(x){x.classList.toggle('sel',x===b);x.classList.remove('ok','bad')});inp.value=b.dataset.v}});return}
   inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('bCheck').click()}};
   sb.onclick=function(){row.classList.toggle('hidden')};
   row.querySelectorAll('button').forEach(function(k){k.addEventListener('pointerdown',function(e){e.preventDefault()});k.onclick=function(){if(inp.disabled)return;var v=k.dataset.s,a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
@@ -1161,17 +1299,17 @@ function render(){
 }
 function qfb(cls,icon,msg){var e=$('qfb');if(!e)return;e.className='qfb '+cls;e.innerHTML='<span class="big">'+icon+'</span><span>'+msg+'</span>'}
 function check(){
- var q=cur(),R=RULE[q.pos],el=partEl(0),fb=el.querySelector('.fb'),p=q.parts[0],r=markPart(p,el.querySelector('input').value);
- if(r===null){fb.className='fb bad';fb.textContent='Enter an answer first';return}
- state.tries++;state.att.push(String(el.querySelector('input').value).slice(0,40));var box=el.querySelector('.box');box.classList.toggle('ok',r);box.classList.toggle('bad',!r);
- if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el);record(true);
+ var q=cur(),R=RULE[q.pos],A=readParts(q.parts);
+ if(A.empty||A.unread)return needMsg(A,q.parts);
+ state.tries++;state.att.push(A.vals.join(' | '));var r=A.all;
+ if(r){showParts(q.parts,A);record(true);
   qfb('ok','✓',state.tries===1?'Correct first time':'Correct on try '+state.tries);nextBtn();return}
  var left=R.tries-state.tries;
- if(left>0){fb.className='fb bad';fb.textContent='✗';
+ if(left>0){showParts(q.parts,A);
   persist();qfb('try','↺',R.tries===Infinity?'Not quite — try again. Use the earlier questions in this set if you’re stuck.':'Not quite — '+left+' '+(left===1?'try':'tries')+' left.'+(R.help?' You can look at the earlier question'+(q.pos>2?'s':'')+' to help.':''));
   $('bCheck').textContent='Check again';return}
  // out of tries (question 1 or 2 of a set): show the answer and mark scheme, then move on
- fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(p);lockPart(el);record(false);
+ showParts(q.parts,A,true);record(false);
  $('worked').innerHTML=msBlock(q,'Mark scheme',true);math($('worked'));
  qfb('bad','✗','Not this time — read the mark scheme and worked answer carefully. You can move on in 10 seconds.');nextBtn(true);$('worked').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1193,14 +1331,14 @@ function renderExamQ(){state.att=[];state.tAcc=(state.ex.t||0)*1000;state.tStart
  $('bRedo').onclick=function(){if(!confirmBox('Start the practice sets again from the beginning?'))return;state.i=0;state.res=[];persist();render();window.scrollTo(0,0)};
  if(state.ex.fixed){$('bCheck').onclick=closeFix;return}
  var tries=0;
- $('bCheck').onclick=function(){var el=partEl(0),fb=el.querySelector('.fb'),r=markPart(X.parts[0],el.querySelector('input').value);
-  if(r===null){fb.className='fb bad';fb.textContent='Enter an answer first';return}
-  tries++;state.ex.tries=(state.ex.tries||0)+1;state.ex.att=(state.ex.att||[]).concat(String(el.querySelector('input').value).slice(0,40));state.ex.t=secs();el.querySelector('.box').classList.toggle('ok',r);el.querySelector('.box').classList.toggle('bad',!r);
-  if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el);state.ex.fixed=true;persist();fixBar();$('worked').classList.add('show');
+ $('bCheck').onclick=function(){var A=readParts(X.parts);
+  if(A.empty||A.unread)return needMsg(A,X.parts);
+  tries++;state.ex.tries=(state.ex.tries||0)+1;state.ex.att=(state.ex.att||[]).concat(A.vals.join(' | '));state.ex.t=secs();var r=A.all;
+  if(r){showParts(X.parts,A);state.ex.fixed=true;persist();fixBar();$('worked').classList.add('show');
    qfb('ok','🎉','Upgraded! You got the exam question right'+(tries===1?' first time':'')+' · '+mk+' / '+mk+' marks');var b=$('bCheck');b.textContent='Back to my exam';b.classList.add('go');b.onclick=closeFix;return}
   persist();
-  if(tries===1){fb.className='fb bad';fb.textContent='✗';qfb('try','↺','Not quite — check your working and try again.');$('bCheck').textContent='Check again';return}
-  fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(X.parts[0]);lockPart(el);$('worked').classList.add('show');
+  if(tries===1){showParts(X.parts,A);qfb('try','↺','Not quite — check your working and try again.');$('bCheck').textContent='Check again';return}
+  showParts(X.parts,A,true);$('worked').classList.add('show');
   qfb('bad','✗','Not upgraded yet. Read the mark scheme carefully, then practise again or try the exam question again.');
   var b=$('bCheck');b.onclick=function(){if(!b.disabled)renderExamQ()};countdown(b,10,'Try the exam question again');$('bRedo').disabled=true;setTimeout(function(){if($('bRedo'))$('bRedo').disabled=false},10000);$('worked').scrollIntoView({behavior:'smooth',block:'nearest'});
  };
@@ -1217,18 +1355,22 @@ function renderUpg(){
  var h='<h2 style="margin:4px 0 4px">Upgrade</h2><div class="small" style="margin-bottom:10px">Pick an exam, then a topic. Each upgrade is practice in sets of 3, then the exam question again.</div>';
  h+='<div class="upgpick">'+L.map(function(x){var n=upgCount(x),sc=examScore(x);return '<button data-ue="'+x.id+'" class="'+(x.id===UPGSEL?'on':'')+'"><span>'+esc(x.set?'Paper '+x.paper:x.name)+'</span><small>'+(x.set?esc(x.set.name)+'<br>':'')+sc.got+'/'+sc.max+' marks'+(n?' · <b>'+n+' to upgrade</b>':'')+'</small></button>'}).join('')+'</div>';
  var T=weakTopics(e),fix=e.fix||{};
- var rows=T.map(function(t){var qs=[];e.questions.forEach(function(q,k){if((q.topic||'Other')===t.topic&&+e.marks[k]<+q.max)qs.push({q:q,k:k,f:fix[q.q]})});return{t:t,qs:qs,avail:qs.some(function(x){return x.f&&!x.f.fixed}),done:qs.length&&qs.every(function(x){return x.f&&x.f.fixed})}});
- rows.sort(function(a,b){return (b.avail-a.avail)||(a.t.pct-b.t.pct)});
- h+='<div class="card" style="padding:6px 14px"><div style="padding:8px 0"><strong>'+esc(e.name)+'</strong><div class="small">Topics you dropped marks on: the ones you can upgrade now are at the top.</div></div>';
+ var rows=T.map(function(t){var qs=[];e.questions.forEach(function(q,k){if((q.topic||'Other')===t.topic&&+e.marks[k]<+q.max)qs.push({q:q,k:k,f:fix[q.q]})});return{t:t,qs:qs,set:qs.some(function(x){return x.f&&x.f.set&&!x.f.fixed}),avail:qs.some(function(x){return x.f&&!x.f.fixed}),done:qs.length&&qs.every(function(x){return x.f&&x.f.fixed})}});
+ rows.sort(function(a,b){return (b.set-a.set)||(b.avail-a.avail)||(a.t.pct-b.t.pct)});
+ h+='<div class="card" style="padding:6px 14px"><div style="padding:8px 0"><strong>'+esc(e.name)+'</strong><div class="small">Topics you dropped marks on. Ones set by your teacher are at the top, then the others you can upgrade now.</div></div>';
  if(!rows.length)h+='<div class="small" style="padding:8px 0 12px">Full marks on every topic. Nothing to upgrade!</div>';
- rows.forEach(function(r){var pc=Math.round(100*r.t.pct);
+ var has=rows.filter(function(r){return r.qs.some(function(x){return x.f})}),rest=rows.filter(function(r){return !r.qs.some(function(x){return x.f})});
+ if(rows.length&&!has.length)h+='<div class="small" style="padding:4px 0 12px">No upgrades for this exam yet. Your teacher will add them here.</div>';
+ var topicHtml=function(r){var pc=Math.round(100*r.t.pct),h='';
   h+='<div class="upgtopic'+(r.avail?' avail':'')+'"><div class="upgthead"><div class="grow"><div style="font-weight:700">'+esc(r.t.topic)+'</div><div class="small">'+r.t.got+' / '+r.t.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+(pc>=70?'#ffb74d':'#e53935')+'"></div></div></div>'+(r.done?'<span class="fixedtag">✓ Upgraded</span>':'')+'</div>';
   r.qs.forEach(function(x){var m=e.marks[x.k],mx=+x.q.max,cls=+m>0?'mk2':'mk1',a;
-   if(!x.f)a='<span class="small" style="color:#8a94a3">Upgrade coming soon</span>';
+   if(!x.f)a='<span class="small" style="color:#8a94a3">Not available yet</span>';
    else if(x.f.fixed)a='<span class="fixedtag">✓ Upgraded</span>';
-   else a='<button class="btn" style="padding:6px 14px" data-fix="'+e.id+'" data-fq="'+esc(x.q.q)+'">⬆ '+(x.f.started?'Carry on':'Upgrade')+'</button>';
-   h+='<div class="upgq"><span>Question '+esc(x.q.q)+' <span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span>'+a+'</div>'});
-  h+='</div>'});
+   else a='<span style="display:flex;gap:8px;align-items:center">'+(x.f.set?'<span class="settag">Set by your teacher</span>':'')+'<button class="btn" style="padding:6px 14px" data-fix="'+e.id+'" data-fq="'+esc(x.q.q)+'">⬆ '+(x.f.started?'Carry on':'Upgrade')+'</button></span>';
+   h+='<div class="upgq"><span class="upgqn">Question '+esc(x.q.q)+' <span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span>'+a+'</div>'});
+  return h+'</div>'};
+ has.forEach(function(r){h+=topicHtml(r)});
+ if(rest.length)h+='<details class="upgrest"><summary>Other topics you dropped marks on ('+rest.length+') · no upgrade yet</summary>'+rest.map(topicHtml).join('')+'</details>';
  h+='</div>';
  $('sUpg').innerHTML=h;
  $('sUpg').querySelectorAll('[data-ue]').forEach(function(b){b.onclick=function(){UPGSEL=+b.dataset.ue;renderUpg()}});

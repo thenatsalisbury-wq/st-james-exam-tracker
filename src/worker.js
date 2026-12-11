@@ -55,8 +55,13 @@ async function studentExams(DB, username, classId) {
       LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
-  const fx = {}; (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, p.fixed, p.data FROM fixups f JOIN exam_classes ec ON ec.exam_id = f.exam_id AND ec.class_id = ? AND ec.upgrades = 1 LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?').bind(classId || -1, username).all()).results
-    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data }; });
+  // upgrades the student can do now (paper switched on and the upgrade set or available), plus any they've already upgraded
+  const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, f.content, uc.state, p.fixed, p.data FROM fixups f
+      LEFT JOIN exam_classes ec ON ec.exam_id = f.exam_id AND ec.class_id = ?
+      LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?
+      LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?
+      WHERE (ec.upgrades = 1 AND uc.state IN ('set', 'on')) OR p.fixed = 1`).bind(classId || -1, classId || -1, username).all()).results
+    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' }; });
   return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
 // Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
@@ -140,7 +145,7 @@ async function api(req, env, url) {
     if (teacher) who = String(url.searchParams.get('as') || '').toLowerCase();
     else {
       if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())) return err('Not found', 404);
-      if (!(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND upgrades = 1').bind(id, me.class_id || -1).first())) return err('Your teacher has switched upgrades off for this paper', 403);
+      if (!(await DB.prepare('SELECT 1 FROM exam_classes ec JOIN upgrade_classes uc ON uc.exam_id = ec.exam_id AND uc.class_id = ec.class_id AND uc.q = ? AND uc.state IN (\'set\', \'on\') WHERE ec.exam_id = ? AND ec.class_id = ? AND ec.upgrades = 1').bind(q, id, me.class_id || -1).first())) return err('Your teacher has switched this upgrade off', 403);
     }
     const f = await DB.prepare('SELECT title, content FROM fixups WHERE exam_id = ? AND q = ?').bind(id, q).first();
     if (!f) return err('No fix-up for this question yet', 404);
@@ -280,6 +285,13 @@ async function api(req, env, url) {
     await DB.prepare('INSERT INTO exam_classes (exam_id, class_id, self_entry) VALUES (?, ?, ?) ON CONFLICT(exam_id, class_id) DO UPDATE SET self_entry = excluded.self_entry').bind(+mm[1], +mm[2], b.selfEntry ? 1 : 0).run();
     return json({ ok: true });
   }
+  if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)$/)) && m === 'PUT') {
+    // one upgrade for one class: off / on (available) / set (set by the teacher)
+    const b = await body(req), st = ['off', 'on', 'set'].includes(b.state) ? b.state : 'off', q = String(b.q || '');
+    if (!(await DB.prepare('SELECT 1 FROM fixups WHERE exam_id = ? AND q = ?').bind(+mm[1], q).first())) return err('No upgrade for that question', 404);
+    await DB.prepare('INSERT INTO upgrade_classes (exam_id, q, class_id, state) VALUES (?, ?, ?, ?) ON CONFLICT (exam_id, q, class_id) DO UPDATE SET state = excluded.state').bind(+mm[1], q, +mm[2], st).run();
+    return json({ ok: true, state: st });
+  }
   if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/upgrades\/(\d+)$/)) && m === 'PUT') {
     await DB.prepare('UPDATE exam_classes SET upgrades = ? WHERE exam_id = ? AND class_id = ?').bind((await body(req)).on ? 1 : 0, +mm[1], +mm[2]).run();
     return json({ ok: true });
@@ -320,8 +332,8 @@ async function api(req, env, url) {
     // Upgrades for one class: each upgrade (with its questions when ?exam= is given) and every student's saved progress,
     // including each answer they typed and the time spent, for the live view.
     const c = clsId(url.searchParams.get('cls')), ex = clsId(url.searchParams.get('exam'));
-    const fx = (await DB.prepare('SELECT exam_id, q, title, content FROM fixups').all()).results
-      .map(r => { const k = JSON.parse(r.content); const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length };
+    const fx = (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, uc.state FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?').bind(c || -1).all()).results
+      .map(r => { const k = JSON.parse(r.content); const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length, state: r.state || 'off' };
         if (ex && r.exam_id === ex) o.content = k; return o; });
     const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
       .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
