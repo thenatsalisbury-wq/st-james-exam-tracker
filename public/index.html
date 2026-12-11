@@ -43,7 +43,7 @@ select{flex:1;min-width:140px}
 .demoPill{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:22px;border:2px solid var(--ok);background:#e8f5e9;color:#1b5e20;font-size:15px;font-weight:700}
 #demoBar{background:#e8f5e9;color:#1b5e20;padding:8px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#demoBar.hidden{display:none}#demoBar button{background:#1b5e20;color:#fff;border:0;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:600}
 .ttabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.ttabs button{flex:0 0 auto;font-size:15px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink)}.ttabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{overflow-x:auto}.mkscroll{max-height:calc(100vh - 110px);overflow:auto;padding:0 4px 4px!important}.mkscroll tr:first-child th{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 2px 0 var(--line)}.mkscroll tr:first-child th:first-child{z-index:3}.mkscroll td:first-child{z-index:1}.grid table{min-width:100%}.grid th{font-size:12px;color:#5b6575;font-weight:600}.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#fff;font-weight:600}
+.grid{overflow-x:auto}.mkscroll{max-height:calc(100vh - 110px);overflow:auto;padding:0 4px 4px 0!important}.mkscroll tr:first-child th{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 2px 0 var(--line)}.mkscroll tr:first-child th:first-child{z-index:3}.mkscroll td:first-child{z-index:1}.grid table{min-width:100%}.grid th{font-size:12px;color:#5b6575;font-weight:600}.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#fff;font-weight:600}
 .cell{display:inline-block;min-width:74px;padding:6px 8px;border-radius:6px;font-size:13px;text-align:center;cursor:pointer;border:1px solid transparent}.cell.sel{border-color:var(--ink)}
 .c0{background:#f1f3f6;color:#8a94a3}.c1{background:#ffebee}.c2{background:#fff3e0}.c3{background:#e8f5e9}
 .key span{display:inline-block;margin-right:10px;font-size:12px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
@@ -65,6 +65,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
 #demoPick{display:none;margin:-4px 0 12px}#demoPick.show{display:flex}
 .libcard{opacity:.85;border-style:dashed}
+#rowRes{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 40px rgba(20,33,61,.3);padding:22px 34px;text-align:center;min-width:300px}#rowRes .who{font-size:20px;font-weight:700}#rowRes .big{font-size:84px;font-weight:800;line-height:1.05;margin:6px 0}#rowRes .big small{font-size:34px;color:#5b6575}#rowRes .gr{display:inline-block;font-size:40px;font-weight:800;border-radius:12px;padding:4px 22px;margin:4px 0 10px}#rowRes .gr.ov3{background:#00b050;color:#fff}#rowRes .gr.ov2{background:#ffc000}#rowRes .gr.ov1{background:#ff6b6b;color:#fff}#rowRes .btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .setcard{border-left:4px solid var(--blue)}.pchip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#8a94a3}.pchip.on{background:#e3eefb;color:var(--blue)}
 .setbar{display:flex;gap:4px;margin-top:10px}.seg{position:relative;height:34px;background:#eef1f5;border-radius:6px;overflow:hidden}.segfill{height:100%}.segfill.ov3{background:#00b050}.segfill.ov2{background:#ffc000}.segfill.ov1{background:#ff6b6b}.seg span{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 .setgrid th{vertical-align:bottom}.settot{background:#f3f8ff}
@@ -128,7 +129,7 @@ function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"']/g,f
 function clsName(id){var c=CLASSES.filter(function(x){return x.id===(id||CLS)})[0];return c?c.name:''}
 function show(id){['login','home','teacher'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 function startSession(user){USER=user;$('who').textContent=user.username+(user.cls?' · '+user.cls:'');$('userArea').classList.remove('hidden');return Promise.resolve(user.role==='teacher'?goTeacher():goHome('dash'))}
-function logoutLocal(){DEMO=false;DEMOU='';$('demoBar').classList.add('hidden');NEWPW={};USER=null;ALLEX=[];EXAMS=[];MOCKSEL=null;ENTRY=null;RESV=null;MKED=null;EXED=null;$('userArea').classList.add('hidden');mountLogin();show('login')}
+function logoutLocal(){hideRowRes();DEMO=false;DEMOU='';$('demoBar').classList.add('hidden');NEWPW={};USER=null;ALLEX=[];EXAMS=[];MOCKSEL=null;ENTRY=null;RESV=null;MKED=null;EXED=null;$('userArea').classList.add('hidden');mountLogin();show('login')}
 function logout(){API.logout().catch(function(){}).then(logoutLocal)}
 
 function netError(){var b=$('netErr');if(b){b.classList.remove('hidden');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden')},6000)}}
@@ -313,7 +314,7 @@ function drawClsBar(){var s=$('clsSel');s.innerHTML=CLASSES.length?CLASSES.map(f
  var c=CLASSES.filter(function(x){return x.id===CLS})[0];$('clsCount').textContent=c?c.students+' student'+(c.students===1?'':'s'):'';$('bDemo').disabled=!c}
 $('clsSel').onchange=function(){CLS=+this.value;saveCls();RESV=null;MKED=null;EXED=null;SETNEW=false;$('demoPick').classList.remove('show');drawClsBar();tTab(TT)};
 function goTeacher(){show('teacher');return loadClasses().then(function(){tTab(CLASSES.length?TT:'cls')})}
-function tTab(t){TT=t;document.querySelectorAll('#tTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+function tTab(t){hideRowRes();TT=t;document.querySelectorAll('#tTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
  ['over','exam','stu','cls'].forEach(function(x){$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(!CLS&&t!=='cls'){$('t'+t[0].toUpperCase()+t.slice(1)).innerHTML='<div class="card">Create your first class in the <b>Classes</b> tab to get started.</div>';return}
  if(t==='over')renderOverview();if(t==='exam')renderExams();if(t==='stu')renderStu();if(t==='cls')renderClasses()}
@@ -510,23 +511,32 @@ function markSel(){$('tExam').querySelectorAll('.qbtn').forEach(function(x){x.cl
 var MKED=null;
 // After a complete mark is typed, jump to the next box: when it has as many digits as the maximum,
 // or when another digit would take it over the maximum (e.g. "1" on a 5-mark question).
-function autoNext(i,max,next){var v=i.value.trim();if(!/^\d+$/.test(v)||+v>+max)return;if(v.length>=String(max).length||+v*10>+max){if(next){next.focus();next.select()}}}
+function autoNext(i,max,next){var v=i.value.trim();if(!/^\d+$/.test(v)||+v>+max)return false;if(v.length>=String(max).length||+v*10>+max){if(next){next.focus();next.select()}return true}return false}
 function ragCls(v,max){if(v===null||v===undefined||v==='')return '';v=+v;if(v>+max||v<0)return 'over';return v>=+max?'rag3':v>0?'rag2':'rag1'}
 function openMarks(e){Promise.all([call('GET','/api/t/exams/'+e.id+'/results?cls='+CLS),API.listStudents(CLS)]).then(function(r){var R=r[0],S=r[1].map(function(s){return s.username});
  Object.keys(R).forEach(function(u){if(S.indexOf(u)<0)S.push(u)});S.sort();
  MKED={exam:e,students:S,marks:{},dirty:false};S.forEach(function(u){MKED.marks[u]=R[u]?R[u].slice():e.questions.map(function(){return null})});drawMarks()})}
+// Big panel with a student's total and grade, shown when their row is finished.
+function hideRowRes(){var b=$('rowRes');if(b)b.remove()}
+function showRowRes(u,next){var M=MKED,e=M.exam,Q=e.questions,row=M.marks[u],tot=Q.reduce(function(a,q){return a+(+q.max||0)},0),t=row.reduce(function(a,b){return a+(+b||0)},0),g=gradeFor(e,t),blank=row.filter(function(x){return x===null}).length;hideRowRes();
+ var d=document.createElement('div');d.id='rowRes';d.innerHTML='<div class="who">'+u+'</div><div class="big">'+t+' <small>/ '+tot+'</small></div>'+(g?'<div class="gr '+pctCls(tot?t/tot:0)+'">Grade '+g+'</div>':'<div class="small">Grade boundaries not set</div>')+'<div class="small">'+Math.round(100*t/(tot||1))+'%'+(blank?' · '+blank+' question'+(blank===1?'':'s')+' left blank':'')+'</div><div class="btns"><button class="btn ghost" id="rrStay">Back to '+u+'</button>'+(next?'<button class="btn" id="rrNext">Next student ↵</button>':'')+'</div>';
+ document.body.appendChild(d);
+ $('rrStay').onclick=function(){hideRowRes();var f=document.querySelector('.mkin[data-u="'+u+'"]');if(f){f.focus();f.select()}};
+ if($('rrNext')){$('rrNext').onclick=function(){hideRowRes();next.focus();next.select();next.scrollIntoView({block:'nearest'})};$('rrNext').focus()}else $('rrStay').focus();
+ d.onkeydown=function(ev){if(ev.key==='Escape')hideRowRes()}}
 function drawMarks(){var M=MKED,e=M.exam,Q=e.questions,tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
- var h='<button class="btn ghost" id="bMkBack" style="padding:6px 12px;margin-bottom:12px">'+(SETV?'← Back to set':'← All exams')+'</button><div class="card"><strong>'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">Type each student’s mark per question (Enter moves to the next box). Leave a row blank if they were absent. Saving here only changes this class. Green = full marks, amber = some marks, red = 0. A mark above the maximum gets a dashed outline and must be fixed before saving.</div></div>';
- h+='<div class="card grid mkscroll" style="padding:4px"><table class="mkgrid"><tr><th>Student</th>'+Q.map(function(q){return '<th title="'+(q.topic||'').replace(/"/g,'&quot;')+'">'+q.q+'<br><span class="small">/'+q.max+'</span></th>'}).join('')+'<th>Total<br><span class="small">/'+tot+'</span></th></tr>';
+ var h='<button class="btn ghost" id="bMkBack" style="padding:6px 12px;margin-bottom:12px">'+(SETV?'← Back to set':'← All exams')+'</button><div class="card"><strong>'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">Type each student’s mark per question. The cursor moves on by itself after each mark; at the end of a row you’ll see the student’s total and grade. Leave a row blank if they were absent. Saving here only changes this class. Green = full marks, amber = some marks, red = 0. A mark above the maximum gets a dashed outline and must be fixed before saving.</div></div>';
+ h+='<div class="card grid mkscroll" style="padding:4px"><table class="mkgrid"><tr><th>Student</th>'+Q.map(function(q){return '<th title="'+(q.topic||'').replace(/"/g,'&quot;')+'">'+q.q+'<br><span class="small">/'+q.max+'</span></th>'}).join('')+'<th>Total<br><span class="small">/'+tot+'</span></th><th>Grade</th></tr>';
  M.students.forEach(function(u){var row=M.marks[u],t=row.reduce(function(a,b){return a+(+b||0)},0),any=row.some(function(x){return x!==null});
-  h+='<tr><td>'+u+'</td>'+Q.map(function(q,k){var v=row[k];return '<td><input class="mkin '+ragCls(v,q.max)+'" data-u="'+u+'" data-k="'+k+'" inputmode="numeric" autocomplete="off" value="'+(v===null?'':v)+'"></td>'}).join('')+'<td class="mktot" data-t="'+u+'">'+(any?t:'–')+'</td></tr>'});
+  h+='<tr><td>'+u+'</td>'+Q.map(function(q,k){var v=row[k];return '<td><input class="mkin '+ragCls(v,q.max)+'" data-u="'+u+'" data-k="'+k+'" inputmode="numeric" autocomplete="off" value="'+(v===null?'':v)+'"></td>'}).join('')+'<td class="mktot" data-t="'+u+'">'+(any?t:'–')+'</td><td class="mktot" data-g="'+u+'">'+(any?(gradeFor(e,t)||'–'):'–')+'</td></tr>'});
  h+='</table></div><div class="nav"><span class="small" id="mkMsg"></span><div><button class="btn ghost" id="bMkExport">⬇ Export QLA</button> <button class="btn" id="bMkSave">Save marks</button></div></div>';
  $('tExam').innerHTML=h;
- $('bMkBack').onclick=function(){if(M.dirty&&!confirmBox('You have unsaved marks. Leave without saving?'))return;MKED=null;renderExams()};
+ $('bMkBack').onclick=function(){if(M.dirty&&!confirmBox('You have unsaved marks. Leave without saving?'))return;hideRowRes();MKED=null;renderExams()};
  var ins=[].slice.call(document.querySelectorAll('.mkin'));
  ins.forEach(function(i,idx){i.oninput=function(){var u=i.dataset.u,k=+i.dataset.k,v=i.value.trim();M.marks[u][k]=v===''||isNaN(+v)?null:+v;M.dirty=true;i.className='mkin '+(v!==''&&isNaN(+v)?'over':ragCls(M.marks[u][k],Q[k].max));
-   var row=M.marks[u];document.querySelector('[data-t="'+u+'"]').textContent=row.some(function(x){return x!==null})?row.reduce(function(a,b){return a+(+b||0)},0):'–';$('mkMsg').textContent='Unsaved changes';autoNext(i,Q[k].max,ins[idx+1])};
-  i.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();var n=ins[idx+1];if(n){n.focus();n.select()}}}});
+   var row=M.marks[u],any=row.some(function(x){return x!==null}),t=row.reduce(function(a,b){return a+(+b||0)},0);document.querySelector('[data-t="'+u+'"]').textContent=any?t:'–';document.querySelector('[data-g="'+u+'"]').textContent=any?(gradeFor(e,t)||'–'):'–';$('mkMsg').textContent='Unsaved changes';hideRowRes();
+   var n=ins[idx+1],inRow=n&&n.dataset.u===u?n:null;if(autoNext(i,Q[k].max,inRow)&&!inRow)showRowRes(u,n)};
+  i.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();var n=ins[idx+1];if(n&&n.dataset.u===i.dataset.u){n.focus();n.select()}else showRowRes(i.dataset.u,n)}}});
  $('bMkSave').onclick=function(){if(document.querySelector('.mkin.over')){$('mkMsg').innerHTML='<span class="bad">Fix the red marks first</span>';return}
   var rows=M.students.filter(function(u){return M.marks[u].some(function(x){return x!==null})}).map(function(u){return{username:u,marks:M.marks[u]}});
   $('bMkSave').disabled=true;$('mkMsg').textContent='Saving…';
