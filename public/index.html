@@ -65,6 +65,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
 #demoPick{display:none;margin:-4px 0 12px}#demoPick.show{display:flex}
 .libcard{opacity:.85;border-style:dashed}
+.trkmode{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden}.trkmode button{border:0;background:#fff;color:var(--ink);font-size:13px;padding:5px 12px}.trkmode button.on{background:var(--ink);color:#fff}
 #rowRes{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 40px rgba(20,33,61,.3);padding:22px 34px;text-align:center;min-width:300px}#rowRes .who{font-size:20px;font-weight:700}#rowRes .big{font-size:84px;font-weight:800;line-height:1.05;margin:6px 0}#rowRes .big small{font-size:34px;color:#5b6575}#rowRes .gr{display:inline-block;font-size:40px;font-weight:800;border-radius:12px;padding:4px 22px;margin:4px 0 10px}#rowRes .gr.ov3{background:#00b050;color:#fff}#rowRes .gr.ov2{background:#ffc000}#rowRes .gr.ov1{background:#ff6b6b;color:#fff}#rowRes .btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .setcard{border-left:4px solid var(--blue)}.pchip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#8a94a3}.pchip.on{background:#e3eefb;color:var(--blue)}
 .setbar{display:flex;gap:4px;margin-top:10px}.seg{position:relative;height:34px;background:#eef1f5;border-radius:6px;overflow:hidden}.segfill{height:100%}.segfill.ov3{background:#00b050}.segfill.ov2{background:#ffc000}.segfill.ov1{background:#ff6b6b}.seg span{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
@@ -216,6 +217,7 @@ function renderDash(){
   w.slice(0,5).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div>'});
   h+='</div>'}
  $('sDash').innerHTML=h+'</div></div>'+trackerCard();
+ $('sDash').querySelectorAll('[data-trk]').forEach(function(b){b.onclick=function(){TRKMODE=b.dataset.trk;try{localStorage.setItem('sj_trk',TRKMODE)}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
  $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go)}});
  $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;SETSEL=null;sTab('mock');window.scrollTo(0,0)}});
@@ -223,10 +225,16 @@ function renderDash(){
 }
 
 // Exam tracker: two lines across mock exams — grade (left axis, 0–9) and marks (right axis, 0–max)
+// Tracker order: 'time' = by date sat; 'paper' = each set together in paper order (Paper 1, 2, 3).
+var TRKMODE=(function(){try{return localStorage.getItem('sj_trk')||'time'}catch(e){return 'time'}})();
+function trkSort(list){var first={};list.forEach(function(e){var k=e.setId?'s'+e.setId:'e'+e.id;first[k]=Math.min(first[k]===undefined?Infinity:first[k],e.id)});
+ return list.slice().sort(TRKMODE==='paper'?function(a,b){var ga=first[a.setId?'s'+a.setId:'e'+a.id],gb=first[b.setId?'s'+b.setId:'e'+b.id];return ga-gb||(a.paper||0)-(b.paper||0)||a.id-b.id}
+  :function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id})}
+function trkLabel(e){var sn=e.set?e.set.name:'';if(TRKMODE==='paper'&&e.set)return 'P'+e.paper+' '+sn;if(e.date)return niceIso(e.date);return e.set?'P'+e.paper+' '+sn:e.name.replace(/^GCSE (Statistics|Maths|Mathematics)\s*/i,'')}
 function trackerCard(){
  if(!EXAMS.length)return '';
- var L=EXAMS.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id}).map(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
-  return{label:e.date?niceIso(e.date):e.name.replace(/^GCSE (Statistics|Maths|Mathematics)\s*/i,''),name:e.name,got:sc.got,max:sc.max,grade:g,gnum:g===null?null:(g==='U'?0:+g)}});
+ var L=trkSort(EXAMS).map(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+  return{label:trkLabel(e),name:e.name,got:sc.got,max:sc.max,grade:g,gnum:g===null?null:(g==='U'?0:+g)}});
  var MX=Math.max.apply(null,L.map(function(x){return x.max}).concat([1])),W=Math.max(300,Math.min(820,Math.min(window.innerWidth-32,1116)-34)),H=W<500?230:250,l=40,r=44,t=22,b=40,pw=W-l-r,ph=H-t-b,n=L.length,ins=n===1?0:Math.min(40,pw/6);
  var X=function(i){return n===1?l+pw/2:l+ins+i*(pw-2*ins)/(n-1)},YG=function(g){return t+ph-ph*g/9},YM=function(m){return t+ph-ph*m/MX};
  var sv='<svg viewBox="0 0 '+W+' '+H+'" class="trk" role="img" aria-label="Exam results tracker">';
@@ -243,7 +251,7 @@ function trackerCard(){
   var anc=n>1&&i===0?'start':n>1&&i===n-1?'end':'middle',mxl=Math.max(8,Math.floor((n>1?(pw-2*ins)/(n-1):pw)/7.5));
   sv+='<text x="'+(anc==='start'?px-ins+2:anc==='end'?px+ins-2:px)+'" y="'+(H-b+20)+'" text-anchor="'+anc+'" class="ax">'+(x.label.length>mxl?x.label.slice(0,mxl-1)+'…':x.label)+'</text>'});
  sv+='</svg>';
- return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>Exam tracker</strong><span class="small"><span class="key-g"></span>Grade &nbsp; <span class="key-m"></span>Marks out of '+MX+'</span></div>'+sv+(n===1?'<div class="small">Your line will grow as you sit more exams.</div>':'')+'</div>';
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong>Exam tracker</strong><span class="trkmode"><button data-trk="time"'+(TRKMODE==='time'?' class="on"':'')+'>Over time</button><button data-trk="paper"'+(TRKMODE==='paper'?' class="on"':'')+'>Paper order</button></span></div><span class="small"><span class="key-g"></span>Grade &nbsp; <span class="key-m"></span>Marks out of '+MX+'</span></div>'+sv+(n===1?'<div class="small">Your line will grow as you sit more exams.</div>':'')+'</div>';
 }
 // ---- Student self-entry of exam marks ----
 function openEntry(id){var e=ALLEX.filter(function(x){return x.id===id})[0];if(!e)return;sTab('mock');ENTRY={exam:e,marks:(e.marks||e.questions.map(function(){return null})).slice(),imgs:[]};
