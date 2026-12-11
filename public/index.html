@@ -32,7 +32,7 @@ select{flex:1;min-width:140px}
 .rc{display:inline-block;min-width:26px;padding:3px 4px;border-radius:4px;font-size:13px;font-weight:600}.rc.rag3{background:#00b050;color:#fff}.rc.rag2{background:#ffc000}.rc.rag1{background:#ff0000;color:#fff}.resgrid td,.resgrid th{padding:2px}.avgrow td{border-top:2px solid var(--ink);font-weight:700}
 .qbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 6px;font-size:12px;font-weight:700;color:var(--blue);cursor:pointer}.qbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .qpanel{border:2px solid var(--ink)}.qpgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px}.qimg img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}@media(min-width:900px){.qpgrid{grid-template-columns:3fr 2fr}}
-.trk{display:block;width:100%;max-width:820px;height:auto;margin:6px auto 0;overflow:visible}.trk .ax{font-size:12px;fill:#5b6575}.trk .vl{font-size:13px;font-weight:700}.trk .lg{stroke:#14213d;stroke-width:3}.trk .lm{stroke:#1e88e5;stroke-width:3;stroke-dasharray:7 5}.trk .pg{fill:#14213d}.trk .pm{fill:#fff;stroke:#1e88e5;stroke-width:3}.trk .gcol{fill:#14213d}.trk .mcol{fill:#1e88e5}
+.trk{display:block;width:100%;max-width:820px;height:auto;margin:6px auto 0;overflow:visible}.trk .ax{font-size:12px;fill:#5b6575}.trk .vl{font-size:13px;font-weight:700}.trk .lg{stroke:#14213d;stroke-width:3}.trk .lm{stroke:#1e88e5;stroke-width:3;stroke-dasharray:7 5}.trk .pg{fill:#14213d}.trk .pm{fill:#fff;stroke:#1e88e5;stroke-width:3}.trk .gcol{fill:#14213d}.trk .mcol{fill:#1e88e5}.trk .nm{font-size:11px;fill:#3d4a5c;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .key-g,.key-m{display:inline-block;width:18px;height:0;border-top:3px solid #14213d;vertical-align:middle;margin-right:4px}.key-m{border-top:3px dashed #1e88e5}
 .wbnote{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}.wbmode .rc{min-width:32px;font-size:15px;padding:5px 6px}.wbmode .mktot{font-size:16px}
 .entcta{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--blue);background:#f3f8ff}
@@ -217,6 +217,7 @@ function renderDash(){
   w.slice(0,5).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div>'});
   h+='</div>'}
  $('sDash').innerHTML=h+'</div></div>'+trackerCard();
+ $('sDash').querySelectorAll('[data-trkn]').forEach(function(b){b.onclick=function(){TRKNAMES=!TRKNAMES;try{localStorage.setItem('sj_trkn',TRKNAMES?'1':'0')}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-trk]').forEach(function(b){b.onclick=function(){TRKMODE=b.dataset.trk;try{localStorage.setItem('sj_trk',TRKMODE)}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
  $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go)}});
@@ -230,12 +231,15 @@ var TRKMODE=(function(){try{return localStorage.getItem('sj_trk')||'time'}catch(
 function trkSort(list){var first={};list.forEach(function(e){var k=e.setId?'s'+e.setId:'e'+e.id;first[k]=Math.min(first[k]===undefined?Infinity:first[k],e.id)});
  return list.slice().sort(TRKMODE==='paper'?function(a,b){var ga=first[a.setId?'s'+a.setId:'e'+a.id],gb=first[b.setId?'s'+b.setId:'e'+b.id];return ga-gb||(a.paper||0)-(b.paper||0)||a.id-b.id}
   :function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id})}
+var TRKNAMES=(function(){try{return localStorage.getItem('sj_trkn')==='1'}catch(e){return false}})();
+// Split a paper name into at most two short lines that fit above its point.
+function wrap2(txt,max){var w=String(txt).split(/\s+/),a='',b='';w.forEach(function(x){if(!b&&(a+' '+x).trim().length<=max)a=(a+' '+x).trim();else b=(b+' '+x).trim()});if(b.length>max)b=b.slice(0,max-1)+'…';if(a.length>max)a=a.slice(0,max-1)+'…';return b?[a,b]:[a]}
 function trkLabel(e){var sn=e.set?e.set.name:'';if(TRKMODE==='paper'&&e.set)return 'P'+e.paper+' '+sn;if(e.date)return niceIso(e.date);return e.set?'P'+e.paper+' '+sn:e.name.replace(/^GCSE (Statistics|Maths|Mathematics)\s*/i,'')}
 function trackerCard(){
  if(!EXAMS.length)return '';
  var L=trkSort(EXAMS).map(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
   return{label:trkLabel(e),name:e.name,got:sc.got,max:sc.max,grade:g,gnum:g===null?null:(g==='U'?0:+g)}});
- var MX=Math.max.apply(null,L.map(function(x){return x.max}).concat([1])),W=Math.max(300,Math.min(820,Math.min(window.innerWidth-32,1116)-34)),H=W<500?230:250,l=40,r=44,t=22,b=40,pw=W-l-r,ph=H-t-b,n=L.length,ins=n===1?0:Math.min(40,pw/6);
+ var MX=Math.max.apply(null,L.map(function(x){return x.max}).concat([1])),W=Math.max(300,Math.min(820,Math.min(window.innerWidth-32,1116)-34)),H=(W<500?230:250)+(TRKNAMES?40:0),l=40,r=44,t=TRKNAMES?62:22,b=40,pw=W-l-r,ph=H-t-b,n=L.length,ins=n===1?0:Math.min(40,pw/6);
  var X=function(i){return n===1?l+pw/2:l+ins+i*(pw-2*ins)/(n-1)},YG=function(g){return t+ph-ph*g/9},YM=function(m){return t+ph-ph*m/MX};
  var sv='<svg viewBox="0 0 '+W+' '+H+'" class="trk" role="img" aria-label="Exam results tracker">';
  for(var g=0;g<=9;g++){var y=YG(g);sv+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#e8ecf1"/><text x="'+(l-8)+'" y="'+(y+4)+'" text-anchor="end" class="ax gcol">'+(g===0?'U':g)+'</text>'}
@@ -249,9 +253,11 @@ function trackerCard(){
   sv+='<circle cx="'+px+'" cy="'+ym+'" r="5" class="pm"><title>'+x.name+': '+x.got+' / '+x.max+'</title></circle><text x="'+px+'" y="'+(gAbove?ym+20:ym-10)+'" text-anchor="middle" class="vl mcol">'+x.got+'</text>';
   if(yg!==null)sv+='<circle cx="'+px+'" cy="'+yg+'" r="6" class="pg"><title>'+x.name+': grade '+x.grade+'</title></circle><text x="'+px+'" y="'+(gAbove?yg-11:yg+21)+'" text-anchor="middle" class="vl gcol">'+x.grade+'</text>';
   var anc=n>1&&i===0?'start':n>1&&i===n-1?'end':'middle',mxl=Math.max(8,Math.floor((n>1?(pw-2*ins)/(n-1):pw)/7.5));
+  if(TRKNAMES){var top=Math.min(ym,yg===null?ym:yg)-27,ln=wrap2(x.name,Math.max(10,Math.floor((n>1?(pw-2*ins)/(n-1):pw)/7.6))),tx=anc==='start'?px-ins+2:anc==='end'?px+ins-2:px;
+   ln.forEach(function(s2,j){sv+='<text x="'+tx+'" y="'+(top-(ln.length-1-j)*13)+'" text-anchor="'+anc+'" class="nm">'+esc(s2)+'</text>'})}
   sv+='<text x="'+(anc==='start'?px-ins+2:anc==='end'?px+ins-2:px)+'" y="'+(H-b+20)+'" text-anchor="'+anc+'" class="ax">'+(x.label.length>mxl?x.label.slice(0,mxl-1)+'…':x.label)+'</text>'});
  sv+='</svg>';
- return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong>Exam tracker</strong><span class="trkmode"><button data-trk="time"'+(TRKMODE==='time'?' class="on"':'')+'>Over time</button><button data-trk="paper"'+(TRKMODE==='paper'?' class="on"':'')+'>Paper order</button></span></div><span class="small"><span class="key-g"></span>Grade &nbsp; <span class="key-m"></span>Marks out of '+MX+'</span></div>'+sv+(n===1?'<div class="small">Your line will grow as you sit more exams.</div>':'')+'</div>';
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong>Exam tracker</strong><span class="trkmode"><button data-trk="time"'+(TRKMODE==='time'?' class="on"':'')+'>Over time</button><button data-trk="paper"'+(TRKMODE==='paper'?' class="on"':'')+'>Paper order</button></span><button class="linkbtn" data-trkn="1">'+(TRKNAMES?'Hide paper names':'Show paper names')+'</button></div><span class="small"><span class="key-g"></span>Grade &nbsp; <span class="key-m"></span>Marks out of '+MX+'</span></div>'+sv+(n===1?'<div class="small">Your line will grow as you sit more exams.</div>':'')+'</div>';
 }
 // ---- Student self-entry of exam marks ----
 function openEntry(id){var e=ALLEX.filter(function(x){return x.id===id})[0];if(!e)return;sTab('mock');ENTRY={exam:e,marks:(e.marks||e.questions.map(function(){return null})).slice(),imgs:[]};
