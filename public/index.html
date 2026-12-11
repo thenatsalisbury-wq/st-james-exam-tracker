@@ -65,6 +65,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
 #demoPick{display:none;margin:-4px 0 12px}#demoPick.show{display:flex}
 .libcard{opacity:.85;border-style:dashed}
+.wtrow{cursor:pointer}.wtrow:hover{background:#f6f9fd}.wtlink{color:var(--blue);font-weight:600}.wtbox:not(:empty){padding:4px 0 10px}.wtq{margin-top:8px}.wtq .qimg{margin-top:6px}
 .trkmode{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden}.trkmode button{border:0;background:#fff;color:var(--ink);font-size:13px;padding:5px 12px}.trkmode button.on{background:var(--ink);color:#fff}
 #rowRes{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 40px rgba(20,33,61,.3);padding:22px 34px;text-align:center;min-width:300px}#rowRes .who{font-size:20px;font-weight:700}#rowRes .big{font-size:84px;font-weight:800;line-height:1.05;margin:6px 0}#rowRes .big small{font-size:34px;color:#5b6575}#rowRes .gr{display:inline-block;font-size:40px;font-weight:800;border-radius:12px;padding:4px 22px;margin:4px 0 10px}#rowRes .gr.ov3{background:#00b050;color:#fff}#rowRes .gr.ov2{background:#ffc000}#rowRes .gr.ov1{background:#ff6b6b;color:#fff}#rowRes .btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .setcard{border-left:4px solid var(--blue)}.pchip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#8a94a3}.pchip.on{background:#e3eefb;color:var(--blue)}
@@ -214,9 +215,10 @@ function renderDash(){
  h+='</div></div><div>';
  if(e){var w=weakTopics(e);h+='<div class="card"><strong>What to work on</strong><div class="small">From '+e.name+'</div>';
   if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
-  w.slice(0,5).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div>'});
+  w.slice(0,5).forEach(function(x,i){h+=wtRow(e,x,i)});
   h+='</div>'}
  $('sDash').innerHTML=h+'</div></div>'+trackerCard();
+ bindWt($('sDash'),EXAMS);
  $('sDash').querySelectorAll('[data-trkn]').forEach(function(b){b.onclick=function(){TRKNAMES=!TRKNAMES;try{localStorage.setItem('sj_trkn',TRKNAMES?'1':'0')}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-trk]').forEach(function(b){b.onclick=function(){TRKMODE=b.dataset.trk;try{localStorage.setItem('sj_trk',TRKMODE)}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
@@ -283,7 +285,15 @@ function drawEntry(){var E=ENTRY,e=E.exam,Q=e.questions,tot=Q.reduce(function(a,
   $('bEntSave').disabled=true;$('bEntSave').textContent='Saving…';
   call('PUT','/api/exams/'+e.id+'/mymarks',{marks:E.marks.map(Number)}).then(function(){ENTRY=null;MOCKSEL=e.id;goHome('mock')}).catch(function(x){$('bEntSave').disabled=false;$('bEntSave').textContent='Submit my marks';$('entMsg').textContent=x.message})};
 }
-function weakTopics(e){var m={};e.questions.forEach(function(q,k){var t=q.topic||'Other';m[t]=m[t]||{topic:t,got:0,max:0};m[t].got+=+e.marks[k]||0;m[t].max+=+q.max||0});
+// "What to work on": tap a topic to see the question(s) it came from, with the student's mark.
+function wtRow(e,x,i){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';
+ return '<div class="lrow wtrow" data-wt="'+i+'" data-ex="'+e.id+'" role="button" tabindex="0"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks · <span class="wtlink">Show question'+(x.n>1?'s':'')+' ▾</span></div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div><div class="wtbox" id="wt'+e.id+'_'+i+'"></div>'}
+function wtQuestions(e,topic){var h='';e.questions.forEach(function(q,k){if((q.topic||'Other')!==topic)return;var m=e.marks[k],mx=+q.max||0,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1');
+  h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Question '+q.q+'</strong><span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
+function bindWt(root,list){root.querySelectorAll('.wtrow').forEach(function(r){var go=function(){var e=list.filter(function(x){return x.id===+r.dataset.ex})[0],w=weakTopics(e)[+r.dataset.wt],box=$('wt'+e.id+'_'+r.dataset.wt),lk=r.querySelector('.wtlink');
+  if(box.innerHTML){box.innerHTML='';lk.textContent='Show question'+(w.n>1?'s':'')+' ▾';return}box.innerHTML=wtQuestions(e,w.topic);lk.textContent='Hide ▴'};
+  r.onclick=go;r.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
+function weakTopics(e){var m={};e.questions.forEach(function(q,k){var t=q.topic||'Other';m[t]=m[t]||{topic:t,got:0,max:0,n:0};m[t].got+=+e.marks[k]||0;m[t].max+=+q.max||0;m[t].n++});
  return Object.keys(m).map(function(k){var x=m[k];x.pct=x.max?x.got/x.max:1;return x}).filter(function(x){return x.max&&x.pct<1}).sort(function(a,b){return a.pct-b.pct||(b.max-b.got)-(a.max-a.got)})}
 function renderMock(){
  var h='';
@@ -305,13 +315,12 @@ function renderMock(){
  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>'+e.name+'</strong><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier||'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)</div></div></div>';
  h+='<div class="mgrid"><div class="card"><strong>What to work on</strong>';
  if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
- w.slice(0,6).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';
-  h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div>'+'</div>'});
+ w.slice(0,6).forEach(function(x,i){h+=wtRow(e,x,i)});
  h+='</div><div class="card" style="padding:8px"><table><tr><th>Q</th><th>Topic</th><th style="text-align:right">Mark</th></tr>';
  if(e._imgs.length)h+='<tr><td colspan="3" class="small" style="padding:6px 8px">Tap a question number to see the question.</td></tr>';
  e.questions.forEach(function(q,k){var m=e.marks[k],mx=+q.max||0,v=m===null||m===undefined?'–':m,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1'),hasI=e._imgs.indexOf(q.q)>=0;h+='<tr><td>'+(hasI?'<button class="qbtn" data-qi="'+k+'">'+q.q+'</button>':q.q)+'</td><td>'+(q.topic||'')+'</td><td style="text-align:right"><span class="mk '+cls+'">'+v+' / '+mx+'</span></td></tr>'});
  h+='</table></div></div>';
- $('sMock').innerHTML=h;$('bMockBack').onclick=function(){MOCKSEL=null;renderMock()};if($('bEditMine'))$('bEditMine').onclick=function(){openEntry(e.id)};
+ $('sMock').innerHTML=h;bindWt($('sMock'),EXAMS);$('bMockBack').onclick=function(){MOCKSEL=null;renderMock()};if($('bEditMine'))$('bEditMine').onclick=function(){openEntry(e.id)};
  $('sMock').querySelectorAll('[data-qi]').forEach(function(b){b.onclick=function(){var tr=b.closest('tr'),nx=tr.nextElementSibling;
   if(nx&&nx.classList.contains('qimgrow')){nx.remove();b.classList.remove('on');return}
   var q=e.questions[+b.dataset.qi],row=document.createElement('tr');row.className='qimgrow';row.innerHTML='<td colspan="3"><div class="qimg"><img src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'"></div></td>';tr.after(row);b.classList.add('on')}});
