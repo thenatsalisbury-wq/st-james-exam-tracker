@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/papers/*"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "st-james-exam-tracker", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "st-james-exam-tracker", "database_id": "95fae754-da7d-4347-9b5b-8a2e49dd35d3" }
   ],
   "observability": { "enabled": true }
 }

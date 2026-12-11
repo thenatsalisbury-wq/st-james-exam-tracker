@@ -1,4 +1,4 @@
--- St James Exam Tracker: full schema.
+-- St James Exam Tracker: full schema. Applied to the live database on 11 Dec 2026.
 CREATE TABLE classes (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE users (username TEXT PRIMARY KEY, pw_hash TEXT NOT NULL, salt TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('student','teacher')), class_id INTEGER REFERENCES classes(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE INDEX idx_users_class ON users(class_id);
