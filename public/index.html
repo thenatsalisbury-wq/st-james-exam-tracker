@@ -120,7 +120,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 #slips{display:none}.slip{border:1px dashed #999;padding:14px;margin:6px;display:inline-block;width:45%;font-size:15px;line-height:1.6;break-inside:avoid}
 
 .unit{font-family:var(--exam);font-size:20px;margin-left:4px}.exbadge{background:#e3eefb;color:var(--blue);border-radius:8px;padding:3px 9px;font-weight:700}.qimg.exq img{max-width:100%;display:block}.fxdone{border-left:4px solid var(--ok)}.badge.okb{background:#e8f5e9;color:#1b5e20}.pd.exq{width:auto;height:auto;background:none;color:#b0b8c4;font-size:13px;line-height:8px}.pd.exq.cur{color:var(--blue)}.pd.exq.ok{color:#00a650}
-.fixbtn{background:#fff3e0;color:#8a4b00;border:1px solid #ffb74d;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}.fixedtag{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}.fixcta{border-left:4px solid #ffb74d}.rulebar{margin:10px 20px 0;font-size:13px;font-weight:600;color:#5b6575;background:#f4f7fb;border-radius:8px;padding:6px 10px;display:inline-block}.setname{background:#eef1f5;border-radius:8px;padding:3px 9px;font-weight:600}.pgap{width:6px}.btn.wait{opacity:.55;cursor:not-allowed}#prevBox{display:none}.wans{padding:10px 14px;border-top:1px solid var(--line);line-height:1.8}.wans b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5b6575}.prevbox hr{border:0;border-top:1px solid var(--line);margin:14px 0}#bPrevQ{display:none}
+.fixbtn{background:#fff3e0;color:#8a4b00;border:1px solid #ffb74d;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}.fixedtag{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}.fixcta{border-left:4px solid #ffb74d}.rulebar{margin:10px 20px 0;font-size:13px;font-weight:600;color:#5b6575;background:#f4f7fb;border-radius:8px;padding:6px 10px;display:inline-block}.setname{background:#eef1f5;border-radius:8px;padding:3px 9px;font-weight:600}.pgap{width:6px}.upsum{display:flex;gap:6px;flex-wrap:wrap}.upsum span{background:#eef1f5;border-radius:10px;padding:6px 10px;font-size:12px;text-align:center;min-width:70px}.upsum b{display:block;font-size:20px}.upsum .up1{background:#ffebee;color:#b71c1c}.upsum .up2{background:#fff3e0;color:#8a4b00}.upsum .up3{background:#e8f5e9;color:#1b5e20}.uptbl td,.uptbl th{padding:6px 8px;text-align:left;white-space:nowrap}.upbar{display:inline-block;width:90px;height:8px;background:#e3e8ef;border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:6px}.upbar div{height:100%;background:var(--blue)}.upst{display:inline-block;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}.upst.up0{background:#f1f3f6;color:#8a94a3}.upst.up1{background:#ffebee;color:#b71c1c}.upst.up2{background:#fff3e0;color:#8a4b00}.upst.up3{background:#e8f5e9;color:#1b5e20}.upmuted td{opacity:.55}.btn.wait{opacity:.55;cursor:not-allowed}#prevBox{display:none}.wans{padding:10px 14px;border-top:1px solid var(--line);line-height:1.8}.wans b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5b6575}.prevbox hr{border:0;border-top:1px solid var(--line);margin:14px 0}#bPrevQ{display:none}
 .hidden{display:none}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
@@ -157,8 +157,8 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
  <div class="clsbar"><label for="clsSel">Class</label><select id="clsSel"></select><span class="small" id="clsCount"></span></div>
  <button id="bDemo" class="demoPill" type="button">▶ View as student</button>
  <div id="demoPick" class="row"><select id="demoStu"></select><button class="btn" id="bDemoGo" type="button">View</button></div>
- <div class="ttabs" id="tTabs"><button data-t="over" class="on">Overview</button><button data-t="exam">Exam Results</button><button data-t="stu">Students</button><button data-t="cls">Classes</button></div>
- <div id="tOver"></div><div id="tExam" class="hidden"></div><div id="tStu" class="hidden"></div><div id="tCls" class="hidden"></div>
+ <div class="ttabs" id="tTabs"><button data-t="over" class="on">Overview</button><button data-t="exam">Exam Results</button><button data-t="upg">Upgrades</button><button data-t="stu">Students</button><button data-t="cls">Classes</button></div>
+ <div id="tOver"></div><div id="tExam" class="hidden"></div><div id="tUpg" class="hidden"></div><div id="tStu" class="hidden"></div><div id="tCls" class="hidden"></div>
 </section>
 </main>
 <script>
@@ -255,7 +255,7 @@ function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(functio
  if(t==='dash')renderDash();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
 document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null;SETSEL=null}sTab(b.dataset.s)}});
 function fixCtas(){var h='';EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed||k<0||e.marks[k]>=+e.questions[k].max)return;
-  h+='<div class="card entcta fixcta"><div><strong>🔧 Fix up Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. '+(f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
+  h+='<div class="card entcta fixcta"><div><strong>⬆ Upgrade Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. '+(f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
 function renderDash(){
  var name=DEMO?DEMOU:USER.username;
  var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+fixCtas()+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
@@ -347,7 +347,7 @@ function wtRow(e,x,i){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935
  return '<div class="lrow wtrow" data-wt="'+i+'" data-ex="'+e.id+'" role="button" tabindex="0"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks · <span class="wtlink">Show question'+(x.n>1?'s':'')+' ▾</span></div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div><div class="wtbox" id="wt'+e.id+'_'+i+'"></div>'}
 function wtQuestions(e,topic){var h='';e.questions.forEach(function(q,k){if((q.topic||'Other')!==topic)return;var m=e.marks[k],mx=+q.max||0,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1');
   var fx=(e.fix||{})[q.q];
-  h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Question '+q.q+'</strong><span style="display:flex;gap:6px;align-items:center">'+(fx?(fx.fixed?'<span class="fixedtag">✓ Fixed</span>':'<button class="fixbtn" data-fix="'+e.id+'" data-fq="'+esc(q.q)+'">🔧 '+(fx.started?'Carry on fixing':'Fix this question')+'</button>'):'')+'<span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
+  h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Question '+q.q+'</strong><span style="display:flex;gap:6px;align-items:center">'+(fx?(fx.fixed?'<span class="fixedtag">✓ Upgraded</span>':'<button class="fixbtn" data-fix="'+e.id+'" data-fq="'+esc(q.q)+'">⬆ '+(fx.started?'Carry on upgrading':'Upgrade this question')+'</button>'):'')+'<span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
 function bindWt(root,list){root.querySelectorAll('.wtrow').forEach(function(r){var go=function(){var e=list.filter(function(x){return x.id===+r.dataset.ex})[0],w=weakTopics(e)[+r.dataset.wt],box=$('wt'+e.id+'_'+r.dataset.wt),lk=r.querySelector('.wtlink');
   if(box.innerHTML){box.innerHTML='';lk.textContent='Show question'+(w.n>1?'s':'')+' ▾';return}box.innerHTML=wtQuestions(e,w.topic);lk.textContent='Hide ▴';
   box.querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();openFix(+b.dataset.fix,b.dataset.fq)}})};
@@ -397,9 +397,9 @@ function drawClsBar(){var s=$('clsSel');s.innerHTML=CLASSES.length?CLASSES.map(f
 $('clsSel').onchange=function(){CLS=+this.value;saveCls();RESV=null;MKED=null;EXED=null;SETNEW=false;$('demoPick').classList.remove('show');drawClsBar();tTab(TT)};
 function goTeacher(){show('teacher');return loadClasses().then(function(){tTab(CLASSES.length?TT:'cls')})}
 function tTab(t){hideRowRes();TT=t;document.querySelectorAll('#tTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
- ['over','exam','stu','cls'].forEach(function(x){$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
+ ['over','exam','upg','stu','cls'].forEach(function(x){$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(!CLS&&t!=='cls'){$('t'+t[0].toUpperCase()+t.slice(1)).innerHTML='<div class="card">Create your first class in the <b>Classes</b> tab to get started.</div>';return}
- if(t==='over')renderOverview();if(t==='exam')renderExams();if(t==='stu')renderStu();if(t==='cls')renderClasses()}
+ if(t==='over')renderOverview();if(t==='upg')renderUpgrades();if(t==='exam')renderExams();if(t==='stu')renderStu();if(t==='cls')renderClasses()}
 document.querySelectorAll('#tTabs button').forEach(function(b){b.onclick=function(){RESV=null;MKED=null;EXED=null;SETV=null;SETNEW=false;tTab(b.dataset.t)}});
 $('bDemo').onclick=function(){var p=$('demoPick');if(p.classList.contains('show')){p.classList.remove('show');return}
  API.listStudents(CLS).then(function(S){if(!S.length){$('demoStu').innerHTML='<option>No students in this class yet</option>';$('bDemoGo').disabled=true}else{$('demoStu').innerHTML=S.map(function(s){return '<option>'+s.username+'</option>'}).join('');$('bDemoGo').disabled=false}p.classList.add('show')})};
@@ -516,6 +516,29 @@ function drawSet(){var set=SETLIST.filter(function(s){return s.id===SETV})[0];if
   $('bScDel').onclick=function(){if(confirmBox('Delete the set '+set.name+'? Its papers and results are kept, as single papers.'))call('DELETE','/api/t/sets/'+set.id).then(function(){SETV=null;renderExams()})}};
 })}
 
+// Upgrades tab: each upgrade (practice sets + the exam question again) and every student's progress on it.
+function renderUpgrades(){Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS),call('GET','/api/t/fixups?cls='+CLS)]).then(function(r){
+ var EX=r[0],S=r[1].map(function(x){return x.username}),RES=r[2],F=r[3],h='<div class="card"><strong>Upgrades · '+esc(clsName())+'</strong><div class="small">Students who dropped marks on a question work through its practice sets, then try the exam question again. Getting it right marks the question as upgraded. Their exam mark doesn’t change. Click a student to see their dashboard.</div></div>';
+ var list=F.fixups.map(function(u){u.exam=EX.filter(function(e){return e.id===u.exam_id})[0];return u}).filter(function(u){return u.exam&&(u.exam.classes[CLS]||u.exam.counts[CLS])});
+ if(!list.length){$('tUpg').innerHTML=h+'<div class="card small">No upgrades for '+esc(clsName())+' yet. Tell me which exam question you’d like students to upgrade and I’ll write its practice sets.</div>';return}
+ list.forEach(function(u,ui){var e=u.exam,qi=e.questions.findIndex(function(q){return q.q===u.q}),mx=qi<0?0:+e.questions[qi].max,cnt={need:0,none:0,prog:0,exam:0,up:0},rows=[];
+  S.forEach(function(st){var m=(RES[e.id]||{})[st],mk=m?m[qi]:undefined,pr=F.progress.filter(function(x){return x.username===st&&x.exam_id===u.exam_id&&x.q===u.q})[0],need=mk!==undefined&&mk!==null&&+mk<mx,stt,cls,ord;
+   if(pr&&pr.fixed){stt='✓ Upgraded';cls='up3';ord=3;cnt.up++}
+   else if(!need&&!pr){stt=mk===undefined||mk===null?'Didn’t sit':'Full marks';cls='up0';ord=5}
+   else if(!pr){stt='Not started';cls='up1';ord=4;cnt.none++}
+   else if(pr.done<u.n){stt='Practising';cls='up2';ord=1;cnt.prog++}
+   else{stt=pr.examTries?'Missed exam question ×'+pr.examTries:'Exam question to go';cls='up2';ord=2;cnt.exam++}
+   if(need)cnt.need++;
+   rows.push({u:st,mk:mk,need:need,pr:pr,stt:stt,cls:cls,ord:ord})});
+  rows.sort(function(a,b){return a.ord-b.ord||a.u.localeCompare(b.u)});
+  h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start"><div><div class="small" style="font-weight:700;color:var(--blue)">'+esc(e.name)+'</div><strong style="font-size:18px">Question '+esc(u.q)+' · '+esc(u.title)+'</strong><div class="small">'+u.sets+' sets of 3 ('+u.n+' questions), then the exam question · '+mx+' mark'+(mx===1?'':'s')+'</div></div>'+
+   '<div class="upsum"><span><b>'+cnt.need+'</b>need it</span><span class="up1"><b>'+cnt.none+'</b>not started</span><span class="up2"><b>'+(cnt.prog+cnt.exam)+'</b>in progress</span><span class="up3"><b>'+cnt.up+'</b>upgraded</span></div></div>';
+  h+='<div class="grid" style="margin-top:10px"><table class="uptbl"><tr><th>Student</th><th>Exam mark</th><th>Practice</th><th>Right first time</th><th>Status</th><th>Last active</th></tr>'+rows.map(function(x){var pr=x.pr,pc=pr?Math.round(100*pr.done/u.n):0;
+   return '<tr class="'+(x.ord===5?'upmuted':'')+'"><td><button class="stuname" data-u="'+x.u+'">'+x.u+'</button></td><td>'+(x.mk===undefined||x.mk===null?'–':'<span class="mk '+(+x.mk>=mx?'mk3':+x.mk>0?'mk2':'mk1')+'">'+x.mk+' / '+mx+'</span>')+'</td><td>'+(pr?'<div class="upbar"><div style="width:'+pc+'%"></div></div><span class="small">'+pr.done+' / '+u.n+'</span>':'–')+'</td><td>'+(pr&&pr.done?pr.first+' / '+pr.done+(pr.missed?' <span class="small">('+pr.missed+' missed)</span>':''):'–')+'</td><td><span class="upst '+x.cls+'">'+x.stt+'</span></td><td class="small">'+(pr&&pr.updated?niceWhen(pr.updated):'–')+'</td></tr>'}).join('')+'</table></div></div>'});
+ $('tUpg').innerHTML=h;
+ $('tUpg').querySelectorAll('.stuname').forEach(function(b){b.onclick=function(){enterDemo(b.dataset.u)}});
+})}
+function niceWhen(t){var d=new Date(t.replace(' ','T')+'Z');if(isNaN(d))return t;var mins=Math.round((Date.now()-d)/60000);if(mins<2)return 'just now';if(mins<60)return mins+' min ago';var hrs=Math.round(mins/60);if(hrs<24)return hrs+' h ago';return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
 // Classes tab
 function renderClasses(){API.classes().then(function(L){CLASSES=L;drawClsBar();
  var h='<div class="card"><strong>Add a class</strong><div class="row" style="margin:10px 0 0"><input type="text" id="newCls" placeholder="e.g. 11X Maths" maxlength="40" style="flex:1"><button class="btn" id="bAddCls">Add class</button></div><div class="small bad" id="clsMsg"></div></div>';
@@ -758,7 +781,7 @@ function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})
   var sv=r.progress||{};
   state={i:sv.i||0,res:(sv.res||[]).slice(),tries:0,ex:sv.ex||{tries:0,fixed:false}};
   while(state.i<FX.qs.length&&state.res[state.i])state.i++;   // carry on from the first unanswered question
-  $('pTitle').textContent='Fix-up: Question '+q+' · '+r.title;show('practice');window.scrollTo(0,0);render();
+  $('pTitle').textContent='Upgrade: Question '+q+' · '+r.title;show('practice');window.scrollTo(0,0);render();
  }).catch(function(x){alert(x.message)})}
 function closeFix(){var id=FX?FX.exam.id:null;FX=null;MOCKSEL=id;SETSEL=null;goHome('mock').then(function(){window.scrollTo(0,0)})}
 function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex},fixed:!!state.ex.fixed}).catch(function(){netError()})}
@@ -815,7 +838,7 @@ function record(ok){state.res[state.i]={ok:ok,tries:state.tries};fixBar();persis
 function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,R=state.res.filter(Boolean),c1=R.filter(function(r){return r.ok&&r.tries===1}).length,cl=R.filter(function(r){return r.ok&&r.tries>1}).length,cm=R.filter(function(r){return !r.ok}).length;
  var h='<div class="card fxdone"><strong>All '+FX.sets.length+' sets complete ✓ — now the exam question</strong><div class="small">Right first time: '+c1+' · Right after more tries: '+cl+' · Missed: '+cm+'</div></div>';
  h+='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>'+esc(e.name)+'</span><span class="exbadge">The exam question</span></div>';
- if(state.ex.fixed)h+='<div class="badge okb" style="margin:12px 20px 0">✓ Fixed — you got this exam question right</div>';
+ if(state.ex.fixed)h+='<div class="badge okb" style="margin:12px 20px 0">✓ Upgraded — you got this exam question right</div>';
  h+='<div class="paper"><div class="qimg exq"><img src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(FX.q)+'" alt="Question '+FX.q+'"></div>';
  X.parts.forEach(function(p,k){h+=partHtml(p,k)});
  h+='<div class="marks">('+mk+')</div></div><div class="qfb" id="qfb"></div>';
@@ -829,11 +852,11 @@ function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,R=state.res.filter(Bo
   if(r===null){fb.className='fb bad';fb.textContent='Enter an answer first';return}
   tries++;state.ex.tries=(state.ex.tries||0)+1;el.querySelector('.box').classList.toggle('ok',r);el.querySelector('.box').classList.toggle('bad',!r);
   if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el);state.ex.fixed=true;persist();fixBar();$('worked').classList.add('show');
-   qfb('ok','🎉','Fixed! You got the exam question right'+(tries===1?' first time':'')+' · '+mk+' / '+mk+' marks');var b=$('bCheck');b.textContent='Back to my exam';b.classList.add('go');b.onclick=closeFix;return}
+   qfb('ok','🎉','Upgraded! You got the exam question right'+(tries===1?' first time':'')+' · '+mk+' / '+mk+' marks');var b=$('bCheck');b.textContent='Back to my exam';b.classList.add('go');b.onclick=closeFix;return}
   persist();
   if(tries===1){fb.className='fb bad';fb.textContent='✗';qfb('try','↺','Not quite — check your working and try again.');$('bCheck').textContent='Check again';return}
   fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(X.parts[0]);lockPart(el);$('worked').classList.add('show');
-  qfb('bad','✗','Not fixed yet. Read the mark scheme carefully, then practise again or try the exam question again.');
+  qfb('bad','✗','Not upgraded yet. Read the mark scheme carefully, then practise again or try the exam question again.');
   var b=$('bCheck');b.onclick=function(){if(!b.disabled)renderExamQ()};countdown(b,10,'Try the exam question again');$('bRedo').disabled=true;setTimeout(function(){if($('bRedo'))$('bRedo').disabled=false},10000);$('worked').scrollIntoView({behavior:'smooth',block:'nearest'});
  };
 }

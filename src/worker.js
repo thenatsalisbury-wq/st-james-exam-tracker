@@ -309,10 +309,13 @@ async function api(req, env, url) {
     return json({ saved: rows.length });
   }
   if (p === '/api/t/fixups' && m === 'GET') {
+    // Upgrades: every upgrade, and each student's progress in one class.
     const c = clsId(url.searchParams.get('cls'));
-    const fx = (await DB.prepare('SELECT exam_id, q, title FROM fixups').all()).results;
-    const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.data FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?').bind(c || -1).all()).results
-      .map(r => { const d = JSON.parse(r.data); return { username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: (d.res || []).filter(Boolean).length }; });
+    const fx = (await DB.prepare('SELECT exam_id, q, title, content FROM fixups').all()).results
+      .map(r => { const k = JSON.parse(r.content); return { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length }; });
+    const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?').bind(c || -1).all()).results
+      .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
+        return { username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at }; });
     return json({ fixups: fx, progress: pr });
   }
   if (p === '/api/t/overview' && m === 'GET') {
