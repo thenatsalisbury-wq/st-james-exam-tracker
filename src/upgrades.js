@@ -1,0 +1,29 @@
+// Upgrades written in the repo. Each one is copied into the database (fixups table) when the teacher
+// opens the Upgrades tab, so adding a topic is: write its file, list it here, push.
+// New upgrades start Off for every class (no row in upgrade_classes) until the teacher releases them.
+import p2q21 from '../fixups/exam2-q21-polygons.json';
+import p1q25 from '../fixups/exam1-q25-cuboids.json';
+
+export const UPGRADES = [
+  { exam_id: 2, q: '21', content: p2q21 },
+  { exam_id: 1, q: '25', content: p1q25 },
+];
+
+// Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
+export async function syncUpgrades(DB) {
+  const have = {};
+  (await DB.prepare('SELECT exam_id, q, content FROM fixups').all()).results.forEach(r => { have[r.exam_id + '|' + r.q] = r.content; });
+  const exams = new Set((await DB.prepare('SELECT id FROM exams').all()).results.map(r => r.id));
+  const stmts = [];
+  for (const u of UPGRADES) {
+    if (!exams.has(u.exam_id)) continue;
+    const c = JSON.stringify(u.content), old = have[u.exam_id + '|' + u.q];
+    if (old !== undefined && (old === c || sameJson(old, u.content))) continue;
+    stmts.push(DB.prepare('INSERT INTO fixups (exam_id, q, title, content) VALUES (?, ?, ?, ?) ON CONFLICT (exam_id, q) DO UPDATE SET title = excluded.title, content = excluded.content')
+      .bind(u.exam_id, u.q, u.content.title, c));
+  }
+  if (stmts.length) await DB.batch(stmts);
+  return stmts.length;
+}
+function sameJson(a, b) { try { return canon(JSON.parse(a)) === canon(b); } catch (e) { return false; } }
+function canon(v) { return Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v); }

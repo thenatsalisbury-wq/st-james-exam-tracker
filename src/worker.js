@@ -1,3 +1,4 @@
+import { syncUpgrades } from './upgrades.js';
 // St James Exam Tracker — API (Cloudflare Worker + D1)
 // Built from the exam features of Vertexly Statistics, with classes added.
 const SESSION_DAYS = 30;
@@ -329,6 +330,7 @@ async function api(req, env, url) {
     return json({ saved: rows.length });
   }
   if (p === '/api/t/fixups' && m === 'GET') {
+    await syncUpgrades(DB);   // bring in any upgrades added to the repo since last time
     // Upgrades for one class: each upgrade (with its questions when ?exam= is given) and every student's saved progress,
     // including each answer they typed and the time spent, for the live view.
     const c = clsId(url.searchParams.get('cls')), ex = clsId(url.searchParams.get('exam'));
