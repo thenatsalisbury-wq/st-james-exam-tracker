@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>St James Exam Tracker</title><meta name="robots" content="noindex">
+<style>
+:root{--ink:#14213d;--blue:#1565c0;--soft:#f4f7fb;--ok:#2e7d32;--bad:#c62828;--line:#dde3ea}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fafbfc}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header .tabs button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:6px;padding:6px 10px;margin-left:4px;font-size:14px}
+header .tabs button.on{background:#fff;color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:16px}
+@media(min-width:900px){main{max-width:1180px;padding:24px 32px}header{padding:14px 32px}header h1{font-size:21px}.dgrid,.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}.stabs{max-width:640px}.demoPill{max-width:360px}.q{font-size:20px}.mockList{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}}
+@media(min-width:1300px){main{max-width:1320px}.cgrid{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select,input[type=text],input[type=password]{font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+select{flex:1;min-width:140px}
+.btn{font-size:16px;padding:10px 16px;border-radius:8px;border:0;background:var(--blue);color:#fff;font-weight:600}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.meta{font-size:13px;color:#5b6575;margin-bottom:8px;display:flex;justify-content:space-between}
+.inwrap{display:flex;gap:6px}.inwrap input{flex:1}.symbtn{font-size:15px;padding:0 12px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:600}
+.loginCard{max-width:380px;margin:24px auto 12px;padding:24px}.loginCard h2{margin:8px 0 4px;text-align:center}.loginCard label{display:block;font-weight:600;margin:14px 0 6px}.loginCard input{width:100%}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sub{color:#5b6575;font-size:14px;text-align:center}.demo{text-align:center;font-size:13px;color:#5b6575;background:#fff8e1;border-radius:8px;padding:8px;max-width:380px;margin:0 auto}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px}.topic h3{margin:0 0 6px;font-size:17px}.topic .mini{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:100%;margin-top:6px}.topic .mini div{height:100%;background:var(--blue)}
+.topic .stat{font-size:13px;color:#5b6575}
+.gradeBig{font-size:56px;font-weight:800;line-height:1;color:var(--ink)}.gradeCard{display:flex;align-items:center;gap:18px}
+.lrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lrow:first-of-type{border-top:0}.lrow .grow{flex:1;min-width:0}
+.mk{display:inline-block;min-width:44px;text-align:center;border-radius:5px;padding:2px 6px;font-size:13px;font-weight:600}.mk3{background:#00b050;color:#fff}.mk2{background:#ffc000;color:#3d2a00}.mk1{background:#ff0000;color:#fff}
+.wbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.wbar div{height:100%}
+.bgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.bgrid label{font-size:12px;text-align:center;color:#5b6575}.bgrid input{width:100%;font-size:15px;padding:6px 2px;text-align:center;border:1px solid var(--line);border-radius:6px}
+.mkgrid td,.mkgrid th{padding:3px;text-align:center;white-space:nowrap}.mkgrid th{font-size:12px}.mkin{width:42px;font-size:15px;padding:5px 2px;text-align:center;border:1px solid var(--line);border-radius:5px}.mkin.rag3{background:#00b050;color:#fff;border-color:#00b050}.mkin.rag2{background:#ffc000;border-color:#ffc000}.mkin.rag1{background:#ff0000;color:#fff;border-color:#ff0000}.mkin.over{border:2px dashed #000;background:#fff;color:var(--bad)}.mktot{font-weight:700}
+.rc{display:inline-block;min-width:26px;padding:3px 4px;border-radius:4px;font-size:13px;font-weight:600}.rc.rag3{background:#00b050;color:#fff}.rc.rag2{background:#ffc000}.rc.rag1{background:#ff0000;color:#fff}.resgrid td,.resgrid th{padding:2px}.avgrow td{border-top:2px solid var(--ink);font-weight:700}
+.qbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 6px;font-size:12px;font-weight:700;color:var(--blue);cursor:pointer}.qbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qpanel{border:2px solid var(--ink)}.qpgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px}.qimg img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}@media(min-width:900px){.qpgrid{grid-template-columns:3fr 2fr}}
+.trk{display:block;width:100%;max-width:820px;height:auto;margin:6px auto 0;overflow:visible}.trk .ax{font-size:12px;fill:#5b6575}.trk .vl{font-size:13px;font-weight:700}.trk .lg{stroke:#14213d;stroke-width:3}.trk .lm{stroke:#1e88e5;stroke-width:3;stroke-dasharray:7 5}.trk .pg{fill:#14213d}.trk .pm{fill:#fff;stroke:#1e88e5;stroke-width:3}.trk .gcol{fill:#14213d}.trk .mcol{fill:#1e88e5}
+.key-g,.key-m{display:inline-block;width:18px;height:0;border-top:3px solid #14213d;vertical-align:middle;margin-right:4px}.key-m{border-top:3px dashed #1e88e5}
+.wbnote{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}.wbmode .rc{min-width:32px;font-size:15px;padding:5px 6px}.wbmode .mktot{font-size:16px}
+.entcta{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--blue);background:#f3f8ff}
+.entrow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.entrow:first-child{border-top:0}.entq{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.entq strong{font-size:17px;min-width:44px}.entin{display:flex;align-items:center;gap:6px}.entin .mkin{width:56px;font-size:18px;padding:6px}.entimg{grid-column:1/-1}.entimg img{max-width:100%;border:1px solid var(--line);border-radius:6px}
+.entbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:5}.entbar .in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.selfsw{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}.selfsw .switch{transform:scale(.8);transform-origin:left center}.selfmk{color:var(--blue);font-weight:700}
+.stabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.stabs button{padding:8px 4px;font-size:13px;text-align:center}
+.demoPill{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:22px;border:2px solid var(--ok);background:#e8f5e9;color:#1b5e20;font-size:15px;font-weight:700}
+#demoBar{background:#e8f5e9;color:#1b5e20;padding:8px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#demoBar.hidden{display:none}#demoBar button{background:#1b5e20;color:#fff;border:0;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:600}
+.ttabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.ttabs button{flex:0 0 auto;font-size:15px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink)}.ttabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{overflow-x:auto}.grid table{min-width:100%}.grid th{font-size:12px;color:#5b6575;font-weight:600}.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#fff;font-weight:600}
+.cell{display:inline-block;min-width:74px;padding:6px 8px;border-radius:6px;font-size:13px;text-align:center;cursor:pointer;border:1px solid transparent}.cell.sel{border-color:var(--ink)}
+.c0{background:#f1f3f6;color:#8a94a3}.c1{background:#ffebee}.c2{background:#fff3e0}.c3{background:#e8f5e9}
+.key span{display:inline-block;margin-right:10px;font-size:12px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.switch{position:relative;width:48px;height:28px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;background:#cfd6df;border-radius:14px;transition:.2s}.switch span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+span{background:var(--ok)}.switch input:checked+span:before{transform:translateX(20px)}
+.small{font-size:13px;color:#5b6575}.linkbtn{background:none;border:0;color:var(--blue);font-size:14px;padding:4px 6px}
+.newpw{font-family:ui-monospace,Menlo,monospace;background:#fff8e1;padding:2px 6px;border-radius:4px}
+@media print{body *{visibility:hidden}#slips,#slips *{visibility:visible}#slips{position:absolute;left:0;top:0;width:100%}}
+#slips{display:none}.slip{border:1px dashed #999;padding:14px;margin:6px;display:inline-block;width:45%;font-size:15px;line-height:1.6;break-inside:avoid}
+.badge{display:inline-block;background:#fff3e0;color:#8a4b00;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top;text-align:left}
+body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
+.clsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.clsbar label{font-weight:700}.clsbar select{flex:0 1 260px;font-weight:700}
+.clsTag{display:inline-block;background:#e3eefb;color:var(--blue);border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700;vertical-align:middle}
+.clsChecks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.clsChecks label{font-size:15px;display:flex;align-items:center;gap:4px}
+.ovgrid td,.ovgrid th{text-align:center;white-space:nowrap;padding:4px 6px}.ovgrid td:first-child,.ovgrid th:first-child{text-align:left}
+.ovc{display:inline-block;min-width:64px;border-radius:6px;padding:4px 6px;line-height:1.15}.ovc b{display:block;font-size:18px}.ovc span{font-size:11px}
+.ov3{background:#e8f5e9}.ov2{background:#fff3e0}.ov1{background:#ffebee}.ov0{color:#9aa4b2}
+.stuname{background:none;border:0;color:var(--blue);font-weight:600;font-size:14px;padding:0;cursor:pointer;text-align:left}
+.up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
+#demoPick{display:none;margin:-4px 0 12px}#demoPick.show{display:flex}
+.libcard{opacity:.85;border-style:dashed}
+.hidden{display:none}
+</style></head><body>
+<header><h1>St James Exam Tracker</h1>
+<div class="tabs hidden" id="userArea"><span id="who" style="margin-right:6px;font-size:14px;opacity:.85"></span><button id="bLogout">Log out</button></div></header>
+<div id="netErr" class="hidden" style="background:#ffebee;color:#c62828;padding:8px 16px;font-size:14px;text-align:center">Couldn't save — check your internet connection.</div>
+<div id="demoBar" class="hidden"><span id="demoTxt">👁 Student view</span><button id="bExitDemo" type="button">Back to dashboard</button></div>
+<main>
+<section id="login">
+ <div class="card loginCard">
+  <div class="logo" style="font-size:22px">SJ</div>
+  <h2>Log in</h2>
+  <p class="sub">Use the username and password your teacher gave you.</p>
+  <div id="loginSlot"><form id="loginForm" autocomplete="on">
+   <label for="lUser">Username</label>
+   <input type="text" id="lUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. 11x07">
+   <label for="lPass">Password</label>
+   <div class="inwrap"><input type="password" id="lPass" name="password" autocomplete="current-password" placeholder="Password"><button type="button" class="symbtn" id="bShow">Show</button></div>
+   <div class="fb bad" id="lErr"></div>
+   <button class="btn" type="submit" id="bLogin" style="width:100%;margin-top:14px">Log in</button>
+  </form></div>
+  <p class="sub" style="margin-top:14px">Forgotten your password? Ask your teacher to reset it.</p>
+ </div>
+</section>
+<section id="home" class="hidden">
+ <div class="ttabs stabs"><button data-s="dash" class="on">Dashboard</button><button data-s="mock">My Exams</button></div>
+ <div id="sDash"></div>
+ <div id="sMock" class="hidden"></div>
+</section>
+<section id="teacher" class="hidden">
+ <div class="clsbar"><label for="clsSel">Class</label><select id="clsSel"></select><span class="small" id="clsCount"></span></div>
+ <button id="bDemo" class="demoPill" type="button">▶ View as student</button>
+ <div id="demoPick" class="row"><select id="demoStu"></select><button class="btn" id="bDemoGo" type="button">View</button></div>
+ <div class="ttabs" id="tTabs"><button data-t="over" class="on">Overview</button><button data-t="exam">Exam Results</button><button data-t="stu">Students</button><button data-t="cls">Classes</button></div>
+ <div id="tOver"></div><div id="tExam" class="hidden"></div><div id="tStu" class="hidden"></div><div id="tCls" class="hidden"></div>
+</section>
+</main>
+<script>
+// ---- API layer: talks to the Cloudflare Worker ----
+function call(method,path,data){return fetch(path,{method:method,headers:data?{'content-type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin'}).then(function(r){
+ if(r.status===401&&path!=='/api/login'&&path!=='/api/me'){sessionExpired();throw new Error('logged out')}
+ return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||'Error');e.status=r.status;throw e}return j})})}
+var API={
+ me:function(){return call('GET','/api/me')},
+ login:function(u,p){return call('POST','/api/login',{username:u,password:p}).catch(function(e){if(e.status===401)return null;throw e})},
+ logout:function(){return call('POST','/api/logout')},
+ changePassword:function(cur,next){return call('POST','/api/password',{current:cur,next:next})},
+ classes:function(){return call('GET','/api/t/classes')},
+ listStudents:function(cls){return call('GET','/api/t/students'+(cls?'?cls='+cls:''))},
+ createStudents:function(prefix,n,cls){return call('POST','/api/t/students',{prefix:prefix,count:n,cls:cls})},
+ resetPassword:function(u){return call('POST','/api/t/students/'+encodeURIComponent(u)+'/password').then(function(r){return r.password})},
+ moveStudent:function(u,cls){return call('PUT','/api/t/students/'+encodeURIComponent(u)+'/class',{cls:cls})},
+ deleteStudent:function(u){return call('DELETE','/api/t/students/'+encodeURIComponent(u))}
+};
+var USER=null,DEMO=false,DEMOU='';
+var ST='dash',ALLEX=[],EXAMS=[],MOCKSEL=null;
+var CLASSES=[],CLS=null,TT='over';
+function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clsName(id){var c=CLASSES.filter(function(x){return x.id===(id||CLS)})[0];return c?c.name:''}
+function show(id){['login','home','teacher'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function startSession(user){USER=user;$('who').textContent=user.username+(user.cls?' · '+user.cls:'');$('userArea').classList.remove('hidden');return Promise.resolve(user.role==='teacher'?goTeacher():goHome('dash'))}
+function logoutLocal(){DEMO=false;DEMOU='';$('demoBar').classList.add('hidden');NEWPW={};USER=null;ALLEX=[];EXAMS=[];MOCKSEL=null;ENTRY=null;RESV=null;MKED=null;EXED=null;$('userArea').classList.add('hidden');mountLogin();show('login')}
+function logout(){API.logout().catch(function(){}).then(logoutLocal)}
+
+function netError(){var b=$('netErr');if(b){b.classList.remove('hidden');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden')},6000)}}
+function sessionExpired(){if(USER){USER=null;logoutLocal();$('lErr').textContent='You were logged out. Please log in again.'}}
+function doLogin(e){e.preventDefault();var u=$('lUser').value.trim().toLowerCase(),p=$('lPass').value;$('lErr').textContent='';
+ if(!u||!p){$('lErr').textContent='Enter your username and password';return}
+ $('bLogin').disabled=true;$('bLogin').textContent='Logging in…';
+ API.login(u,p).then(function(user){$('bLogin').disabled=false;$('bLogin').textContent='Log in';
+  if(!user){$('lErr').textContent='Username or password not recognised';$('lPass').value='';return}
+  startSession(user).then(unmountLogin)}).catch(function(){$('bLogin').disabled=false;$('bLogin').textContent='Log in';$('lErr').textContent='Could not reach the server. Check your internet connection.'});
+}
+function examScore(e){var got=0,max=0;e.questions.forEach(function(q,k){max+=+q.max||0;got+=+e.marks[k]||0});return{got:got,max:max,pct:max?Math.round(100*got/max):0}}
+function gradeFor(e,got){var g=Object.keys(e.boundaries||{}).filter(function(k){return e.boundaries[k]!==''&&e.boundaries[k]!==null&&!isNaN(+e.boundaries[k])}).sort(function(a,b){return b-a});if(!g.length)return null;for(var i=0;i<g.length;i++)if(got>=+e.boundaries[g[i]])return g[i];return 'U'}
+function latestExam(){var l=EXAMS.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id});return l[l.length-1]}
+function niceIso(d){if(!d)return '';var x=new Date(d.length<=10?d+'T12:00':d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+// ---- Student view (also used by the teacher's read-only "View as student") ----
+function goHome(tab){
+ if(typeof tab==='string')ST=tab;
+ return call('GET','/api/exams'+(DEMO?'?as='+encodeURIComponent(DEMOU):'')).then(function(L){ALLEX=L;EXAMS=ALLEX.filter(function(x){return x.marks});sTab(ST);show('home')});
+}
+function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===t)});
+ ['dash','mock'].forEach(function(x){$('s'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
+ if(t==='dash')renderDash();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
+document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null}sTab(b.dataset.s)}});
+function renderDash(){
+ var name=DEMO?DEMOU:USER.username;
+ var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
+ if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div></div></div>';}
+ else h+='<div class="card gradeCard"><div class="gradeBig" style="color:#cfd6df">–</div><div><strong>Estimated GCSE grade</strong><div class="small">This will appear after your first exam.</div></div></div>';
+ h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>My exams</strong>'+(EXAMS.length?'<button class="linkbtn" data-go="mock">See all</button>':'')+'</div>';
+ if(!EXAMS.length)h+='<div class="small" style="margin-top:8px">Your exam results will show here.</div>';
+ EXAMS.slice().reverse().slice(0,4).forEach(function(x){var s=examScore(x),gg=gradeFor(x,s.got),cls=s.pct>=70?'mk3':s.pct>=40?'mk2':'mk1';
+  h+='<div class="lrow" data-e="'+x.id+'" style="cursor:pointer"><div class="grow"><div style="font-weight:600">'+x.name+'</div><div class="small">'+(x.date?niceIso(x.date)+' · ':'')+s.got+' / '+s.max+' marks</div></div><span class="mk '+cls+'">'+(gg?'Grade '+gg:s.pct+'%')+'</span></div>'});
+ h+='</div></div><div>';
+ if(e){var w=weakTopics(e);h+='<div class="card"><strong>What to work on</strong><div class="small">From '+e.name+'</div>';
+  if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
+  w.slice(0,5).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div>'});
+  h+='</div>'}
+ $('sDash').innerHTML=h+'</div></div>'+trackerCard();
+ $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
+ $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;sTab(b.dataset.go)}});
+ $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;sTab('mock');window.scrollTo(0,0)}});
+}
+
+// Exam tracker: two lines across mock exams — grade (left axis, 0–9) and marks (right axis, 0–max)
+function trackerCard(){
+ if(!EXAMS.length)return '';
+ var L=EXAMS.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id}).map(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+  return{label:e.date?niceIso(e.date):e.name.replace(/^GCSE (Statistics|Maths|Mathematics)\s*/i,''),name:e.name,got:sc.got,max:sc.max,grade:g,gnum:g===null?null:(g==='U'?0:+g)}});
+ var MX=Math.max.apply(null,L.map(function(x){return x.max}).concat([1])),W=Math.max(300,Math.min(820,Math.min(window.innerWidth-32,1116)-34)),H=W<500?230:250,l=40,r=44,t=22,b=40,pw=W-l-r,ph=H-t-b,n=L.length,ins=n===1?0:Math.min(40,pw/6);
+ var X=function(i){return n===1?l+pw/2:l+ins+i*(pw-2*ins)/(n-1)},YG=function(g){return t+ph-ph*g/9},YM=function(m){return t+ph-ph*m/MX};
+ var sv='<svg viewBox="0 0 '+W+' '+H+'" class="trk" role="img" aria-label="Exam results tracker">';
+ for(var g=0;g<=9;g++){var y=YG(g);sv+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#e8ecf1"/><text x="'+(l-8)+'" y="'+(y+4)+'" text-anchor="end" class="ax gcol">'+(g===0?'U':g)+'</text>'}
+ for(var m=0;m<=MX;m+=MX/4){sv+='<text x="'+(W-r+8)+'" y="'+(YM(m)+4)+'" class="ax mcol">'+Math.round(m)+'</text>'}
+ sv+='<text x="12" y="'+(t+ph/2)+'" transform="rotate(-90 12 '+(t+ph/2)+')" text-anchor="middle" class="ax gcol" font-weight="700">Grade</text><text x="'+(W-8)+'" y="'+(t+ph/2)+'" transform="rotate(90 '+(W-8)+' '+(t+ph/2)+')" text-anchor="middle" class="ax mcol" font-weight="700">Marks</text>';
+ var line=function(pts,cls){var d=pts.filter(function(p){return p}).map(function(p,i){return (i?'L':'M')+p[0]+' '+p[1]}).join(' ');return d?'<path d="'+d+'" class="'+cls+'" fill="none"/>':''};
+ var gp=L.map(function(x,i){return x.gnum===null?null:[X(i),YG(x.gnum)]}),mp=L.map(function(x,i){return [X(i),YM(x.got)]});
+ sv+=line(mp,'lm')+line(gp,'lg');
+ L.forEach(function(x,i){var px=X(i);
+  var ym=YM(x.got),yg=x.gnum===null?null:YG(x.gnum),gAbove=yg!==null&&yg<=ym;
+  sv+='<circle cx="'+px+'" cy="'+ym+'" r="5" class="pm"><title>'+x.name+': '+x.got+' / '+x.max+'</title></circle><text x="'+px+'" y="'+(gAbove?ym+20:ym-10)+'" text-anchor="middle" class="vl mcol">'+x.got+'</text>';
+  if(yg!==null)sv+='<circle cx="'+px+'" cy="'+yg+'" r="6" class="pg"><title>'+x.name+': grade '+x.grade+'</title></circle><text x="'+px+'" y="'+(gAbove?yg-11:yg+21)+'" text-anchor="middle" class="vl gcol">'+x.grade+'</text>';
+  var anc=n>1&&i===0?'start':n>1&&i===n-1?'end':'middle',mxl=Math.max(8,Math.floor((n>1?(pw-2*ins)/(n-1):pw)/7.5));
+  sv+='<text x="'+(anc==='start'?px-ins+2:anc==='end'?px+ins-2:px)+'" y="'+(H-b+20)+'" text-anchor="'+anc+'" class="ax">'+(x.label.length>mxl?x.label.slice(0,mxl-1)+'…':x.label)+'</text>'});
+ sv+='</svg>';
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>Exam tracker</strong><span class="small"><span class="key-g"></span>Grade &nbsp; <span class="key-m"></span>Marks out of '+MX+'</span></div>'+sv+(n===1?'<div class="small">Your line will grow as you sit more exams.</div>':'')+'</div>';
+}
+// ---- Student self-entry of exam marks ----
+function openEntry(id){var e=ALLEX.filter(function(x){return x.id===id})[0];if(!e)return;sTab('mock');ENTRY={exam:e,marks:(e.marks||e.questions.map(function(){return null})).slice(),imgs:[]};
+ call('GET','/api/exams/'+e.id+'/images').then(function(L){ENTRY.imgs=L;drawEntry()}).catch(function(){drawEntry()});drawEntry();window.scrollTo(0,0)}
+var ENTRY=null;
+function drawEntry(){var E=ENTRY,e=E.exam,Q=e.questions,tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
+ var h='<button class="btn ghost" id="bEntBack" style="padding:6px 12px;margin-bottom:12px">← My Exams</button>';
+ h+='<div class="card"><strong style="font-size:18px">'+e.name+'</strong><div class="small" style="margin-top:4px">Enter the mark your teacher gave you for each question, using your marked paper. Tap <b>Show question</b> to check which question it is. Your marks count as soon as you submit, and you can change them while your teacher has marks entry open.</div></div>';
+ h+='<div class="card" style="padding:4px 12px">';
+ Q.forEach(function(q,k){var v=E.marks[k],has=E.imgs.indexOf(q.q)>=0;
+  h+='<div class="entrow"><div class="entq"><strong>'+q.q+'</strong><span class="small">'+(q.topic||'')+'</span>'+(has?'<button class="linkbtn" data-sq="'+k+'">Show question</button>':'')+'</div><div class="entin"><input class="mkin '+ragCls(v,q.max)+'" data-k="'+k+'" inputmode="numeric" autocomplete="off" value="'+(v===null||v===undefined?'':v)+'"><span class="small">/ '+q.max+'</span></div><div class="entimg" id="ei'+k+'"></div></div>'});
+ h+='</div><div class="entbar"><div class="in"><div><div style="font-weight:800;font-size:20px" id="entTot"></div><div class="small" id="entGrade"></div></div><div style="text-align:right"><div class="small bad" id="entMsg"></div><button class="btn" id="bEntSave">Submit my marks</button></div></div></div><div style="height:90px"></div>';
+ $('sMock').innerHTML=h;
+ var upd=function(){var got=0,filled=0;E.marks.forEach(function(v){if(v!==null&&v!==''&&!isNaN(+v)){got+=+v;filled++}});$('entTot').textContent=got+' / '+tot;var g=gradeFor(e,got);$('entGrade').textContent=filled+' of '+Q.length+' questions entered'+(g&&filled===Q.length?' · estimated grade '+g:'')};upd();
+ var ins=[].slice.call($('sMock').querySelectorAll('.mkin'));
+ ins.forEach(function(i,idx){i.oninput=function(){var k=+i.dataset.k,v=i.value.trim();E.marks[k]=v===''?null:(isNaN(+v)?v:+v);i.className='mkin '+(v!==''&&(isNaN(+v)||!Number.isInteger(+v))?'over':ragCls(E.marks[k],Q[k].max));$('entMsg').textContent='';upd()};
+  i.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();var n=ins[idx+1];if(n){n.focus();n.select()}else $('bEntSave').focus()}}});
+ $('sMock').querySelectorAll('[data-sq]').forEach(function(b){b.onclick=function(){var k=+b.dataset.sq,box=$('ei'+k);if(box.innerHTML){box.innerHTML='';b.textContent='Show question';return}box.innerHTML='<div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(Q[k].q)+'" alt="Question '+Q[k].q+'"></div>';b.textContent='Hide question'}});
+ $('bEntBack').onclick=function(){ENTRY=null;MOCKSEL=null;renderMock()};
+ $('bEntSave').onclick=function(){
+  for(var k=0;k<Q.length;k++){var v=E.marks[k];if(v===null||v===''){$('entMsg').textContent='Enter a mark for question '+Q[k].q+' (put 0 if you got no marks).';ins[k].focus();return}if(!Number.isInteger(+v)||+v<0||+v>+Q[k].max){$('entMsg').textContent='Question '+Q[k].q+' must be a whole number from 0 to '+Q[k].max+'.';ins[k].focus();return}}
+  if(DEMO){$('entMsg').textContent='Preview only — in student view nothing is saved.';return}
+  $('bEntSave').disabled=true;$('bEntSave').textContent='Saving…';
+  call('PUT','/api/exams/'+e.id+'/mymarks',{marks:E.marks.map(Number)}).then(function(){ENTRY=null;MOCKSEL=e.id;goHome('mock')}).catch(function(x){$('bEntSave').disabled=false;$('bEntSave').textContent='Submit my marks';$('entMsg').textContent=x.message})};
+}
+function weakTopics(e){var m={};e.questions.forEach(function(q,k){var t=q.topic||'Other';m[t]=m[t]||{topic:t,got:0,max:0};m[t].got+=+e.marks[k]||0;m[t].max+=+q.max||0});
+ return Object.keys(m).map(function(k){var x=m[k];x.pct=x.max?x.got/x.max:1;return x}).filter(function(x){return x.max&&x.pct<1}).sort(function(a,b){return a.pct-b.pct||(b.max-b.got)-(a.max-a.got)})}
+function renderMock(){
+ var h='';
+ if(MOCKSEL===null){
+  h+='<h2 style="margin:4px 0 12px">My Exams</h2>';
+  ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).forEach(function(x){h+='<div class="card entcta"><div><strong>'+x.name+'</strong><div class="small">Your teacher has opened this exam for you to enter your marks.</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'});
+  if(!EXAMS.length&&!ALLEX.some(function(x){return x.selfEntry}))h+='<div class="card" style="text-align:center;color:#5b6575">No exam results yet.</div>';
+  h+='<div class="mockList">';
+  EXAMS.slice().reverse().forEach(function(e){var sc=examScore(e),g=gradeFor(e,sc.got);
+   h+='<div class="card topic" data-e="'+e.id+'" style="cursor:pointer"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+sc.got+' / '+sc.max+' ('+sc.pct+'%)</div></div><div style="text-align:center"><div style="font-size:28px;font-weight:800">'+(g||'–')+'</div><div class="small">grade</div></div></div>'});
+  h+='</div>';$('sMock').innerHTML=h;$('sMock').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});$('sMock').querySelectorAll('[data-e]').forEach(function(c){c.onclick=function(){MOCKSEL=+c.dataset.e;renderMock();window.scrollTo(0,0)}});return;
+ }
+ var e=EXAMS.filter(function(x){return x.id===MOCKSEL})[0],sc=examScore(e),g=gradeFor(e,sc.got),w=weakTopics(e);
+ if(!e._imgs){e._imgs=[];call('GET','/api/exams/'+e.id+'/images').then(function(L){e._imgs=L;if(L.length&&MOCKSEL===e.id)renderMock()}).catch(function(){});}
+ h+='<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:12px"><button class="btn ghost" id="bMockBack" style="padding:6px 12px">← All my exams</button>'+(e.selfEntry&&!DEMO?'<button class="btn ghost" id="bEditMine" style="padding:6px 12px">✎ Edit my marks</button>':'')+'</div>';
+ h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>'+e.name+'</strong><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier||'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)</div></div></div>';
+ h+='<div class="mgrid"><div class="card"><strong>What to work on</strong>';
+ if(!w.length)h+='<div class="small" style="margin-top:8px">Full marks on every topic. Brilliant!</div>';
+ w.slice(0,6).forEach(function(x){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';
+  h+='<div class="lrow"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks</div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div>'+'</div>'});
+ h+='</div><div class="card" style="padding:8px"><table><tr><th>Q</th><th>Topic</th><th style="text-align:right">Mark</th></tr>';
+ if(e._imgs.length)h+='<tr><td colspan="3" class="small" style="padding:6px 8px">Tap a question number to see the question.</td></tr>';
+ e.questions.forEach(function(q,k){var m=e.marks[k],mx=+q.max||0,v=m===null||m===undefined?'–':m,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1'),hasI=e._imgs.indexOf(q.q)>=0;h+='<tr><td>'+(hasI?'<button class="qbtn" data-qi="'+k+'">'+q.q+'</button>':q.q)+'</td><td>'+(q.topic||'')+'</td><td style="text-align:right"><span class="mk '+cls+'">'+v+' / '+mx+'</span></td></tr>'});
+ h+='</table></div></div>';
+ $('sMock').innerHTML=h;$('bMockBack').onclick=function(){MOCKSEL=null;renderMock()};if($('bEditMine'))$('bEditMine').onclick=function(){openEntry(e.id)};
+ $('sMock').querySelectorAll('[data-qi]').forEach(function(b){b.onclick=function(){var tr=b.closest('tr'),nx=tr.nextElementSibling;
+  if(nx&&nx.classList.contains('qimgrow')){nx.remove();b.classList.remove('on');return}
+  var q=e.questions[+b.dataset.qi],row=document.createElement('tr');row.className='qimgrow';row.innerHTML='<td colspan="3"><div class="qimg"><img src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'"></div></td>';tr.after(row);b.classList.add('on')}});
+}
+function $(id){return document.getElementById(id)}
+function confirmBox(msg){return window.confirm?window.confirm(msg):true}
+// ---- Teacher dashboard ----
+function enterDemo(u){DEMO=true;DEMOU=u;MOCKSEL=null;ENTRY=null;$('demoTxt').textContent='👁 Viewing as '+u+' ('+clsName()+') — exactly what they see. Nothing you do here is saved.';$('demoBar').classList.remove('hidden');$('demoPick').classList.remove('show');goHome('dash');window.scrollTo(0,0)}
+function exitDemo(){DEMO=false;DEMOU='';MOCKSEL=null;ENTRY=null;$('demoBar').classList.add('hidden');goTeacher();window.scrollTo(0,0)}
+function saveCls(){try{localStorage.setItem('sj_cls',String(CLS))}catch(e){}}
+function loadClasses(){return API.classes().then(function(L){CLASSES=L;var saved=null;try{saved=+localStorage.getItem('sj_cls')}catch(e){}
+ if(!CLASSES.some(function(c){return c.id===CLS}))CLS=CLASSES.some(function(c){return c.id===saved})?saved:(CLASSES[0]?CLASSES[0].id:null);drawClsBar()})}
+function drawClsBar(){var s=$('clsSel');s.innerHTML=CLASSES.length?CLASSES.map(function(c){return '<option value="'+c.id+'"'+(c.id===CLS?' selected':'')+'>'+esc(c.name)+'</option>'}).join(''):'<option>No classes yet</option>';s.disabled=!CLASSES.length;
+ var c=CLASSES.filter(function(x){return x.id===CLS})[0];$('clsCount').textContent=c?c.students+' student'+(c.students===1?'':'s'):'';$('bDemo').disabled=!c}
+$('clsSel').onchange=function(){CLS=+this.value;saveCls();RESV=null;MKED=null;EXED=null;$('demoPick').classList.remove('show');drawClsBar();tTab(TT)};
+function goTeacher(){show('teacher');return loadClasses().then(function(){tTab(CLASSES.length?TT:'cls')})}
+function tTab(t){TT=t;document.querySelectorAll('#tTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+ ['over','exam','stu','cls'].forEach(function(x){$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
+ if(!CLS&&t!=='cls'){$('t'+t[0].toUpperCase()+t.slice(1)).innerHTML='<div class="card">Create your first class in the <b>Classes</b> tab to get started.</div>';return}
+ if(t==='over')renderOverview();if(t==='exam')renderExams();if(t==='stu')renderStu();if(t==='cls')renderClasses()}
+document.querySelectorAll('#tTabs button').forEach(function(b){b.onclick=function(){RESV=null;MKED=null;EXED=null;tTab(b.dataset.t)}});
+$('bDemo').onclick=function(){var p=$('demoPick');if(p.classList.contains('show')){p.classList.remove('show');return}
+ API.listStudents(CLS).then(function(S){if(!S.length){$('demoStu').innerHTML='<option>No students in this class yet</option>';$('bDemoGo').disabled=true}else{$('demoStu').innerHTML=S.map(function(s){return '<option>'+s.username+'</option>'}).join('');$('bDemoGo').disabled=false}p.classList.add('show')})};
+$('bDemoGo').onclick=function(){if($('demoStu').value)enterDemo($('demoStu').value)};
+function examsForClass(L){return L.filter(function(e){return e.classes[CLS]||e.counts[CLS]})}
+
+// Overview: every student in the class against every exam set to it.
+function renderOverview(){Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS)]).then(function(r){
+ var X=examsForClass(r[0]).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||a.id-b.id}),S=r[1].map(function(s){return s.username}),R=r[2];
+ var h='<div class="card"><strong>'+esc(clsName())+' overview</strong><div class="small">Grade and marks for every exam set to this class. Click a student to see their dashboard.</div></div>';
+ if(!S.length){$('tOver').innerHTML=h+'<div class="card">No students in this class yet. Add them in the <b>Students</b> tab.</div>';return}
+ if(!X.length){$('tOver').innerHTML=h+'<div class="card">No exams set to this class yet. Add one in the <b>Exam Results</b> tab.</div>';return}
+ var info=function(e,u){var m=(R[e.id]||{})[u];if(!m)return null;var got=m.reduce(function(a,b){return a+(+b||0)},0),max=e.questions.reduce(function(a,q){return a+(+q.max||0)},0);return{got:got,max:max,pct:max?got/max:0,g:gradeFor(e,got)}};
+ var gnum=function(g){return g===null||g===undefined?null:(g==='U'?0:+g)};
+ h+='<div class="card grid" style="padding:4px"><table class="ovgrid"><tr><th>Student</th>'+X.map(function(e){return '<th title="'+esc(e.name)+'">'+esc(e.name.length>22?e.name.slice(0,21)+'…':e.name)+(e.date?'<br><span class="small">'+niceIso(e.date)+'</span>':'')+'</th>'}).join('')+'<th>Latest<br>grade</th><th>Change</th></tr>';
+ var sums=X.map(function(){return{got:0,n:0,max:0}});
+ S.forEach(function(u){var seen=[];h+='<tr><td><button class="stuname" data-u="'+u+'">'+u+'</button></td>'+X.map(function(e,i){var x=info(e,u);if(!x)return '<td><span class="ovc ov0">–</span></td>';sums[i].got+=x.got;sums[i].n++;sums[i].max=x.max;seen.push(x);
+   var c=x.pct>=.7?'ov3':x.pct>=.4?'ov2':'ov1';return '<td><span class="ovc '+c+'"><b>'+(x.g||'–')+'</b><span>'+x.got+'/'+x.max+'</span></span></td>'}).join('');
+  var last=seen[seen.length-1],prev=seen[seen.length-2],ch='';
+  if(last&&prev&&gnum(last.g)!==null&&gnum(prev.g)!==null){var d=gnum(last.g)-gnum(prev.g);ch=d>0?'<span class="up">▲ '+d+'</span>':d<0?'<span class="down">▼ '+(-d)+'</span>':'<span class="small">=</span>'}
+  h+='<td class="mktot" style="font-size:18px">'+(last&&last.g?last.g:'–')+'</td><td>'+ch+'</td></tr>'});
+ h+='<tr class="avgrow"><td>Class average</td>'+X.map(function(e,i){var s=sums[i];if(!s.n)return '<td>–</td>';var a=s.got/s.n;return '<td>'+a.toFixed(1)+'/'+s.max+'<br><span class="small">'+(gradeFor(e,Math.round(a))?'grade '+gradeFor(e,Math.round(a))+' · ':'')+s.n+' sat</span></td>'}).join('')+'<td></td><td></td></tr></table></div>';
+ h+='<div class="key small"><span><i style="background:#e8f5e9"></i>70%+ of marks</span><span><i style="background:#fff3e0"></i>40–69%</span><span><i style="background:#ffebee"></i>under 40%</span></div>';
+ $('tOver').innerHTML=h;
+ $('tOver').querySelectorAll('.stuname').forEach(function(b){b.onclick=function(){enterDemo(b.dataset.u)}});
+})}
+
+// Exam Results: the exams set to the current class, plus the rest of the exam library.
+var EXLIST=[],EXED=null;
+function renderExams(){call('GET','/api/t/exams').then(function(L){EXLIST=L;if(RESV)return drawResults();if(MKED)return drawMarks();if(EXED)return drawExamEditor();
+ var mine=L.filter(function(e){return e.classes[CLS]}),other=L.filter(function(e){return !e.classes[CLS]});
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>Exam Results · '+esc(clsName())+'</strong><div class="small">Set up an exam, upload its QLA or enter marks online, and each student sees their own results.</div></div><button class="btn" id="bNewEx">+ New exam</button></div></div>';
+ if(!mine.length)h+='<div class="card small">No exams set to '+esc(clsName())+' yet. Add a new one, or set one from the exam library below.</div>';
+ h+='<div class="cgrid">';
+ mine.forEach(function(e){var n=e.counts[CLS]||0,se=e.classes[CLS].selfEntry,others=Object.keys(e.classes).filter(function(c){return +c!==CLS}).map(function(c){return clsName(+c)}).filter(Boolean);
+  h+='<div class="card topic"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions · '+n+' student'+(n===1?'':'s')+' with marks</div>'+(others.length?'<div class="small" style="margin-top:4px">Also set to: '+others.map(esc).join(', ')+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn" style="padding:6px 12px" data-vr="'+e.id+'">View results</button><button class="btn ghost" style="padding:6px 12px" data-ed="'+e.id+'">Edit</button><button class="btn ghost" style="padding:6px 12px" data-mk="'+e.id+'">Enter marks</button><label class="selfsw" title="Let students in this class enter their own marks"><span class="switch"><input type="checkbox" data-se="'+e.id+'"'+(se?' checked':'')+'><span></span></span><span class="small">Students enter own marks</span></label><button class="linkbtn" data-xp="'+e.id+'">⬇ Export QLA</button><button class="linkbtn" data-rm="'+e.id+'">Remove from class</button><button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button></div></div>'});
+ h+='</div>';
+ if(other.length){h+='<h3 style="margin:18px 0 8px">Exam library</h3><div class="small" style="margin:-4px 0 10px">Exams set to other classes. Set one to '+esc(clsName())+' to use it here.</div><div class="cgrid">';
+  other.forEach(function(e){var to=Object.keys(e.classes).map(function(c){return clsName(+c)}).filter(Boolean);h+='<div class="card topic libcard"><div style="flex:1"><h3>'+e.name+'</h3><div class="stat">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+e.questions.length+' questions'+(to.length?' · set to '+to.map(esc).join(', '):'')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn ghost" style="padding:6px 12px" data-add="'+e.id+'">+ Set to '+esc(clsName())+'</button>'+(to.length?'':'<button class="linkbtn" style="color:var(--bad)" data-del="'+e.id+'">Delete exam</button>')+'</div></div>'});
+  h+='</div>'}
+ $('tExam').innerHTML=h;
+ var find=function(id){return EXLIST.filter(function(x){return x.id===+id})[0]};
+ $('tExam').querySelectorAll('[data-vr]').forEach(function(b){b.onclick=function(){openResults(find(b.dataset.vr))}});
+ $('bNewEx').onclick=function(){EXED={name:'',date:'',tier:'Higher',boundaries:{},questions:[],rows:null,existing:0,meta:{},classIds:[CLS]};drawExamEditor()};
+ $('tExam').querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.ed);EXED=JSON.parse(JSON.stringify(e));EXED.rows=null;EXED.existing=e.counts[CLS]||0;EXED.classIds=Object.keys(e.classes).map(Number);drawExamEditor()}});
+ $('tExam').querySelectorAll('[data-se]').forEach(function(c){c.onchange=function(){c.disabled=true;call('PUT','/api/t/exams/'+c.dataset.se+'/classes/'+CLS,{selfEntry:c.checked}).then(function(){c.disabled=false}).catch(function(){c.checked=!c.checked;c.disabled=false})}});
+ $('tExam').querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){openMarks(find(b.dataset.mk))}});
+ $('tExam').querySelectorAll('[data-xp]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.xp);b.textContent='Preparing…';call('GET','/api/t/exams/'+e.id+'/results?cls='+CLS).then(function(R){return exportQLA(Object.assign({},e,{meta:Object.assign({},e.meta,{cls:clsName()})}),R)}).then(function(){b.textContent='⬇ Export QLA'}).catch(function(x){b.textContent='Export failed';console.error(x)})}});
+ $('tExam').querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.rm);if(confirmBox('Remove '+e.name+' from '+clsName()+'? Students in this class who already have marks for it will still see their results.'))call('DELETE','/api/t/exams/'+e.id+'/classes/'+CLS).then(renderExams)}});
+ $('tExam').querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){call('PUT','/api/t/exams/'+b.dataset.add+'/classes/'+CLS,{selfEntry:false}).then(renderExams)}});
+ $('tExam').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var e=find(b.dataset.del),n=Object.keys(e.counts).reduce(function(a,c){return a+e.counts[c]},0);if(confirmBox('Delete '+e.name+' for every class, with all '+n+' students’ results for it? This cannot be undone.'))call('DELETE','/api/t/exams/'+e.id).then(renderExams)}});
+})}
+
+// Classes tab
+function renderClasses(){API.classes().then(function(L){CLASSES=L;drawClsBar();
+ var h='<div class="card"><strong>Add a class</strong><div class="row" style="margin:10px 0 0"><input type="text" id="newCls" placeholder="e.g. 11X Maths" maxlength="40" style="flex:1"><button class="btn" id="bAddCls">Add class</button></div><div class="small bad" id="clsMsg"></div></div>';
+ h+='<div class="card" style="padding:8px"><table><tr><th>Class</th><th>Students</th><th></th></tr>'+(L.length?'':'<tr><td colspan="3" class="small">No classes yet.</td></tr>')+L.map(function(c){return '<tr><td><input type="text" value="'+esc(c.name)+'" data-cn="'+c.id+'" maxlength="40" style="width:100%;max-width:260px"></td><td>'+c.students+'</td><td style="text-align:right;white-space:nowrap"><button class="linkbtn" data-sv="'+c.id+'">Rename</button>'+(c.students?'':'<button class="linkbtn" style="color:var(--bad)" data-dc="'+c.id+'">Delete</button>')+'</td></tr>'}).join('')+'</table><div class="small" style="padding:6px">A class can only be deleted once it has no students. Move them to another class in the Students tab first.</div></div>';
+ $('tCls').innerHTML=h;
+ $('bAddCls').onclick=function(){var n=$('newCls').value.trim();if(!n){$('clsMsg').textContent='Type a class name';return}call('POST','/api/t/classes',{name:n}).then(function(r){CLS=r.id;saveCls();return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})};
+ $('tCls').querySelectorAll('[data-sv]').forEach(function(b){b.onclick=function(){var v=$('tCls').querySelector('[data-cn="'+b.dataset.sv+'"]').value.trim();call('PUT','/api/t/classes/'+b.dataset.sv,{name:v}).then(function(){return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})}});
+ $('tCls').querySelectorAll('[data-dc]').forEach(function(b){b.onclick=function(){var c=CLASSES.filter(function(x){return x.id===+b.dataset.dc})[0];if(confirmBox('Delete the class '+c.name+'?'))call('DELETE','/api/t/classes/'+c.id).then(function(){if(CLS===c.id)CLS=null;return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})}});
+})}
+
+function drawExamEditor(){var E=EXED,G=['9','8','7','6','5','4','3','2','1'];
+ var h='<button class="btn ghost" id="bExBack" style="padding:6px 12px;margin-bottom:12px">← All exams</button><div class="card"><strong>'+(E.id?'Edit exam':'New exam')+'</strong>';
+ h+='<label class="small" style="display:block;margin-top:10px">Exam name</label><input type="text" id="exName" value="'+(E.name||'').replace(/"/g,'&quot;')+'" placeholder="e.g. November Mock Paper 1" style="width:100%">';
+ h+='<div class="row" style="margin-top:10px"><div style="flex:1"><label class="small">Date sat</label><br><input type="date" id="exDate" value="'+(E.date||'')+'" style="font-size:15px;padding:6px;width:100%"></div><div style="flex:1"><label class="small">Tier</label><br><select id="exTier" style="width:100%"><option'+(E.tier==='Higher'?' selected':'')+'>Higher</option><option'+(E.tier==='Foundation'?' selected':'')+'>Foundation</option></select></div></div>';
+ h+='<label class="small" style="display:block;margin-top:6px">Set to classes</label><div class="clsChecks">'+CLASSES.map(function(c){return '<label><input type="checkbox" data-cc="'+c.id+'"'+(E.classIds.indexOf(c.id)>=0?' checked':'')+'> '+esc(c.name)+'</label>'}).join('')+'</div><label class="small" style="display:block;margin-top:10px">Grade boundaries (minimum mark for each grade; leave blank if not used)</label><div class="bgrid">'+G.map(function(g){return '<div><label>'+g+'</label><input type="text" inputmode="numeric" data-g="'+g+'" value="'+((E.boundaries||{})[g]!==undefined?E.boundaries[g]:'')+'"></div>'}).join('')+'</div></div>';
+ h+='<div class="card"><strong>QLA</strong><div class="small" style="margin:4px 0 8px">'+(E.rows?E.rows.length+' students read from your file':E.existing?E.existing+' students already uploaded. Upload again to replace them.':'Upload your QLA workbook (.xlsx). Each student row needs a username (e.g. 11x07). Leave the marks blank to set the exam up and enter marks online.')+'</div><input type="file" id="exFile" accept=".xlsx,.xls,.csv"><div id="exMsg" class="small" style="margin-top:6px"></div></div>';
+ if(E.questions.length){h+='<div class="card" style="padding:8px"><strong style="display:block;padding:6px 8px">Questions</strong><table><tr><th>Q</th><th>Max</th><th>Topic</th></tr>'+E.questions.map(function(q){return '<tr><td>'+q.q+'</td><td>'+q.max+'</td><td>'+(q.topic||'')+'</td></tr>'}).join('')+'</table></div>'}
+ if(E.rows&&E.rows.length){h+='<div class="card" style="padding:8px"><strong style="display:block;padding:6px 8px">Students</strong><table><tr><th>Username</th><th>Marks</th><th>Grade</th></tr>'+E.rows.map(function(r){var got=r.marks.reduce(function(a,b){return a+(+b||0)},0),tot=E.questions.reduce(function(a,q){return a+(+q.max||0)},0),g=gradeFor({boundaries:readBounds()},got);return '<tr><td>'+r.username+'</td><td>'+got+' / '+tot+'</td><td>'+(g||'–')+'</td></tr>'}).join('')+'</table></div>'}
+ h+='<div class="nav"><span class="small" id="exSaveMsg"></span><button class="btn" id="bExSave">Save exam</button></div>';
+ $('tExam').innerHTML=h;
+ $('bExBack').onclick=function(){EXED=null;renderExams()};
+ $('tExam').querySelectorAll('[data-cc]').forEach(function(c){c.onchange=function(){var id=+c.dataset.cc;E.classIds=E.classIds.filter(function(x){return x!==id});if(c.checked)E.classIds.push(id)}});
+ $('exFile').onchange=function(){var f=this.files[0];if(!f)return;$('exMsg').textContent='Reading…';readQLA(f).then(function(r){keepForm();E.questions=r.questions;E.rows=r.rows.length?r.rows:null;E.meta=Object.assign(E.meta||{},r.meta);if(!E.name&&r.meta.paper)E.name=r.meta.paper;if(/1H|higher/i.test(r.meta.paper||''))E.tier='Higher';else if(/1F|foundation/i.test(r.meta.paper||''))E.tier='Foundation';var msg=[];if(!r.rows.length)msg.push('No marks in this file — the exam will be set up ready for you to enter marks online.');if(r.absent.length)msg.push('No marks entered (absent?): '+r.absent.join(', '));if(r.skipped.length)msg.push('Skipped rows without a username: '+r.skipped.slice(0,8).join(', ')+(r.skipped.length>8?'…':''));drawExamEditor();$('exMsg').innerHTML=msg.join('<br>')}).catch(function(e){$('exMsg').innerHTML='<span class="bad">'+e.message+'</span>'})};
+ $('tExam').querySelectorAll('.bgrid input').forEach(function(i){i.onchange=function(){keepForm();drawExamEditor()}});
+ $('bExSave').onclick=function(){keepForm();if(!E.name){$('exSaveMsg').textContent='Give the exam a name';return}if(!E.questions.length){$('exSaveMsg').textContent='Upload the QLA first';return}if(!E.classIds.length){$('exSaveMsg').textContent='Tick at least one class';return}
+  $('bExSave').disabled=true;$('exSaveMsg').textContent='Saving…';
+  call('POST','/api/t/exams',{id:E.id,name:E.name,date:E.date,tier:E.tier,boundaries:E.boundaries,questions:E.questions,meta:E.meta||{},classes:E.classIds}).then(function(r){E.id=r.id;return E.rows&&E.rows.length?call('PUT','/api/t/exams/'+r.id+'/results',{rows:E.rows}):null}).then(function(){EXED=null;renderExams()}).catch(function(e){$('bExSave').disabled=false;$('exSaveMsg').innerHTML='<span class="bad">'+e.message+'</span>'})};
+}
+var RESV=null;
+function openResults(e){Promise.all([call('GET','/api/t/exams/'+e.id+'/results?who=1&cls='+CLS),call('GET','/api/t/exams/'+e.id+'/images').catch(function(){return []})]).then(function(r){RESV={exam:e,res:r[0].res,self:r[0].student||{},imgs:r[1],sel:null};drawResults();window.scrollTo(0,0)})}
+function qStats(V,k){var e=V.exam,mx=+e.questions[k].max||0,us=Object.keys(V.res),got=0,n=0,f=0,p=0,z=0,zero=[];us.forEach(function(u){var m=V.res[u][k];if(m===null||m===undefined)return;n++;got+=+m;if(+m>=mx)f++;else if(+m>0)p++;else{z++;zero.push(u)}});return{avg:n?got/n:0,pct:n&&mx?got/(n*mx):0,n:n,full:f,part:p,zero:z,zeroList:zero,max:mx}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function drawResults(){var V=RESV,e=V.exam,Q=e.questions,us=V.wb?V.order:Object.keys(V.res).sort(),tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
+ var totals=us.map(function(u){return V.res[u].reduce(function(a,b){return a+(+b||0)},0)}),avg=totals.length?totals.reduce(function(a,b){return a+b},0)/totals.length:0;
+ var gd={};us.forEach(function(u,i){var g=gradeFor(e,totals[i])||'–';gd[g]=(gd[g]||0)+1});
+ var h='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn ghost" id="bResBack" style="padding:6px 12px">← All exams</button><div>'+(V.wb?'<button class="btn ghost" id="bWbShuf" style="padding:6px 12px">🔀 Shuffle again</button> <button class="btn" id="bWb" style="padding:6px 12px">✕ Exit whiteboard view</button>':'<button class="btn" id="bWb" style="padding:6px 12px">🖥 Whiteboard view</button>')+'</div></div>';
+ if(V.wb)h+='<div class="wbnote">Whiteboard view: names hidden and rows shuffled.</div>';
+ h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong style="font-size:18px">'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">'+(e.date?niceIso(e.date)+' · ':'')+(e.tier?e.tier+' · ':'')+us.length+' students'+(Object.keys(V.self||{}).length&&!V.wb?' ('+Object.keys(V.self).length+' entered by students ✎)':'')+' · class average '+avg.toFixed(1)+' / '+tot+' ('+(tot?Math.round(100*avg/tot):0)+'%)</div></div><div class="small">'+Object.keys(gd).sort().reverse().map(function(g){return '<span class="mk" style="background:#eef1f5;margin:2px">Grade '+g+': '+gd[g]+'</span>'}).join(' ')+'</div></div>';
+ h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px"><div class="small">Click a question number to see the question and how the class did. '+V.imgs.length+' of '+Q.length+' questions have pictures.</div><label class="btn ghost" style="padding:6px 12px;cursor:pointer'+(V.wb?';display:none':'')+'">Upload question pictures<input type="file" id="bulkImg" accept="image/*" multiple style="display:none"></label></div><div class="small" id="bulkMsg"></div></div>';
+ h+='<div id="qPanel"></div>';
+ h+='<div class="card grid'+(V.wb?' wbmode':'')+'" style="padding:4px"><table class="mkgrid resgrid"><tr>'+(V.wb?'':'<th>Student</th>')+Q.map(function(q,k){return '<th><button class="qbtn'+(V.sel===k?' on':'')+'" data-q="'+k+'">'+q.q+(V.imgs.indexOf(q.q)>=0?' 🖼':'')+'</button><br><span class="small">/'+q.max+'</span></th>'}).join('')+'<th>Total</th><th>Grade</th></tr>';
+ us.forEach(function(u,i){h+='<tr>'+(V.wb?'':'<td>'+u+(V.self[u]?' <span title="Entered by the student" class="selfmk">✎</span>':'')+'</td>')+Q.map(function(q,k){var m=V.res[u][k];return '<td><span class="rc '+ragCls(m,q.max)+'">'+(m===null||m===undefined?'':m)+'</span></td>'}).join('')+'<td class="mktot">'+totals[i]+'</td><td class="mktot">'+(gradeFor(e,totals[i])||'–')+'</td></tr>'});
+ h+='<tr class="avgrow">'+(V.wb?'':'<td>Class %</td>')+Q.map(function(q,k){var st=qStats(V,k),pc=Math.round(100*st.pct);return '<td><span class="rc '+(pc>=70?'rag3':pc>=40?'rag2':'rag1')+'">'+pc+'</span></td>'}).join('')+'<td class="mktot">'+(tot?Math.round(100*avg/tot):0)+'%</td><td>'+(V.wb?'Class %':'')+'</td></tr>';
+ h+='</table></div>';
+ $('tExam').innerHTML=h;
+ $('bResBack').onclick=function(){RESV=null;renderExams()};
+ $('bWb').onclick=function(){V.wb=!V.wb;if(V.wb)V.order=shuffle(Object.keys(V.res));drawResults()};
+ if($('bWbShuf'))$('bWbShuf').onclick=function(){V.order=shuffle(Object.keys(V.res));drawResults()};
+ $('bulkImg').onchange=function(){var files=[].slice.call(this.files),qs=Q.map(function(q){return q.q.toLowerCase().replace(/\s/g,'')}),todo=[],skip=[];
+  files.forEach(function(f){var nm=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/\s/g,'').replace(/^q(uestion)?/,''),k=qs.indexOf(nm);if(k>=0)todo.push({f:f,q:Q[k].q});else skip.push(f.name)});
+  if(!todo.length){$('bulkMsg').innerHTML='<span class="bad">None of the file names matched a question number (e.g. 1a.jpg, 4c(iii).jpg).</span>';return}
+  var done=0;$('bulkMsg').textContent='Uploading 0 of '+todo.length+'…';
+  todo.reduce(function(pr,t){return pr.then(function(){return new Promise(function(ok){var rd=new FileReader();rd.onload=function(){var d=String(rd.result);call('PUT','/api/t/exams/'+e.id+'/img',{q:t.q,mime:d.slice(5,d.indexOf(';')),data:d.slice(d.indexOf(',')+1)}).then(function(){done++;if(V.imgs.indexOf(t.q)<0)V.imgs.push(t.q);$('bulkMsg').textContent='Uploading '+done+' of '+todo.length+'…';ok()}).catch(function(){skip.push(t.f.name+' (upload failed)');ok()})};rd.readAsDataURL(t.f)})})},Promise.resolve())
+   .then(function(){drawResults();$('bulkMsg').innerHTML='✓ '+done+' picture'+(done===1?'':'s')+' uploaded'+(skip.length?'. Not matched: '+skip.join(', '):'')})};
+ $('tExam').querySelectorAll('.qbtn').forEach(function(b){b.onclick=function(){V.sel=+b.dataset.q;markSel();drawQPanel();$('qPanel').scrollIntoView({behavior:'smooth',block:'start'})}});
+ if(V.sel!==null)drawQPanel();
+}
+function drawQPanel(){var V=RESV,e=V.exam,k=V.sel,q=e.questions[k],st=qStats(V,k),has=V.imgs.indexOf(q.q)>=0;
+ var h='<div class="card qpanel"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><strong style="font-size:18px">Question '+q.q+'</strong> <span class="small">· '+(q.topic||'')+' · '+q.max+' mark'+(q.max==1?'':'s')+'</span></div><div><button class="linkbtn" id="qPrev">‹ Prev</button><button class="linkbtn" id="qNext">Next ›</button><button class="linkbtn" id="qClose">✕</button></div></div>';
+ h+='<div class="qpgrid"><div class="qimg">'+(has?'<img src="/api/t/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'">':'<div class="small" style="padding:24px;text-align:center;background:#f4f7fb;border-radius:8px">No picture of this question yet.</div>')+'<div class="small" style="margin-top:6px'+(V.wb?';display:none':'')+'"><label class="linkbtn" style="cursor:pointer">'+(has?'Replace picture':'Add picture')+'<input type="file" accept="image/*" id="qImgIn" style="display:none"></label> <span id="qImgMsg"></span></div></div>';
+ h+='<div><div class="small">Class average</div><div style="font-size:26px;font-weight:800">'+st.avg.toFixed(2)+' / '+st.max+' <span style="font-size:16px;color:#5b6575">('+Math.round(100*st.pct)+'%)</span></div>';
+ h+='<div style="margin:10px 0"><span class="rc rag3" style="padding:2px 8px">Full marks: '+st.full+'</span> <span class="rc rag2" style="padding:2px 8px">Some: '+st.part+'</span> <span class="rc rag1" style="padding:2px 8px">Zero: '+st.zero+'</span></div>';
+ if(st.zeroList.length&&!V.wb)h+='<div class="small"><strong>Scored 0:</strong> '+st.zeroList.join(', ')+'</div>';
+ h+='</div></div></div>';
+ $('qPanel').innerHTML=h;
+ $('qClose').onclick=function(){V.sel=null;$('qPanel').innerHTML='';markSel()};
+ $('qPrev').onclick=function(){if(V.sel>0){V.sel--;drawQPanel();markSel()}};$('qNext').onclick=function(){if(V.sel<e.questions.length-1){V.sel++;drawQPanel();markSel()}};
+ $('qImgIn').onchange=function(){var f=this.files[0];if(!f)return;$('qImgMsg').textContent='Uploading…';var rd=new FileReader();rd.onload=function(){var d=String(rd.result),mime=d.slice(5,d.indexOf(';')),b64=d.slice(d.indexOf(',')+1);
+  call('PUT','/api/t/exams/'+e.id+'/img',{q:q.q,mime:mime,data:b64}).then(function(){if(V.imgs.indexOf(q.q)<0)V.imgs.push(q.q);drawResults()}).catch(function(x){$('qImgMsg').innerHTML='<span class="bad">'+x.message+'</span>'})};rd.readAsDataURL(f)};
+}
+function markSel(){$('tExam').querySelectorAll('.qbtn').forEach(function(x){x.classList.toggle('on',+x.dataset.q===RESV.sel)})}
+var MKED=null;
+function ragCls(v,max){if(v===null||v===undefined||v==='')return '';v=+v;if(v>+max||v<0)return 'over';return v>=+max?'rag3':v>0?'rag2':'rag1'}
+function openMarks(e){Promise.all([call('GET','/api/t/exams/'+e.id+'/results?cls='+CLS),API.listStudents(CLS)]).then(function(r){var R=r[0],S=r[1].map(function(s){return s.username});
+ Object.keys(R).forEach(function(u){if(S.indexOf(u)<0)S.push(u)});S.sort();
+ MKED={exam:e,students:S,marks:{},dirty:false};S.forEach(function(u){MKED.marks[u]=R[u]?R[u].slice():e.questions.map(function(){return null})});drawMarks()})}
+function drawMarks(){var M=MKED,e=M.exam,Q=e.questions,tot=Q.reduce(function(a,q){return a+(+q.max||0)},0);
+ var h='<button class="btn ghost" id="bMkBack" style="padding:6px 12px;margin-bottom:12px">← All exams</button><div class="card"><strong>'+e.name+'</strong> <span class="clsTag">'+esc(clsName())+'</span><div class="small">Type each student’s mark per question (Enter moves to the next box). Leave a row blank if they were absent. Saving here only changes this class. Green = full marks, amber = some marks, red = 0. A mark above the maximum gets a dashed outline and must be fixed before saving.</div></div>';
+ h+='<div class="card grid" style="padding:4px"><table class="mkgrid"><tr><th>Student</th>'+Q.map(function(q){return '<th title="'+(q.topic||'').replace(/"/g,'&quot;')+'">'+q.q+'<br><span class="small">/'+q.max+'</span></th>'}).join('')+'<th>Total<br><span class="small">/'+tot+'</span></th></tr>';
+ M.students.forEach(function(u){var row=M.marks[u],t=row.reduce(function(a,b){return a+(+b||0)},0),any=row.some(function(x){return x!==null});
+  h+='<tr><td>'+u+'</td>'+Q.map(function(q,k){var v=row[k];return '<td><input class="mkin '+ragCls(v,q.max)+'" data-u="'+u+'" data-k="'+k+'" inputmode="numeric" autocomplete="off" value="'+(v===null?'':v)+'"></td>'}).join('')+'<td class="mktot" data-t="'+u+'">'+(any?t:'–')+'</td></tr>'});
+ h+='</table></div><div class="nav"><span class="small" id="mkMsg"></span><div><button class="btn ghost" id="bMkExport">⬇ Export QLA</button> <button class="btn" id="bMkSave">Save marks</button></div></div>';
+ $('tExam').innerHTML=h;
+ $('bMkBack').onclick=function(){if(M.dirty&&!confirmBox('You have unsaved marks. Leave without saving?'))return;MKED=null;renderExams()};
+ var ins=[].slice.call(document.querySelectorAll('.mkin'));
+ ins.forEach(function(i,idx){i.oninput=function(){var u=i.dataset.u,k=+i.dataset.k,v=i.value.trim();M.marks[u][k]=v===''||isNaN(+v)?null:+v;M.dirty=true;i.className='mkin '+(v!==''&&isNaN(+v)?'over':ragCls(M.marks[u][k],Q[k].max));
+   var row=M.marks[u];document.querySelector('[data-t="'+u+'"]').textContent=row.some(function(x){return x!==null})?row.reduce(function(a,b){return a+(+b||0)},0):'–';$('mkMsg').textContent='Unsaved changes'};
+  i.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();var n=ins[idx+1];if(n){n.focus();n.select()}}}});
+ $('bMkSave').onclick=function(){if(document.querySelector('.mkin.over')){$('mkMsg').innerHTML='<span class="bad">Fix the red marks first</span>';return}
+  var rows=M.students.filter(function(u){return M.marks[u].some(function(x){return x!==null})}).map(function(u){return{username:u,marks:M.marks[u]}});
+  $('bMkSave').disabled=true;$('mkMsg').textContent='Saving…';
+  call('PUT','/api/t/exams/'+e.id+'/results',{rows:rows,cls:CLS}).then(function(){M.dirty=false;$('bMkSave').disabled=false;$('mkMsg').textContent='✓ Saved — '+rows.length+' students'}).catch(function(x){$('bMkSave').disabled=false;$('mkMsg').innerHTML='<span class="bad">'+x.message+'</span>'})};
+ $('bMkExport').onclick=function(){var R={};M.students.forEach(function(u){if(M.marks[u].some(function(x){return x!==null}))R[u]=M.marks[u]});exportQLA(Object.assign({},e,{meta:Object.assign({},e.meta,{cls:clsName()})}),R)};
+}
+function loadExcelJS(){return window.ExcelJS?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';sc.onload=ok;sc.onerror=function(){no(new Error('Could not load the spreadsheet writer.'))};document.head.appendChild(sc)})}
+function colL(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+// Builds a QLA workbook in the same layout as Nat's (Marksheet, Pupils Report, Teacher Report) with live formulas.
+function buildQLA(e,R){
+ var Q=e.questions,n=Q.length,meta=e.meta||{},users=Object.keys(R).sort(),wb=new ExcelJS.Workbook(),ms=wb.addWorksheet('Marksheet');
+ var first=12,last=Math.max(first+users.length-1+3,first+33),C=function(k){return colL(2+k)},TC=C(n);
+ var navy={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}},white={bold:true,color:{argb:'FFFFFFFF'}},pale={type:'pattern',pattern:'solid',fgColor:{argb:'FFDDEBF7'}};
+ ms.getColumn(1).width=5;ms.getColumn(2).width=38;for(var k=0;k<=n;k++)ms.getColumn(3+k).width=7;
+ var set=function(a,v){ms.getCell(a).value=v;return ms.getCell(a)};
+ set('B1','Zero');set('B2','Full Marks');set('B3','Average Marks');set('B5',meta.teacher||'');set('A6',meta.paper||e.name);set('B6',meta.cls||e.name);set('B7','Average mark');set('B8','Proportion correct');set('B10','Total marks');set('B11','Question:');
+ Q.forEach(function(q,k){var c=C(k),rg=c+first+':'+c+last;
+  set(c+'1',0);set(c+'2',{formula:'SUM('+rg+')'});set(c+'3',{formula:'IFERROR(AVERAGEIF('+rg+',"<>",'+rg+'),0)'});set(c+'4',k+1);
+  var t=set(c+'6',q.topic||'');t.alignment={textRotation:90,vertical:'bottom',horizontal:'center'};
+  set(c+'7',{formula:'IFERROR(AVERAGEIF('+rg+',"<>",'+rg+'),0)'}).numFmt='0.0';set(c+'8',{formula:'IFERROR('+c+'7/'+(+q.max||1)+',0)'}).numFmt='0%';set(c+'9',k+1);set(c+'10',+q.max||0);
+  var h=set(c+'11',q.q);h.fill=navy;h.font=white;h.alignment={horizontal:'center'}});
+ set(TC+'10',{formula:'SUM(C10:'+C(n-1)+'10)'});var th=set(TC+'11','Total');th.fill=navy;th.font=white;
+ ms.getRow(6).height=150;ms.getCell('B10').font={bold:true};ms.getCell('B11').fill=navy;ms.getCell('B11').font=white;
+ for(var r=first;r<=last;r++){var u=users[r-first];set('A'+r,r-first+1);if(u){set('B'+r,u.charAt(0).toUpperCase()+u.slice(1));R[u].forEach(function(m,k){if(m!==null&&m!==undefined)set(C(k)+r,m)})}
+  set(TC+r,{formula:'SUM(C'+r+':'+C(n-1)+r+')'}).font={bold:true};}
+ var ref='C'+first+':'+C(n-1)+last,tl='C'+first;
+ ms.addConditionalFormatting({ref:ref,rules:[
+  {type:'expression',priority:1,formulae:['AND('+tl+'<>"",'+tl+'=C$10)'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FF00B050'}}}},
+  {type:'expression',priority:2,formulae:['AND('+tl+'<>"",'+tl+'>0,'+tl+'<C$10)'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFFC000'}}}},
+  {type:'expression',priority:3,formulae:['AND('+tl+'<>"",'+tl+'=0)'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFF0000'}}}}]});
+ ms.addConditionalFormatting({ref:'C8:'+C(n-1)+'8',rules:[{type:'colorScale',priority:4,cfvo:[{type:'min'},{type:'percentile',value:50},{type:'max'}],color:[{argb:'FFF8696B'},{argb:'FFFFEB84'},{argb:'FF63BE7B'}]}]});
+ ms.views=[{state:'frozen',xSplit:2,ySplit:11}];
+ var block=function(ws,top,title,nameLabel,nameRef,scoreRow){var g=function(a,v){ws.getCell(a).value=v;return ws.getCell(a)};
+  ws.mergeCells('A'+top+':F'+top);var t=g('A'+top,'St James Assessment Feedback');t.font={bold:true,size:14};t.alignment={horizontal:'center'};
+  g('A'+(top+1),'Paper').font={bold:true};g('B'+(top+1),meta.paper||e.name);g('A'+(top+2),nameLabel).font={bold:true};g('B'+(top+2),{formula:nameRef});g('A'+(top+3),'Teacher').font={bold:true};g('B'+(top+3),{formula:'Marksheet!B5'});
+  ['B','C','D','F'].forEach(function(c,i){var x=g(c+(top+5),['Question','Topic',title,'Max'][i]);x.font=white;x.fill=navy});
+  Q.forEach(function(q,k){var r=top+6+k;g('B'+r,q.q);g('C'+r,q.topic||'');g('D'+r,{formula:'Marksheet!'+C(k)+scoreRow}).numFmt=title==='Score'?'0':'0.0';g('E'+r,'/');g('F'+r,+q.max||0)});
+  var r=top+6+n;g('C'+r,'Total').font={bold:true};g('D'+r,{formula:title==='Score'?'Marksheet!'+TC+scoreRow:'SUM(D'+(top+6)+':D'+(r-1)+')'}).font={bold:true};g('E'+r,'/');g('F'+r,{formula:'Marksheet!'+TC+'10'})};
+ var pr=wb.addWorksheet('Pupils Report');pr.getColumn(2).width=10;pr.getColumn(3).width=34;pr.getColumn(4).width=8;pr.getColumn(5).width=3;pr.getColumn(6).width=6;
+ var bh=Math.max(60,n+10);users.forEach(function(u,i){block(pr,1+i*bh,'Score','Name','Marksheet!B'+(first+i),first+i)});
+ var tr=wb.addWorksheet('Teacher Report');tr.getColumn(2).width=10;tr.getColumn(3).width=34;tr.getColumn(4).width=10;tr.getColumn(5).width=3;tr.getColumn(6).width=6;block(tr,1,'Class Avg','Class','Marksheet!B6',7);
+ return wb}
+function exportQLA(e,R){return loadExcelJS().then(function(){return buildQLA(e,R).xlsx.writeBuffer()}).then(function(buf){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=(e.name||'QLA').replace(/[^\w\- ]+/g,'').trim()+' QLA.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)})}
+function readBounds(){var b={};document.querySelectorAll('.bgrid input').forEach(function(i){var v=i.value.trim();if(v!==''&&!isNaN(+v))b[i.dataset.g]=+v});return b}
+function keepForm(){if(!$('exName'))return;EXED.name=$('exName').value.trim();EXED.date=$('exDate').value;EXED.tier=$('exTier').value;EXED.boundaries=readBounds()}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=ok;sc.onerror=function(){no(new Error('Could not load the spreadsheet reader. Check your connection.'))};document.head.appendChild(sc)})}
+var UNAME=/^(?=.*[a-z])(?=.*\d)[a-z0-9]{3,20}$/;
+// QLA reader. Layout: a header row with a "Username" cell; question labels to its right; rows labelled "Max" and "Topic"; one row per student.
+function readQLA(file){return loadXLSX().then(function(){return file.arrayBuffer()}).then(function(buf){
+ var wb=XLSX.read(buf,{type:'array'}),out=null;
+ wb.SheetNames.some(function(nm){var rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:''});out=parseQLARows(rows);return out});
+ if(!out)throw new Error('Could not find a "Username" column in any sheet.');
+ return out})}
+function parseQLARows(rows){return parseNatQLA(rows)||parseGenericQLA(rows)}
+// Layout of Nat's QLA workbooks (Marksheet): a row labelled "Question:" with question numbers to its right (ending at "Total"),
+// a "Total marks" row of maximum marks, a topic row above, and one row per student (username in the label column) below.
+function parseNatQLA(rows){
+ var qr=-1,lc=-1;for(var r=0;r<Math.min(rows.length,40)&&qr<0;r++)for(var c=0;c<Math.min((rows[r]||[]).length,6);c++)if(/^\s*question\s*:?\s*$/i.test(String(rows[r][c]))){qr=r;lc=c;break}
+ if(qr<0)return null;
+ var head=rows[qr],qcols=[];for(var c=lc+1;c<head.length;c++){var v=String(head[c]).trim();if(/^total/i.test(v))break;if(v)qcols.push(c)}
+ if(!qcols.length)return null;
+ var lab=function(r){return String((rows[r]||[])[lc]||'').trim()};
+ var maxR=-1,topR=-1,best=0;for(var r=0;r<qr;r++){if(/total\s*marks|max/i.test(lab(r)))maxR=r;
+  var txt=qcols.filter(function(c){var v=(rows[r]||[])[c];return typeof v==='string'&&v.trim()&&isNaN(+v)}).length;if(txt>best){best=txt;topR=r}}
+ var questions=qcols.map(function(c){var tp=topR>=0?String(rows[topR][c]||'').trim():'';return{q:String(head[c]).trim(),max:maxR>=0?(+rows[maxR][c]||0):0,topic:tp}});
+ var stu=[],skipped=[],absent=[];for(var r=qr+1;r<rows.length;r++){var u=lab(r).toLowerCase(),row=rows[r]||[];if(!u)continue;
+  var marks=qcols.map(function(c){var v=row[c];return v===''||v===null||v===undefined||isNaN(+v)?null:+v});
+  if(!UNAME.test(u)){skipped.push(lab(r));continue}
+  if(marks.every(function(m){return m===null})){absent.push(u);continue}
+  stu.push({username:u,marks:marks})}
+ var meta={};if(topR>=0){meta.paper=String(rows[topR][0]||'').trim();meta.cls=String(rows[topR][lc]||'').trim()}
+ for(var r=0;r<qr;r++){var v=lab(r);if(/^(mr|mrs|ms|miss|dr)\b/i.test(v))meta.teacher=v}
+ return{questions:questions,rows:stu,skipped:skipped,absent:absent,meta:meta}}
+function parseGenericQLA(rows){
+ var hr=-1,uc=-1;for(var r=0;r<Math.min(rows.length,40)&&hr<0;r++)for(var c=0;c<rows[r].length;c++)if(/^\s*user\s*name\s*$/i.test(String(rows[r][c]))){hr=r;uc=c;break}
+ if(hr<0)return null;
+ var head=rows[hr],qcols=[];for(var c=0;c<head.length;c++){var v=String(head[c]).trim();if(c===uc||!v)continue;if(/name|total|%|percent|grade|class|set/i.test(v))continue;qcols.push(c)}
+ var label=function(row){return row.slice(0,Math.max(uc+1,3)).map(function(x){return String(x).trim().toLowerCase()}).join(' ')};
+ var maxRow=rows.filter(function(row){return /\bmax/.test(label(row))})[0]||[],topRow=rows.filter(function(row){return /\btopic/.test(label(row))})[0]||[];
+ var questions=qcols.map(function(c){var tp=String(topRow[c]||'').trim();return{q:String(head[c]).trim(),max:+maxRow[c]||0,topic:tp}});
+ var stu=[],skipped=[];for(var r=hr+1;r<rows.length;r++){var u=String(rows[r][uc]||'').trim().toLowerCase();var lab=label(rows[r]);if(/\bmax|\btopic/.test(lab))continue;
+  if(UNAME.test(u))stu.push({username:u,marks:qcols.map(function(c){var v=rows[r][c];return v===''||v===null?null:+v})});
+  else if(rows[r].some(function(x,i){return i!==uc&&String(x).trim()!==''}))skipped.push('row '+(r+1))}
+ return{questions:questions,rows:stu,skipped:skipped,absent:[],meta:{}}}
+// Students tab: accounts in the current class.
+var NEWPW={};
+function defPrefix(){var p=(clsName().split(/\s+/)[0]||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);return /[a-z]/.test(p)?p:'sj'+p}
+function renderStu(){API.listStudents(CLS).then(function(S){
+ var h='<div class="card"><strong>Add students to '+esc(clsName())+'</strong><div class="row" style="margin:10px 0 0;align-items:center"><input type="text" id="nCount" inputmode="numeric" value="5" style="width:70px"> <span class="small">students, usernames starting</span> <input type="text" id="nPrefix" value="'+esc(defPrefix())+'" style="width:110px"></div><div class="small">Usernames come out like '+esc(defPrefix())+'01, '+esc(defPrefix())+'02… Use no names, so nobody can tell who a student is from their username.</div><button class="btn" id="bAdd" style="margin-top:10px">Create accounts</button> <span class="small bad" id="addMsg"></span></div>';
+ var fresh=Object.keys(NEWPW);
+ if(fresh.length)h+='<div class="card" style="border-color:#f0c36d"><strong>New passwords</strong><p class="small">These are only shown now. Print the slips or write them on your class list.</p><table>'+fresh.map(function(u){return '<tr><td>'+u+'</td><td><span class="newpw">'+NEWPW[u]+'</span></td></tr>'}).join('')+'</table><div class="nav"><button class="btn ghost" id="bDone">Done</button><button class="btn" id="bPrint">Print login slips</button></div></div>';
+ var opts=function(cur){return CLASSES.map(function(c){return '<option value="'+c.id+'"'+(c.id===cur?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')};
+ h+='<div class="card" style="padding:8px"><table><tr><th>Username</th><th>Class</th><th></th></tr>'+(S.length?'':'<tr><td colspan="3" class="small">No students in this class yet.</td></tr>')+S.map(function(s){return '<tr><td>'+s.username+'</td><td><select data-mv="'+s.username+'" style="font-size:14px;padding:4px;min-width:0">'+opts(s.cls)+'</select></td><td style="text-align:right;white-space:nowrap"><button class="linkbtn" data-r="'+s.username+'">Reset password</button><button class="linkbtn" data-d="'+s.username+'" style="color:var(--bad)">Remove</button></td></tr>'}).join('')+'</table></div>';
+ h+='<div class="card"><strong>Your teacher password</strong><div class="row" style="margin-top:10px"><input type="password" autocomplete="current-password" id="cpOld" placeholder="Current password" style="flex:1"><input type="password" autocomplete="new-password" id="cpNew" placeholder="New password (8+ characters)" style="flex:1"></div><button class="btn ghost" id="bCp">Change password</button> <span class="small" id="cpMsg"></span></div>';
+ h+='<div id="slips">'+fresh.map(function(u){return '<div class="slip"><b>St James Exam Tracker</b><br>Username: <b>'+u+'</b><br>Password: <b>'+NEWPW[u]+'</b></div>'}).join('')+'</div>';
+ $('tStu').innerHTML=h;
+ $('bAdd').onclick=function(){var n=Math.max(1,Math.min(40,parseInt($('nCount').value)||0));$('bAdd').disabled=true;API.createStudents($('nPrefix').value,n,CLS).then(function(out){out.forEach(function(o){NEWPW[o.username]=o.password});return loadClasses()}).then(renderStu).catch(function(e){$('bAdd').disabled=false;$('addMsg').textContent=e.message})};
+ $('bCp').onclick=function(){$('cpMsg').textContent='';API.changePassword($('cpOld').value,$('cpNew').value).then(function(){$('cpMsg').textContent='✓ Password changed';$('cpOld').value='';$('cpNew').value=''}).catch(function(e){$('cpMsg').textContent=e.message})};
+ if($('bDone'))$('bDone').onclick=function(){NEWPW={};renderStu()};
+ if($('bPrint'))$('bPrint').onclick=function(){window.print()};
+ $('tStu').querySelectorAll('[data-mv]').forEach(function(sel){sel.onchange=function(){var u=sel.dataset.mv,to=+sel.value;if(!confirmBox('Move '+u+' to '+clsName(to)+'? Their exam results go with them.')){sel.value=CLS;return}API.moveStudent(u,to).then(function(){return loadClasses()}).then(renderStu)}});
+ $('tStu').querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){API.resetPassword(b.dataset.r).then(function(pw){NEWPW[b.dataset.r]=pw;renderStu()})}});
+ $('tStu').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){if(confirmBox('Remove '+b.dataset.d+' and all their exam results?'))API.deleteStudent(b.dataset.d).then(function(){delete NEWPW[b.dataset.d];return loadClasses()}).then(renderStu)}});
+})}
+
+var LOGIN_HTML=$('loginSlot').innerHTML;
+function mountLogin(){$('loginSlot').innerHTML=LOGIN_HTML;$('loginForm').onsubmit=doLogin;$('bShow').onclick=function(){var i=$('lPass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'}}
+function unmountLogin(){$('loginSlot').innerHTML=''}
+mountLogin();
+$('bExitDemo').onclick=exitDemo;$('bLogout').onclick=logout;
+API.me().then(function(u){if(u&&u.username)startSession(u).then(unmountLogin)}).catch(function(){});
+
+</script></body></html>

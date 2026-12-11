@@ -1,0 +1,292 @@
+// St James Exam Tracker — API (Cloudflare Worker + D1)
+// Built from the exam features of Vertexly Statistics, with classes added.
+const SESSION_DAYS = 30;
+const ITER = 100000;
+const COOKIE = 'sj_s';
+const WORDS = ['otter','cedar','comet','maple','tiger','river','pixel','lemon','orbit','zebra','flint','coral','storm','amber','raven','delta','falcon','willow','harbor','ember','glacier','meadow','quartz','summit'];
+
+const enc = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const randHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+function randInt(n) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
+function makePw() { return WORDS[randInt(WORDS.length)] + (10 + randInt(90)); }
+
+async function hashPw(pw, saltHex) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITER }, key, 256));
+}
+function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers } });
+const err = (msg, status = 400) => json({ error: msg }, status);
+function cookie(req, name) { const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|; )' + name + '=([^;]+)')); return m ? m[1] : null; }
+
+async function currentUser(req, env) {
+  const t = cookie(req, COOKIE); if (!t) return null;
+  return await env.DB.prepare('SELECT u.username, u.role, u.class_id FROM sessions s JOIN users u ON u.username = s.username WHERE s.token = ? AND s.expires_at > ?').bind(t, Date.now()).first();
+}
+async function body(req) { try { return await req.json(); } catch { return {}; } }
+
+// Question pictures: built-in ones live in public/papers/<examId>/ (with an index.json list);
+// pictures uploaded through the site are stored in the database and take priority.
+async function paperList(env, url, id) {
+  try { const r = await env.ASSETS.fetch(new Request(url.origin + '/papers/' + id + '/index.json')); return r.ok ? await r.json() : []; } catch { return []; }
+}
+async function paperImg(env, url, id, q) {
+  if (!(await paperList(env, url, id)).includes(q)) return null;
+  const r = await env.ASSETS.fetch(new Request(url.origin + '/papers/' + id + '/' + encodeURIComponent(q) + '.jpg'));
+  return r.ok ? new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' } }) : null;
+}
+async function imageList(DB, env, url, id) {
+  const db = (await DB.prepare('SELECT q FROM exam_qimages WHERE exam_id = ?').bind(id).all()).results.map(r => r.q);
+  return [...new Set(db.concat(await paperList(env, url, id)))];
+}
+async function imageFor(DB, env, url, id, q) {
+  const r = await DB.prepare('SELECT mime, data FROM exam_qimages WHERE exam_id = ? AND q = ?').bind(id, q).first();
+  if (r) return new Response(Uint8Array.from(atob(r.data), c => c.charCodeAt(0)), { headers: { 'content-type': r.mime, 'cache-control': 'private, max-age=3600' } });
+  return (await paperImg(env, url, id, q)) || err('No picture', 404);
+}
+
+// The exams one student can see: any exam they have results for, plus exams set to their class with marks entry open.
+async function studentExams(DB, username, classId) {
+  const rows = (await DB.prepare(`SELECT e.*, r.marks, r.entered_by, ec.self_entry FROM exams e
+      LEFT JOIN exam_results r ON r.exam_id = e.id AND r.username = ?
+      LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
+      WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
+  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1 }));
+}
+const clsId = v => { const n = parseInt(v); return Number.isInteger(n) && n > 0 ? n : null; };
+
+async function api(req, env, url) {
+  const p = url.pathname, m = req.method, DB = env.DB;
+
+  if (p === '/api/login' && m === 'POST') {
+    const b = await body(req);
+    const u = String(b.username || '').trim().toLowerCase(), pw = String(b.password || '');
+    const row = await DB.prepare('SELECT * FROM users WHERE username = ?').bind(u).first();
+    const h = await hashPw(pw, row ? row.salt : '00'.repeat(16));
+    if (!row || !safeEq(h, row.pw_hash)) return err('Username or password not recognised', 401);
+    const token = randHex(32);
+    await DB.batch([
+      DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),
+      DB.prepare('INSERT INTO sessions (token, username, expires_at) VALUES (?, ?, ?)').bind(token, u, Date.now() + SESSION_DAYS * 864e5)
+    ]);
+    return json({ username: u, role: row.role }, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
+  }
+  if (p === '/api/logout' && m === 'POST') {
+    const t = cookie(req, COOKIE); if (t) await DB.prepare('DELETE FROM sessions WHERE token = ?').bind(t).run();
+    return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
+  }
+
+  const me = await currentUser(req, env);
+  if (!me) return err('Not logged in', 401);
+  const teacher = me.role === 'teacher';
+  if (p === '/api/me') {
+    let cls = '';
+    if (me.class_id) { const c = await DB.prepare('SELECT name FROM classes WHERE id = ?').bind(me.class_id).first(); cls = c ? c.name : ''; }
+    return json({ username: me.username, role: me.role, cls });
+  }
+
+  // ---- students (and the teacher's "View as student") ----
+  if (p === '/api/exams' && m === 'GET') {
+    if (teacher) {
+      // View as student: read-only view of one student's exams.
+      const u = String(url.searchParams.get('as') || '').toLowerCase();
+      const s = await DB.prepare("SELECT username, class_id FROM users WHERE username = ? AND role = 'student'").bind(u).first();
+      if (!s) return json([]);
+      return json(await studentExams(DB, s.username, s.class_id));
+    }
+    return json(await studentExams(DB, me.username, me.class_id));
+  }
+  let sm;
+  if ((sm = p.match(/^\/api\/exams\/(\d+)\/mymarks$/)) && m === 'PUT') {
+    if (teacher) return err('Teachers enter marks from Exam Results', 403);
+    const id = +sm[1], e = await DB.prepare('SELECT questions FROM exams WHERE id = ?').bind(id).first();
+    const open = await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND self_entry = 1').bind(id, me.class_id || -1).first();
+    if (!e || !open) return err('Your teacher has not opened this exam for you to enter marks', 403);
+    const Q = JSON.parse(e.questions), b = await body(req), marks = Array.isArray(b.marks) ? b.marks : [];
+    if (marks.length !== Q.length) return err('Enter a mark for every question');
+    for (let k = 0; k < Q.length; k++) { const v = marks[k]; if (v === null || v === '' || !Number.isInteger(+v) || +v < 0 || +v > +Q[k].max) return err('Question ' + Q[k].q + ' needs a whole number from 0 to ' + Q[k].max); }
+    await DB.prepare("INSERT INTO exam_results (exam_id, username, marks, entered_by) VALUES (?, ?, ?, 'student') ON CONFLICT(exam_id, username) DO UPDATE SET marks = excluded.marks, entered_by = 'student'").bind(id, me.username, JSON.stringify(marks.map(Number))).run();
+    return json({ ok: true });
+  }
+  if ((sm = p.match(/^\/api\/exams\/(\d+)\/(images|img)$/)) && m === 'GET') {
+    // Students see question pictures only for exams they have results for, or that are open for them to enter marks.
+    const id = +sm[1];
+    if (!teacher && !(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())
+      && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND self_entry = 1').bind(id, me.class_id || -1).first())) return err('Not found', 404);
+    if (sm[2] === 'images') return json(await imageList(DB, env, url, id));
+    return imageFor(DB, env, url, id, url.searchParams.get('q') || '');
+  }
+  if (p === '/api/password' && m === 'POST') {
+    const b = await body(req), row = await DB.prepare('SELECT * FROM users WHERE username = ?').bind(me.username).first();
+    if (!safeEq(await hashPw(String(b.current || ''), row.salt), row.pw_hash)) return err('Current password is wrong', 403);
+    if (String(b.next || '').length < 8) return err('New password must be at least 8 characters');
+    const salt = randHex(16); await DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(b.next, salt), salt, me.username).run();
+    return json({ ok: true });
+  }
+
+  // ---- teacher only ----
+  if (!p.startsWith('/api/t/')) return err('Not found', 404);
+  if (!teacher) return err('Teachers only', 403);
+  let mm;
+
+  // Classes
+  if (p === '/api/t/classes' && m === 'GET')
+    return json((await DB.prepare("SELECT c.id, c.name, (SELECT COUNT(*) FROM users u WHERE u.class_id = c.id AND u.role = 'student') students FROM classes c ORDER BY c.name").all()).results);
+  if (p === '/api/t/classes' && m === 'POST') {
+    const name = String((await body(req)).name || '').trim().slice(0, 40);
+    if (!name) return err('Give the class a name');
+    if (await DB.prepare('SELECT 1 FROM classes WHERE name = ?').bind(name).first()) return err('There is already a class called ' + name);
+    const r = await DB.prepare('INSERT INTO classes (name) VALUES (?)').bind(name).run();
+    return json({ id: r.meta.last_row_id, name });
+  }
+  if ((mm = p.match(/^\/api\/t\/classes\/(\d+)$/)) && m === 'PUT') {
+    const name = String((await body(req)).name || '').trim().slice(0, 40);
+    if (!name) return err('Give the class a name');
+    if (await DB.prepare('SELECT 1 FROM classes WHERE name = ? AND id <> ?').bind(name, +mm[1]).first()) return err('There is already a class called ' + name);
+    await DB.prepare('UPDATE classes SET name = ? WHERE id = ?').bind(name, +mm[1]).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/classes\/(\d+)$/)) && m === 'DELETE') {
+    if (await DB.prepare('SELECT 1 FROM users WHERE class_id = ?').bind(+mm[1]).first()) return err('Move or remove the students in this class first');
+    await DB.batch([DB.prepare('DELETE FROM exam_classes WHERE class_id = ?').bind(+mm[1]), DB.prepare('DELETE FROM classes WHERE id = ?').bind(+mm[1])]);
+    return json({ ok: true });
+  }
+
+  // Students
+  if (p === '/api/t/students' && m === 'GET') {
+    const c = clsId(url.searchParams.get('cls'));
+    const rows = c ? (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' AND class_id = ? ORDER BY username").bind(c).all()).results
+      : (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' ORDER BY username").all()).results;
+    return json(rows);
+  }
+  if (p === '/api/t/students' && m === 'POST') {
+    const b = await body(req), n = Math.max(1, Math.min(40, parseInt(b.count) || 0)), c = clsId(b.cls);
+    if (!c || !(await DB.prepare('SELECT 1 FROM classes WHERE id = ?').bind(c).first())) return err('Choose a class first');
+    let prefix = String(b.prefix || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+    if (!/[a-z]/.test(prefix)) prefix = 'sj' + prefix;
+    const taken = new Set((await DB.prepare('SELECT username FROM users').all()).results.map(r => r.username));
+    const out = [], stmts = []; let k = 1;
+    while (out.length < n) { const u = prefix + (k < 10 ? '0' : '') + k; k++; if (taken.has(u)) continue; const pw = makePw(), salt = randHex(16); out.push({ username: u, password: pw }); stmts.push(DB.prepare("INSERT INTO users (username, pw_hash, salt, role, class_id) VALUES (?, ?, ?, 'student', ?)").bind(u, await hashPw(pw, salt), salt, c)); }
+    await DB.batch(stmts); return json(out);
+  }
+  if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)\/password$/)) && m === 'POST') {
+    const u = mm[1], row = await DB.prepare("SELECT 1 FROM users WHERE username = ? AND role = 'student'").bind(u).first(); if (!row) return err('No such student', 404);
+    const pw = makePw(), salt = randHex(16);
+    await DB.batch([DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u)]);
+    return json({ password: pw });
+  }
+  if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)\/class$/)) && m === 'PUT') {
+    const c = clsId((await body(req)).cls);
+    if (!c || !(await DB.prepare('SELECT 1 FROM classes WHERE id = ?').bind(c).first())) return err('No such class');
+    await DB.prepare("UPDATE users SET class_id = ? WHERE username = ? AND role = 'student'").bind(c, mm[1]).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)$/)) && m === 'DELETE') {
+    const u = mm[1];
+    await DB.batch(['sessions', 'exam_results'].map(t => DB.prepare(`DELETE FROM ${t} WHERE username = ?`).bind(u)).concat(DB.prepare("DELETE FROM users WHERE username = ? AND role = 'student'").bind(u)));
+    return json({ ok: true });
+  }
+
+  // Exams
+  if (p === '/api/t/exams' && m === 'GET') {
+    const rows = (await DB.prepare('SELECT * FROM exams ORDER BY date DESC, id DESC').all()).results;
+    const ec = (await DB.prepare('SELECT exam_id, class_id, self_entry FROM exam_classes').all()).results;
+    const cnt = (await DB.prepare('SELECT r.exam_id, u.class_id, COUNT(*) n FROM exam_results r JOIN users u ON u.username = r.username GROUP BY r.exam_id, u.class_id').all()).results;
+    return json(rows.map(r => {
+      const classes = {}, counts = {};
+      ec.filter(x => x.exam_id === r.id).forEach(x => classes[x.class_id] = { selfEntry: x.self_entry === 1 });
+      cnt.filter(x => x.exam_id === r.id).forEach(x => counts[x.class_id || 0] = x.n);
+      return { id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), meta: JSON.parse(r.meta || '{}'), classes, counts };
+    }));
+  }
+  if (p === '/api/t/exams' && m === 'POST') {
+    const b = await body(req), name = String(b.name || '').trim().slice(0, 80);
+    if (!name) return err('Give the exam a name');
+    const vals = [name, String(b.date || ''), String(b.tier || ''), JSON.stringify(b.boundaries || {}), JSON.stringify(b.questions || []), JSON.stringify(b.meta || {})];
+    let id = b.id;
+    if (id) await DB.prepare('UPDATE exams SET name = ?, date = ?, tier = ?, boundaries = ?, questions = ?, meta = ? WHERE id = ?').bind(...vals, id).run();
+    else id = (await DB.prepare('INSERT INTO exams (name, date, tier, boundaries, questions, meta) VALUES (?, ?, ?, ?, ?, ?)').bind(...vals).run()).meta.last_row_id;
+    if (Array.isArray(b.classes)) {
+      // Set the exam's classes; keep each class's marks-entry switch as it was.
+      const want = [...new Set(b.classes.map(clsId).filter(Boolean))];
+      const stmts = [DB.prepare('DELETE FROM exam_classes WHERE exam_id = ?' + (want.length ? ' AND class_id NOT IN (' + want.map(() => '?').join(',') + ')' : '')).bind(id, ...want)];
+      want.forEach(c => stmts.push(DB.prepare('INSERT OR IGNORE INTO exam_classes (exam_id, class_id) SELECT ?, id FROM classes WHERE id = ?').bind(id, c)));
+      await DB.batch(stmts);
+    }
+    return json({ id });
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/classes\/(\d+)$/)) && m === 'PUT') {
+    // Set an exam to a class, and/or switch students' own marks entry on or off for that class.
+    const b = await body(req);
+    await DB.prepare('INSERT INTO exam_classes (exam_id, class_id, self_entry) VALUES (?, ?, ?) ON CONFLICT(exam_id, class_id) DO UPDATE SET self_entry = excluded.self_entry').bind(+mm[1], +mm[2], b.selfEntry ? 1 : 0).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/classes\/(\d+)$/)) && m === 'DELETE') {
+    await DB.prepare('DELETE FROM exam_classes WHERE exam_id = ? AND class_id = ?').bind(+mm[1], +mm[2]).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)$/)) && m === 'DELETE') {
+    const id = +mm[1];
+    await DB.batch(['exam_results', 'exam_qimages', 'exam_classes'].map(t => DB.prepare(`DELETE FROM ${t} WHERE exam_id = ?`).bind(id)).concat(DB.prepare('DELETE FROM exams WHERE id = ?').bind(id)));
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/results$/)) && m === 'GET') {
+    // ?cls=<id> limits the results to the students currently in that class.
+    const c = clsId(url.searchParams.get('cls'));
+    const rows = c ? (await DB.prepare('SELECT r.username, r.marks, r.entered_by FROM exam_results r JOIN users u ON u.username = r.username WHERE r.exam_id = ? AND u.class_id = ?').bind(+mm[1], c).all()).results
+      : (await DB.prepare('SELECT username, marks, entered_by FROM exam_results WHERE exam_id = ?').bind(+mm[1]).all()).results;
+    const out = {}, by = {}; rows.forEach(r => { out[r.username] = JSON.parse(r.marks); if (r.entered_by === 'student') by[r.username] = 1; });
+    if (url.searchParams.get('who')) return json({ res: out, student: by });
+    return json(out);
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/results$/)) && m === 'PUT') {
+    // Replaces the results of the students in the given class (plus anyone in the rows); other classes are left alone.
+    const id = +mm[1], b = await body(req), rows = Array.isArray(b.rows) ? b.rows : [], c = clsId(b.cls);
+    const known = new Set((await DB.prepare("SELECT username FROM users WHERE role = 'student'").all()).results.map(r => r.username));
+    const bad = rows.filter(r => !known.has(String(r.username || '').toLowerCase())).map(r => r.username);
+    if (bad.length) return err('Unknown usernames: ' + bad.join(', '));
+    const scope = new Set(rows.map(r => String(r.username).toLowerCase()));
+    if (c) (await DB.prepare("SELECT username FROM users WHERE class_id = ? AND role = 'student'").bind(c).all()).results.forEach(r => scope.add(r.username));
+    const prev = {}; (await DB.prepare('SELECT username, marks, entered_by FROM exam_results WHERE exam_id = ?').bind(id).all()).results.forEach(r => prev[r.username] = r);
+    const stmts = [...scope].map(u => DB.prepare('DELETE FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, u)).concat(rows.map(r => { const u = String(r.username).toLowerCase(), mk = JSON.stringify((r.marks || []).map(x => x === null || x === '' ? null : Number(x))), by = prev[u] && prev[u].marks === mk ? prev[u].entered_by : 'teacher'; return DB.prepare('INSERT INTO exam_results (exam_id, username, marks, entered_by) VALUES (?, ?, ?, ?)').bind(id, u, mk, by); }));
+    if (c) stmts.push(DB.prepare('INSERT OR IGNORE INTO exam_classes (exam_id, class_id) VALUES (?, ?)').bind(id, c));
+    if (stmts.length) await DB.batch(stmts);
+    return json({ saved: rows.length });
+  }
+  if (p === '/api/t/overview' && m === 'GET') {
+    // Every result for the students in one class, for the class overview grid.
+    const c = clsId(url.searchParams.get('cls'));
+    const rows = (await DB.prepare('SELECT r.exam_id, r.username, r.marks FROM exam_results r JOIN users u ON u.username = r.username WHERE u.class_id = ?').bind(c || -1).all()).results;
+    const out = {}; rows.forEach(r => { (out[r.exam_id] = out[r.exam_id] || {})[r.username] = JSON.parse(r.marks); });
+    return json(out);
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/images$/)) && m === 'GET')
+    return json(await imageList(DB, env, url, +mm[1]));
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/img$/)) && m === 'GET')
+    return imageFor(DB, env, url, +mm[1], url.searchParams.get('q') || '');
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/img$/)) && m === 'PUT') {
+    const b = await body(req), q = String(b.q || ''), mime = String(b.mime || ''), data = String(b.data || '');
+    if (!q || !/^image\/(png|jpeg|webp|gif)$/.test(mime) || !data || data.length > 1800000) return err('Picture must be PNG/JPEG under about 1.3 MB');
+    await DB.prepare('INSERT INTO exam_qimages (exam_id, q, mime, data) VALUES (?, ?, ?, ?) ON CONFLICT(exam_id, q) DO UPDATE SET mime = excluded.mime, data = excluded.data').bind(+mm[1], q, mime, data).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/img$/)) && m === 'DELETE') {
+    await DB.prepare('DELETE FROM exam_qimages WHERE exam_id = ? AND q = ?').bind(+mm[1], url.searchParams.get('q') || '').run();
+    return json({ ok: true });
+  }
+  return err('Not found', 404);
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname.startsWith('/papers/')) return new Response('Not found', { status: 404 });
+    if (url.pathname.startsWith('/api/')) {
+      try { return await api(req, env, url); } catch (e) { console.error(e); return err('Server error', 500); }
+    }
+    return env.ASSETS.fetch(req);
+  }
+};
