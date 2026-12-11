@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>St James Exam Tracker</title><meta name="robots" content="noindex">
+<title>St James Exam Tracker</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script><meta name="robots" content="noindex">
 <style>
 :root{--ink:#14213d;--blue:#1565c0;--soft:#f4f7fb;--ok:#2e7d32;--bad:#c62828;--line:#dde3ea}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fafbfc}
@@ -71,6 +74,53 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .setcard{border-left:4px solid var(--blue)}.pchip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#8a94a3}.pchip.on{background:#e3eefb;color:var(--blue)}
 .setbar{display:flex;gap:4px;margin-top:10px}.seg{position:relative;height:34px;background:#eef1f5;border-radius:6px;overflow:hidden}.segfill{height:100%}.segfill.ov3{background:#00b050}.segfill.ov2{background:#ffc000}.segfill.ov1{background:#ff6b6b}.seg span{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 .setgrid th{vertical-align:bottom}.settot{background:#f3f8ff}
+.q{font-size:18px;line-height:1.6}
+.given{background:var(--soft);border-left:3px solid var(--blue);padding:5px 10px;margin:4px 0 8px;border-radius:2px;line-height:1.8}
+.part{margin-top:14px}.part label{display:block;font-weight:600;margin-bottom:6px}
+.part input[type=text]{width:100%}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{font-size:15px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.opts button.sel{border-color:var(--blue);background:#e3eefb}
+.fb{margin-top:6px;font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.worked{margin-top:14px;background:var(--soft);border-radius:8px;padding:12px;line-height:1.8;display:none}
+.selfmark{display:flex;gap:8px;margin-top:6px}.selfmark button{flex:1;font-size:15px;padding:8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.selfmark button.ok.sel{background:#e8f5e9;border-color:var(--ok)}.selfmark button.bad.sel{background:#ffebee;border-color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--blue);width:0}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 6px;border-radius:4px;margin:2px 4px 2px 0;background:#eef1f5}
+.symrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.symrow button{min-width:44px;font-size:18px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:#f4f7fb}
+.key-g,.key-m{display:inline-block;width:18px;height:0;border-top:3px solid #14213d;vertical-align:middle;margin-right:4px}.key-m{border-top:3px dashed #1e88e5}
+.wbnote{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}.wbmode .rc{min-width:32px;font-size:15px;padding:5px 6px}.wbmode .mktot{font-size:16px}
+#practice{--exam:"Times New Roman",Tinos,Times,serif}
+.ptop{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.ptop strong{flex:1;font-size:16px}.pdots{display:flex;gap:5px;flex-wrap:wrap}.pd{width:22px;height:8px;border-radius:4px;background:#d5dce5}.pd.cur{background:var(--blue)}.pd.ok{background:#00a650}.pd.bad{background:#e53935}.pd.part{background:#ffb300}
+.excard{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 6px 24px rgba(20,33,61,.07);overflow:hidden;margin-bottom:110px}
+.chead{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);font-size:13px;color:#5b6575;gap:8px}.chead .calc{font-weight:600}.simbadge{background:#fff3e0;color:#8a4b00;border-radius:8px;padding:3px 9px;font-weight:700}
+.paper{padding:22px 26px 8px;font-family:var(--exam);font-size:19px;line-height:1.5;color:#111}.paper .given{font-family:var(--exam);background:#fff;border:1px solid #555;border-left:1px solid #555;border-radius:0;padding:8px 14px;margin:8px 0 12px;display:table}
+.qrow{display:grid;grid-template-columns:40px 1fr}.qnum{font-weight:700}
+.paper .part{margin-top:6px}.ansline{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;margin:14px 0 2px;flex-wrap:wrap}.ansline label{font-family:var(--exam);font-size:17px;color:#333;margin:0;font-weight:400}
+.box{font-family:var(--exam);font-size:20px;border:none!important;border-bottom:2px dotted #777!important;width:150px;text-align:center;padding:4px 6px;background:#fbfcfe;outline:none;border-radius:4px 4px 0 0!important}.box.wide{width:210px}.paper .part input.box{width:150px}.paper .part input.box.wide{width:210px}@media(max-width:600px){.paper .part input.box{width:120px}.paper .part input.box.wide{width:170px}}.box:focus{border-bottom:2px solid var(--blue)!important;background:#eef5ff}.box.ok{border-bottom:2px solid #00a650!important;background:#e9f8ef}.box.bad{border-bottom:2px solid #e53935!important;background:#fdecec}
+.paper .symbtn{font-family:var(--ui,system-ui);padding:4px 10px;height:34px}.paper .symrow{justify-content:flex-end}.paper .opts{justify-content:flex-end;margin-top:6px}.paper .opts button{font-family:system-ui,sans-serif}
+.paper .fb{text-align:right;font-family:system-ui,sans-serif;font-size:14px}.selfnote{font-style:italic;font-size:17px;color:#444;margin-top:10px}.paper .selfmark{justify-content:flex-end;font-family:system-ui,sans-serif}
+.marks{text-align:right;font-family:var(--exam);font-size:18px;color:#333;margin:8px 0 14px}
+.qfb{display:none;margin:0 20px 16px;border-radius:12px;padding:12px 16px;font-weight:600;align-items:center;gap:10px;font-size:16px}.qfb .big{font-size:22px}.qfb.ok{display:flex;background:#e9f8ef;color:#0a7a3d}.qfb.bad{display:flex;background:#fdecec;color:#b71c1c}.qfb.try{display:flex;background:#fff6e0;color:#8a5a00}
+.excard .ms{display:none;margin:0 20px 20px;border:2px solid var(--ink);border-radius:12px;overflow:hidden}.excard .ms.show{display:block}
+.ms h3{margin:0;background:var(--ink);color:#fff;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between}
+.ms table{width:100%;border-collapse:collapse;font-size:15px}.ms th{background:#eef1f5;text-align:left;padding:7px 12px;font-size:12px;color:#5b6575;text-transform:uppercase}.ms td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.ms td.code{font-weight:800;white-space:nowrap;width:56px}.code.M{color:#1565c0}.code.A{color:#00a650}.code.B{color:#7b1fa2}.code.C{color:#ef6c00}.ms .guide{color:#5b6575;font-size:14px}
+.mskey{padding:8px 14px;font-size:12.5px;color:#5b6575;background:#fafbfc;border-top:1px solid var(--line)}.mskey b{color:var(--ink)}
+.wsol{padding:8px 14px;border-top:1px solid var(--line);font-size:15px}.wsol summary{cursor:pointer;color:var(--blue);font-weight:600}.wsol div{padding:8px 0;line-height:1.8}
+.excard .prevbox{margin:0 20px 16px}.small-paper{padding:8px 0;font-size:16px}
+.actbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;z-index:5}.actbar .in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.demoPill{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:22px;border:2px solid var(--ok);background:#e8f5e9;color:#1b5e20;font-size:15px;font-weight:700}
+#demoBar{background:#e8f5e9;color:#1b5e20;padding:8px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#demoBar.hidden{display:none}#demoBar button{background:#1b5e20;color:#fff;border:0;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:600}
+.ttabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.ttabs button{flex:0 0 auto;font-size:15px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink)}.ttabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{overflow-x:auto}.grid table{min-width:100%}.grid th{font-size:12px;color:#5b6575;font-weight:600}.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#fff;font-weight:600}
+.switch{position:relative;width:48px;height:28px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;background:#cfd6df;border-radius:14px;transition:.2s}.switch span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+span{background:var(--ok)}.switch input:checked+span:before{transform:translateX(20px)}
+.small{font-size:13px;color:#5b6575}.linkbtn{background:none;border:0;color:var(--blue);font-size:14px;padding:4px 6px}
+.newpw{font-family:ui-monospace,Menlo,monospace;background:#fff8e1;padding:2px 6px;border-radius:4px}
+@media print{body *{visibility:hidden}#slips,#slips *{visibility:visible}#slips{position:absolute;left:0;top:0;width:100%}}
+#slips{display:none}.slip{border:1px dashed #999;padding:14px;margin:6px;display:inline-block;width:45%;font-size:15px;line-height:1.6;break-inside:avoid}
+
+.unit{font-family:var(--exam);font-size:20px;margin-left:4px}.exbadge{background:#e3eefb;color:var(--blue);border-radius:8px;padding:3px 9px;font-weight:700}.qimg.exq img{max-width:100%;display:block}.fxdone{border-left:4px solid var(--ok)}.badge.okb{background:#e8f5e9;color:#1b5e20}.pd.exq{width:auto;height:auto;background:none;color:#b0b8c4;font-size:13px;line-height:8px}.pd.exq.cur{color:var(--blue)}.pd.exq.ok{color:#00a650}
+.fixbtn{background:#fff3e0;color:#8a4b00;border:1px solid #ffb74d;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}.fixedtag{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}.fixcta{border-left:4px solid #ffb74d}#bPrevQ{display:none}
 .hidden{display:none}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
@@ -98,6 +148,10 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
  <div class="ttabs stabs"><button data-s="dash" class="on">Dashboard</button><button data-s="mock">My Exams</button></div>
  <div id="sDash"></div>
  <div id="sMock" class="hidden"></div>
+</section>
+<section id="practice" class="hidden">
+ <div class="ptop"><button class="btn ghost" id="bFixBack" style="padding:6px 14px;border-radius:20px">← Back to my exam</button><strong id="pTitle"></strong><div class="pdots" id="pDots"></div></div>
+ <div id="qArea"></div>
 </section>
 <section id="teacher" class="hidden">
  <div class="clsbar"><label for="clsSel">Class</label><select id="clsSel"></select><span class="small" id="clsCount"></span></div>
@@ -129,7 +183,7 @@ var ST='dash',ALLEX=[],EXAMS=[],MOCKSEL=null;
 var CLASSES=[],CLS=null,TT='over';
 function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function clsName(id){var c=CLASSES.filter(function(x){return x.id===(id||CLS)})[0];return c?c.name:''}
-function show(id){['login','home','teacher'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function show(id){['login','home','teacher','practice'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 function startSession(user){USER=user;$('who').textContent=user.username+(user.cls?' · '+user.cls:'');$('userArea').classList.remove('hidden');return Promise.resolve(user.role==='teacher'?goTeacher():goHome('dash'))}
 function logoutLocal(){hideRowRes();DEMO=false;DEMOU='';$('demoBar').classList.add('hidden');NEWPW={};USER=null;ALLEX=[];EXAMS=[];MOCKSEL=null;ENTRY=null;RESV=null;MKED=null;EXED=null;$('userArea').classList.add('hidden');mountLogin();show('login')}
 function logout(){API.logout().catch(function(){}).then(logoutLocal)}
@@ -200,9 +254,11 @@ function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(functio
  ['dash','mock'].forEach(function(x){$('s'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t)});
  if(t==='dash')renderDash();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
 document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null;SETSEL=null}sTab(b.dataset.s)}});
+function fixCtas(){var h='';EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed||k<0||e.marks[k]>=+e.questions[k].max)return;
+  h+='<div class="card entcta fixcta"><div><strong>🔧 Fix up Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. 10 practice questions, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
 function renderDash(){
  var name=DEMO?DEMOU:USER.username;
- var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
+ var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+fixCtas()+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
  if(e&&e.set){var ss=setScore(e.set,myScores());
   h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div></div></div>';}
  else if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
@@ -221,6 +277,7 @@ function renderDash(){
  bindWt($('sDash'),EXAMS);
  $('sDash').querySelectorAll('[data-trkn]').forEach(function(b){b.onclick=function(){TRKNAMES=!TRKNAMES;try{localStorage.setItem('sj_trkn',TRKNAMES?'1':'0')}catch(e){}renderDash()}});
  $('sDash').querySelectorAll('[data-trk]').forEach(function(b){b.onclick=function(){TRKMODE=b.dataset.trk;try{localStorage.setItem('sj_trk',TRKMODE)}catch(e){}renderDash()}});
+ $('sDash').querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(){openFix(+b.dataset.fix,b.dataset.fq)}});
  $('sDash').querySelectorAll('[data-ent]').forEach(function(b){b.onclick=function(){openEntry(+b.dataset.ent)}});
  $('sDash').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){MOCKSEL=null;SETSEL=null;sTab(b.dataset.go)}});
  $('sDash').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){MOCKSEL=+b.dataset.e;SETSEL=null;sTab('mock');window.scrollTo(0,0)}});
@@ -289,9 +346,11 @@ function drawEntry(){var E=ENTRY,e=E.exam,Q=e.questions,tot=Q.reduce(function(a,
 function wtRow(e,x,i){var pc=Math.round(100*x.pct),col=pc>=70?'#ffb74d':'#e53935';
  return '<div class="lrow wtrow" data-wt="'+i+'" data-ex="'+e.id+'" role="button" tabindex="0"><div class="grow"><div style="font-weight:600">'+x.topic+'</div><div class="small">'+x.got+' / '+x.max+' marks · <span class="wtlink">Show question'+(x.n>1?'s':'')+' ▾</span></div><div class="wbar"><div style="width:'+pc+'%;background:'+col+'"></div></div></div></div><div class="wtbox" id="wt'+e.id+'_'+i+'"></div>'}
 function wtQuestions(e,topic){var h='';e.questions.forEach(function(q,k){if((q.topic||'Other')!==topic)return;var m=e.marks[k],mx=+q.max||0,cls=m===null||m===undefined?'':(+m>=mx?'mk3':+m>0?'mk2':'mk1');
-  h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Question '+q.q+'</strong><span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
+  var fx=(e.fix||{})[q.q];
+  h+='<div class="wtq"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Question '+q.q+'</strong><span style="display:flex;gap:6px;align-items:center">'+(fx?(fx.fixed?'<span class="fixedtag">✓ Fixed</span>':'<button class="fixbtn" data-fix="'+e.id+'" data-fq="'+esc(q.q)+'">🔧 '+(fx.started?'Carry on fixing':'Fix this question')+'</button>'):'')+'<span class="mk '+cls+'">'+(m===null||m===undefined?'–':m)+' / '+mx+'</span></span></div><div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(q.q)+'" alt="Question '+q.q+'" onerror="this.parentNode.innerHTML=\'<div class=small>No picture of this question yet.</div>\'"></div></div>'});return h}
 function bindWt(root,list){root.querySelectorAll('.wtrow').forEach(function(r){var go=function(){var e=list.filter(function(x){return x.id===+r.dataset.ex})[0],w=weakTopics(e)[+r.dataset.wt],box=$('wt'+e.id+'_'+r.dataset.wt),lk=r.querySelector('.wtlink');
-  if(box.innerHTML){box.innerHTML='';lk.textContent='Show question'+(w.n>1?'s':'')+' ▾';return}box.innerHTML=wtQuestions(e,w.topic);lk.textContent='Hide ▴'};
+  if(box.innerHTML){box.innerHTML='';lk.textContent='Show question'+(w.n>1?'s':'')+' ▾';return}box.innerHTML=wtQuestions(e,w.topic);lk.textContent='Hide ▴';
+  box.querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();openFix(+b.dataset.fix,b.dataset.fq)}})};
   r.onclick=go;r.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
 function weakTopics(e){var m={};e.questions.forEach(function(q,k){var t=q.topic||'Other';m[t]=m[t]||{topic:t,got:0,max:0,n:0};m[t].got+=+e.marks[k]||0;m[t].max+=+q.max||0;m[t].n++});
  return Object.keys(m).map(function(k){var x=m[k];x.pct=x.max?x.got/x.max:1;return x}).filter(function(x){return x.max&&x.pct<1}).sort(function(a,b){return a.pct-b.pct||(b.max-b.got)-(a.max-a.got)})}
@@ -668,6 +727,121 @@ function renderStu(){API.listStudents(CLS).then(function(S){
 var LOGIN_HTML=$('loginSlot').innerHTML;
 function mountLogin(){$('loginSlot').innerHTML=LOGIN_HTML;$('loginForm').onsubmit=doLogin;$('bShow').onclick=function(){var i=$('lPass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'}}
 function unmountLogin(){$('loginSlot').innerHTML=''}
+// ---- Fix-up: a practice set in the statistics-app format, then the exam question again ----
+// Practice: each question (V1) gets two tries; if still wrong the mark scheme shows and a similar question (V2)
+// must be answered correctly to move on — exactly as in Vertexly Statistics. After the set, the original exam
+// question opens (picture + answer box). Getting it right marks the exam question as fixed.
+var FX=null,state={};
+var SYMS=[['−','-'],['.','.'],['/','/'],['⌫','BS'],['Clear','CLR']];
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false})}
+function fmtAns(p){var v=p.answer;if(Math.abs(v-Math.round(v))>1e-9)v=+v.toFixed(2);return v+(p.unit||'')}
+function toNum(t){t=String(t).replace(/[−–]/g,'-').replace(/[£,°\s]+$/g,'').replace(/°/g,'').trim();
+ var m=t.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m)return (+m[1])+(m[1][0]==='-'?-1:1)*(+m[2])/(+m[3]);
+ t=t.replace(/[£,\s]/g,'');if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(t)){var f=t.split('/');return +f[0]/+f[1]}return t===''?NaN:Number(t)}
+function markPart(p,val){var x=toNum(val);if(isNaN(x))return null;return Math.abs(x-p.answer)<=(p.tol||0)+1e-9}
+function getQ(num,ver){var x=FX.qs.filter(function(q){return q.num===num})[0];return x?x[ver]:null}
+function cur(){return getQ(state.nums[state.i],state.phase)}
+function partEl(k){return document.querySelector('#qArea .part[data-k="'+k+'"]')}
+function lockPart(el){el.querySelectorAll('input,button.symbtn').forEach(function(x){x.disabled=true})}
+function qMarks(q){return q.marks||q.parts.length}
+function msHtml(q){if(!q.ms||!q.ms.length)return '<div class="msbody" style="padding:12px 14px">'+q.workedAnswer+'</div>';
+ return '<table><tr><th>Mark</th><th>Answer</th><th>Guidance</th></tr>'+q.ms.map(function(r){return '<tr><td class="code '+r[0]+'">'+r[1]+'</td><td>'+r[2]+'</td><td class="guide">'+(r[3]||'')+'</td></tr>'}).join('')+'</table><div class="mskey"><b>M</b> = method mark · <b>A</b> = accuracy mark (needs the method) · <b>B</b> = independent mark · <b>cao</b> = correct answer only · <b>oe</b> = or equivalent</div>'}
+function calcLabel(){return /non-?calc/i.test(FX.exam.name)?'✎ Non-calculator':'🖩 Calculator allowed'}
+function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})[0];if(!e)return;
+ call('GET','/api/fix/'+examId+'?q='+encodeURIComponent(q)+(DEMO?'&as='+encodeURIComponent(DEMOU):'')).then(function(r){
+  FX={exam:e,q:q,title:r.title,qs:r.content.qs,examQ:r.content.exam,fixed:r.fixed};
+  var sv=r.progress||{};
+  state={nums:FX.qs.map(function(x){return x.num}),i:sv.i||0,phase:'V1',attempt:0,wait:false,res:(sv.res||[]).slice(),ex:sv.ex||{tries:0,fixed:false}};
+  if(sv.live&&sv.live.num===state.nums[state.i]){state.phase='V2';state.attempt=sv.live.attempt}
+  else while(state.i<state.nums.length&&state.res[state.i])state.i++;   // already answered: carry on from the next one
+  $('pTitle').textContent='Fix-up: Question '+q+' · '+r.title;show('practice');window.scrollTo(0,0);render();
+ }).catch(function(x){alert(x.message)})}
+function closeFix(){var id=FX?FX.exam.id:null;FX=null;MOCKSEL=id;SETSEL=null;goHome('mock').then(function(){window.scrollTo(0,0)})}
+function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex,live:state.phase==='V2'&&state.i<state.nums.length?{phase:'V2',attempt:state.attempt,num:state.nums[state.i]}:null},fixed:!!state.ex.fixed}).catch(function(){netError()})}
+function fixBar(){var d=$('pDots');if(!d||!state.nums)return;d.innerHTML=state.nums.map(function(n,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.outcome==='similar'?'bad':'ok';return '<span class="pd '+c+'" title="Q'+n+'"></span>'}).join('')+'<span class="pd exq '+(state.ex.fixed?'ok':state.i>=state.nums.length?'cur':'')+'" title="Exam question">★</span>'}
+function partHtml(p,k){return '<div class="part" data-k="'+k+'"><div class="ansline"><label>'+p.label+'</label><input type="text" class="box" name="ans'+k+'_'+Date.now()+'" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="decimal" autocomplete="off">'+(p.unit?'<span class="unit">'+p.unit+'</span>':'')+'<button type="button" class="symbtn">±</button></div><div class="symrow hidden">'+SYMS.map(function(k){return '<button type="button" data-s="'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><div class="fb"></div></div>'}
+function bindParts(){document.querySelectorAll('#qArea .part').forEach(function(pe){var inp=pe.querySelector('input'),sb=pe.querySelector('.symbtn'),row=pe.querySelector('.symrow');
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('bCheck').click()}};
+  sb.onclick=function(){row.classList.toggle('hidden')};
+  row.querySelectorAll('button').forEach(function(k){k.addEventListener('pointerdown',function(e){e.preventDefault()});k.onclick=function(){if(inp.disabled)return;var v=k.dataset.s,a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
+   if(v==='BS'){if(a===b&&a>0)a--;inp.value=inp.value.slice(0,a)+inp.value.slice(b);inp.setSelectionRange(a,a)}else if(v==='CLR'){inp.value=''}else{inp.value=inp.value.slice(0,a)+v+inp.value.slice(b);inp.setSelectionRange(a+v.length,a+v.length)}}})});
+ var f=document.querySelector('#qArea .part input');if(f&&window.innerWidth>700)f.focus()}
+function render(){
+ fixBar();
+ if(state.i>=state.nums.length)return renderExamQ();
+ var q=cur(),n=state.nums[state.i],mk=qMarks(q);
+ var h='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>Practice '+n+' of '+state.nums.length+'</span>'+(state.phase==='V2'?'<span class="simbadge">Similar question</span>':'<span></span>')+'</div>';
+ if(state.phase==='V2')h+='<div class="badge" style="margin:12px 20px 0">Try this similar question — you need to get it right to move on</div>';
+ h+='<div class="paper"><div class="qrow"><span class="qnum">'+n+'</span><div>'+q.question;
+ q.parts.forEach(function(p,k){h+=partHtml(p,k)});
+ h+='<div class="marks">('+mk+')</div></div></div></div>';
+ h+='<div class="qfb" id="qfb"></div>';
+ var pq=state.phase==='V2'?getQ(n,'V1'):(state.i?getQ(state.nums[state.i-1],'V1'):null);
+ if(pq)h+='<div class="prevbox" id="prevBox"><strong>'+(state.phase==='V2'?'Your previous question — mark scheme':'Previous question — mark scheme')+'</strong><div class="paper small-paper">'+pq.question+'</div><div class="ms show"><h3><span>Mark scheme</span><span>'+qMarks(pq)+' marks</span></h3>'+msHtml(pq)+'</div></div>';
+ h+='<div class="ms" id="worked"><h3><span>Mark scheme</span><span>'+mk+' mark'+(mk>1?'s':'')+'</span></h3>'+msHtml(q)+'<details class="wsol"><summary>Show full worked solution</summary><div>'+q.workedAnswer+'</div></details></div>';
+ h+='</div><div class="actbar"><div class="in"><span class="small" id="mkSoFar"></span><div><button class="btn ghost" id="bPrevQ">Previous question</button> <button class="btn" id="bCheck">Check</button></div></div></div>';
+ $('qArea').innerHTML=h;math($('qArea'));
+ var got=state.res.reduce(function(a,r){return a+(r&&r.got!==undefined?r.got:0)},0),tot=state.res.reduce(function(a,r){return a+(r&&r.max?r.max:0)},0);$('mkSoFar').textContent=tot?'Marks so far: '+got+' / '+tot:'';
+ bindParts();
+ $('bPrevQ').onclick=function(){var b=$('prevBox'),open=b.style.display==='block';b.style.display=open?'none':'block';this.textContent=open?'Previous question':'Hide previous question';if(!open)b.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ if(state.phase==='V2')showPrevBtn();
+ $('bCheck').onclick=check;
+}
+function qfb(cls,icon,msg){var e=$('qfb');if(!e)return;e.className='qfb '+cls;e.innerHTML='<span class="big">'+icon+'</span><span>'+msg+'</span>'}
+function showPrevBtn(){if($('prevBox'))$('bPrevQ').style.display='inline-block'}
+function check(){
+ var q=cur(),missing=false,retryWrong=false,attempt=state.attempt+1,v2=state.phase==='V2';
+ q.parts.forEach(function(p,k){var el=partEl(k),fb=el.querySelector('.fb');
+  if(el.dataset.r==='1'||el.dataset.done==='1')return;
+  var r=markPart(p,el.querySelector('input').value);
+  if(r===null){missing=true;fb.className='fb bad';fb.textContent='Enter an answer first';return}
+  el.dataset.r=r?'1':'0';
+  el.querySelectorAll('.box').forEach(function(x){x.classList.toggle('ok',!!r);x.classList.toggle('bad',!r)});
+  if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el)}
+  else if(v2||attempt===1){retryWrong=true;fb.className='fb bad';fb.textContent='✗'}
+  else{el.dataset.done='1';fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(p);lockPart(el)}
+ });
+ if(missing)return;
+ state.attempt=attempt;
+ if(v2)persist();
+ if(retryWrong){showPrevBtn();qfb('try','↺',v2?'Not quite — check your working and try again.':'Not quite — check your working and try again. Use Previous question if you’re stuck.');$('bCheck').textContent='Check again';return}
+ var failed=q.parts.some(function(p,k){return partEl(k).dataset.r!=='1'});
+ $('worked').classList.add('show');
+ if(failed){qfb('bad','✗','Not this time — the correct answer is shown. Read the mark scheme, then try a similar question. · 0 / '+qMarks(q)+' marks');goSimilarBtn();return}
+ record(true);qfb('ok','✓',v2?'Correct — well done, you can move on.':(state.attempt===1?'Correct — full marks':'Correct on your second try')+' · '+qMarks(q)+' / '+qMarks(q)+' marks');nextBtn();
+}
+function goSimilarBtn(){var b=$('bCheck');b.textContent='Try a similar question';b.classList.add('go');b.onclick=function(){state.phase='V2';state.attempt=0;persist();render()}}
+function nextBtn(){var b=$('bCheck'),last=state.i===state.nums.length-1;b.textContent=last?'Go to the exam question':'Next';b.classList.add('go');b.onclick=function(){state.i++;state.phase='V1';state.attempt=0;persist();render();window.scrollTo(0,0)}}
+function record(ok){var o=state.phase==='V1'?(state.attempt===1?'first':'second'):'similar',mx=qMarks(getQ(state.nums[state.i],'V1'));
+ state.res[state.i]={outcome:o,v2tries:state.phase==='V2'?state.attempt:0,got:o==='similar'?0:mx,max:mx};fixBar();persist()}
+// The exam question itself, after the practice set.
+function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,c={first:0,second:0,similar:0};state.res.forEach(function(r){if(r)c[r.outcome]++});
+ var h='<div class="card fxdone"><strong>Practice set complete ✓</strong><div class="small">First try: '+c.first+' · Second try: '+c.second+' · Needed a similar question: '+c.similar+'</div></div>';
+ h+='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>'+esc(e.name)+'</span><span class="exbadge">The exam question</span></div>';
+ if(state.ex.fixed)h+='<div class="badge okb" style="margin:12px 20px 0">✓ Fixed — you got this exam question right</div>';
+ h+='<div class="paper"><div class="qimg exq"><img src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(FX.q)+'" alt="Question '+FX.q+'"></div>';
+ X.parts.forEach(function(p,k){h+=partHtml(p,k)});
+ h+='<div class="marks">('+mk+')</div></div><div class="qfb" id="qfb"></div>';
+ h+='<div class="ms" id="worked"><h3><span>Mark scheme</span><span>'+mk+' marks</span></h3>'+msHtml(X)+'<details class="wsol"><summary>Show full worked solution</summary><div>'+X.workedAnswer+'</div></details></div></div>';
+ h+='<div class="actbar"><div class="in"><span class="small">Your mark in the exam: '+(e.marks[e.questions.findIndex(function(q){return q.q===FX.q})])+' / '+mk+'</span><div><button class="btn ghost" id="bRedo">Practise again</button> <button class="btn" id="bCheck">'+(state.ex.fixed?'Back to my exam':'Check')+'</button></div></div></div>';
+ $('qArea').innerHTML=h;math($('qArea'));bindParts();
+ $('bRedo').onclick=function(){if(!confirmBox('Start the practice set again from question 1?'))return;state.i=0;state.res=[];state.phase='V1';state.attempt=0;persist();render();window.scrollTo(0,0)};
+ if(state.ex.fixed){$('bCheck').onclick=closeFix;return}
+ var tries=0;
+ $('bCheck').onclick=function(){var el=partEl(0),fb=el.querySelector('.fb'),r=markPart(X.parts[0],el.querySelector('input').value);
+  if(r===null){fb.className='fb bad';fb.textContent='Enter an answer first';return}
+  tries++;state.ex.tries=(state.ex.tries||0)+1;el.querySelector('.box').classList.toggle('ok',r);el.querySelector('.box').classList.toggle('bad',!r);
+  if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el);state.ex.fixed=true;persist();fixBar();$('worked').classList.add('show');
+   qfb('ok','🎉','Fixed! You got the exam question right'+(tries===1?' first time':'')+' · '+mk+' / '+mk+' marks');var b=$('bCheck');b.textContent='Back to my exam';b.classList.add('go');b.onclick=closeFix;return}
+  persist();
+  if(tries===1){fb.className='fb bad';fb.textContent='✗';qfb('try','↺','Not quite — check your working and try again.');$('bCheck').textContent='Check again';return}
+  fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(X.parts[0]);lockPart(el);$('worked').classList.add('show');
+  qfb('bad','✗','Not fixed yet. Read the mark scheme, then practise again or come back and try the exam question later.');
+  var b=$('bCheck');b.textContent='Try the exam question again';b.onclick=function(){renderExamQ()};
+ };
+}
+$('bFixBack').onclick=function(){if(FX)closeFix()};
+
 mountLogin();
 $('bExitDemo').onclick=exitDemo;$('bLogout').onclick=logout;
 API.me().then(function(u){if(u&&u.username)startSession(u).then(unmountLogin)}).catch(function(){});

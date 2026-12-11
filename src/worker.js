@@ -55,7 +55,9 @@ async function studentExams(DB, username, classId) {
       LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
-  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null }));
+  const fx = {}; (await DB.prepare('SELECT f.exam_id, f.q, f.title, p.fixed, p.data FROM fixups f LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?').bind(username).all()).results
+    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, fixed: r.fixed === 1, started: !!r.data }; });
+  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
 // Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
 // so a student's running total can be shown out of the whole set even before they have sat every paper.
@@ -130,6 +132,26 @@ async function api(req, env, url) {
       && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND self_entry = 1').bind(id, me.class_id || -1).first())) return err('Not found', 404);
     if (sm[2] === 'images') return json(await imageList(DB, env, url, id));
     return imageFor(DB, env, url, id, url.searchParams.get('q') || '');
+  }
+  // Fix-ups: GET the practice questions + exam question + saved progress; PUT saves progress (students only).
+  if ((sm = p.match(/^\/api\/fix\/(\d+)$/))) {
+    const id = +sm[1], q = url.searchParams.get('q') || '';
+    let who = me.username;
+    if (teacher) who = String(url.searchParams.get('as') || '').toLowerCase();
+    else if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())) return err('Not found', 404);
+    const f = await DB.prepare('SELECT title, content FROM fixups WHERE exam_id = ? AND q = ?').bind(id, q).first();
+    if (!f) return err('No fix-up for this question yet', 404);
+    if (m === 'GET') {
+      const pr = await DB.prepare('SELECT data, fixed FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ?').bind(who, id, q).first();
+      return json({ title: f.title, content: JSON.parse(f.content), progress: pr ? JSON.parse(pr.data) : null, fixed: pr ? pr.fixed === 1 : false });
+    }
+    if (m === 'PUT') {
+      if (teacher) return json({ ok: true, preview: true });
+      const b = await body(req), data = JSON.stringify(b.data || {});
+      if (data.length > 20000) return err('Progress too large');
+      await DB.prepare("INSERT INTO fix_progress (username, exam_id, q, data, fixed, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(username, exam_id, q) DO UPDATE SET data = excluded.data, fixed = MAX(fix_progress.fixed, excluded.fixed), updated_at = excluded.updated_at").bind(me.username, id, q, data, b.fixed ? 1 : 0).run();
+      return json({ ok: true });
+    }
   }
   if (p === '/api/password' && m === 'POST') {
     const b = await body(req), row = await DB.prepare('SELECT * FROM users WHERE username = ?').bind(me.username).first();
@@ -285,6 +307,13 @@ async function api(req, env, url) {
     if (c) stmts.push(DB.prepare('INSERT OR IGNORE INTO exam_classes (exam_id, class_id) VALUES (?, ?)').bind(id, c));
     if (stmts.length) await DB.batch(stmts);
     return json({ saved: rows.length });
+  }
+  if (p === '/api/t/fixups' && m === 'GET') {
+    const c = clsId(url.searchParams.get('cls'));
+    const fx = (await DB.prepare('SELECT exam_id, q, title FROM fixups').all()).results;
+    const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.data FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?').bind(c || -1).all()).results
+      .map(r => { const d = JSON.parse(r.data); return { username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: (d.res || []).filter(Boolean).length }; });
+    return json({ fixups: fx, progress: pr });
   }
   if (p === '/api/t/overview' && m === 'GET') {
     // Every result for the students in one class, for the class overview grid.
