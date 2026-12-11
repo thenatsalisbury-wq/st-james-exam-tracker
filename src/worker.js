@@ -146,7 +146,8 @@ async function api(req, env, url) {
     if (!f) return err('No fix-up for this question yet', 404);
     if (m === 'GET') {
       const pr = await DB.prepare('SELECT data, fixed FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ?').bind(who, id, q).first();
-      return json({ title: f.title, content: JSON.parse(f.content), progress: pr ? JSON.parse(pr.data) : null, fixed: pr ? pr.fixed === 1 : false });
+      const content = JSON.parse(f.content); if (!teacher) delete content.shadow;   // the shadow set is for the teacher's board only
+      return json({ title: f.title, content, progress: pr ? JSON.parse(pr.data) : null, fixed: pr ? pr.fixed === 1 : false });
     }
     if (m === 'PUT') {
       if (teacher) return json({ ok: true, preview: true });

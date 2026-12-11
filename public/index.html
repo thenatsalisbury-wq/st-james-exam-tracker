@@ -139,6 +139,105 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .lans{font-size:24px;font-weight:800;color:#1b5e20}
 .latt{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:6px;font-weight:700;font-size:14px}.latt.ok{background:#e8f5e9;color:#1b5e20}.latt.bad{background:#ffebee;color:#b71c1c}
 .lattt{border-collapse:collapse;width:100%}.lattt td{border-bottom:1px solid #eef1f4;padding:5px 4px;vertical-align:top}
+
+/* ── PRESENT (Focus mode) ── */
+#present{display:none;position:fixed;inset:0;z-index:2000;background:#fff;color:#111}
+#present.on{display:flex}
+#prWrap{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:70px 80px 70px;overflow:hidden;touch-action:pan-y;background:#fff}
+#prWrap.squared{background-image:linear-gradient(#dfe7f0 1px,transparent 1px),linear-gradient(90deg,#dfe7f0 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+#prTop{position:absolute;top:14px;left:16px;display:flex;gap:8px;align-items:center;z-index:12;flex-wrap:wrap;max-width:55%}
+.prb{min-width:36px;height:36px;border-radius:8px;border:1.5px solid #ddd;background:#fff;color:#333;font-size:17px;font-weight:700;cursor:pointer;padding:0 8px}
+.prb:hover{border-color:#f5a623}
+.prgrp{display:flex;align-items:center;gap:4px;background:#f6f6f6;border-radius:10px;padding:3px 6px}.prlbl{font-size:10px;letter-spacing:1px;color:#999;font-weight:700;margin-right:2px}
+#prSz,#prDg{font:700 12px monospace;min-width:38px;text-align:center;color:#555}
+#present.penon #prTitle{display:none}#prTitle{font-size:13px;color:#aaa;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+#prLabel{position:absolute;top:62px;left:20px;font-size:13px;font-weight:700;color:#b0b7c3;letter-spacing:.5px;z-index:3}
+#prCard{width:100%;max-width:calc(900px * var(--prs,1));text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:18px;user-select:none;position:relative;left:0;transition:max-width 1.5s ease-in-out,left 1.5s ease-in-out;z-index:2}
+#prQ{font-size:calc(clamp(18px,2.8vw,34px) * var(--prs,1));font-weight:600;line-height:1.45;width:100%}
+#prQ svg{width:calc(min(540px,80vw) * var(--prs,1) * var(--prd,1))!important;height:auto!important;display:block;margin:4px auto}
+#prHint{font-size:11px;color:#ccc;letter-spacing:2px;text-transform:uppercase}
+#prA{display:none;width:100%;border-top:2px solid #e0e0e0;padding-top:14px;color:#0f4a0f}
+#prA.show{display:block}
+.prbig{font-size:calc(clamp(18px,2.8vw,34px) * var(--prs,1));font-weight:800}.prbig span{margin-right:4px}
+.prwork{font-size:calc(clamp(14px,1.6vw,22px) * var(--prs,1));font-weight:500;color:#2e5d2e;margin-top:8px;line-height:1.6}
+#present.penanim #prQ{transition:font-size 1.5s ease-in-out}
+#present.penon #prCard{max-width:46%;left:-25%}
+#present.penon #prQ{font-size:calc(clamp(16px,2.3vw,30px) * var(--prs,1))}
+#present.penon #prQ svg{width:calc(100% * min(1, var(--prd,1)))!important}
+#prWrap::after{content:'';position:absolute;top:70px;bottom:40px;left:50%;border-left:2px dashed #d6d6d6;opacity:0;transition:opacity 1s ease .6s;pointer-events:none;z-index:1}
+#present.penon #prWrap::after{opacity:1}
+/* 3 at a time */
+#pr3{display:none;width:100%;max-width:calc(1400px * var(--prs,1));grid-template-columns:repeat(3,1fr);gap:28px;align-items:start;position:relative;z-index:2}
+#present.three #prCard{display:none}#present.three #pr3{display:grid}
+.pr3card{background:rgba(255,255,255,.85);border:1.5px solid #e4e4e4;border-radius:10px;padding:16px 14px;text-align:center;cursor:pointer;user-select:none;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pr3card.cur{border-color:#1565c0;box-shadow:0 0 0 2px rgba(21,101,192,.25)}
+.pr3q{font-size:calc(clamp(15px,1.8vw,26px) * var(--prs,1));font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.pr3q svg{width:calc(100% * min(1, var(--prd,1)))!important;height:auto!important;max-height:calc(34vh * var(--prd,1));display:block;margin:4px auto}
+.pr3a{display:none;font-size:calc(clamp(15px,1.8vw,26px) * var(--prs,1));font-weight:800;color:#0f4a0f;border-top:2px solid #e0e0e0;padding-top:8px}.pr3a.show{display:block}
+#present.three.penon #pr3{grid-template-columns:1fr;max-width:46%;gap:12px;margin-right:auto;align-self:flex-start;animation:pr3in .9s ease-in-out}
+#present.three.penon #prWrap{justify-content:flex-start;align-items:flex-start;padding-top:96px}
+#present.three.penon .pr3card{flex-direction:row;align-items:center;text-align:left;padding:10px 12px;gap:12px;max-height:var(--pr3h,none);overflow:hidden}
+#present.three.penon .pr3q{font-size:calc(clamp(13px,1.35vw,20px) * var(--prs,1));flex:1}
+#present.three.penon .pr3q svg{max-height:calc(var(--pr3h,200px) - 70px);width:auto!important;max-width:100%}
+#present.three.penon .pr3a{border-top:none;border-left:2px solid #e0e0e0;padding:0 0 0 10px;font-size:calc(clamp(13px,1.3vw,20px) * var(--prs,1))}
+@keyframes pr3in{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+/* pen */
+#prPen{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#present.penon #prPen{pointer-events:auto;touch-action:none;cursor:crosshair}
+#prTools{position:absolute;top:14px;right:16px;z-index:12;display:flex;gap:6px;align-items:center}
+#prTools button{width:44px;height:44px;border-radius:50%;border:1.5px solid #ccc;background:#fff;color:#333;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:0}
+#prTools button:active{transform:scale(.94)}
+#prPenBtn.on{background:#f5a623!important;border-color:#f5a623!important;color:#000!important}
+#prTools .prx{display:none}#present.penon #prTools .prx{display:flex}
+#prTools .prcol{width:30px;height:30px;border:3px solid #fff;box-shadow:0 0 0 1.5px #ccc}#prTools .prcol.sel{box-shadow:0 0 0 2.5px #111}
+#prTools .prw span{border-radius:50%;background:currentColor;display:block}
+#prTools .prw.sel,#prTools .prtog.on,#prRub.sel,#prTools .prsm.on{background:#111;border-color:#111;color:#fff}
+#prTools .prtog{width:auto;border-radius:22px;padding:0 12px;font-size:12px;font-weight:700;white-space:nowrap}
+#prTools .prsm{font-size:15px;font-weight:700}
+#prTools .prsep{width:1px;height:30px;background:#ddd;margin:0 2px}
+.prnav{position:absolute;bottom:28px;background:#111;color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:12;font-weight:700}
+.prnav:hover{background:#f5a623;color:#000}#prPrev{left:28px}#prNext{right:28px}
+#prDots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;z-index:12}
+.prdot{width:8px;height:8px;border-radius:50%;background:#ddd;cursor:pointer;transition:.15s}.prdot.cur{background:#f5a623;transform:scale(1.4)}.prdot.done{background:#999}.prdot.prex{border-radius:2px}
+.prgap{width:6px}
+#prProg{position:absolute;bottom:0;left:0;right:0;height:4px;background:#eee;z-index:12}#prBar{height:4px;background:#f5a623;transition:width .25s}
+#prKeys{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10px;color:#c4c4c4;white-space:nowrap;z-index:12;pointer-events:none}
+#prBlackout{display:none;position:fixed;inset:0;background:#000;z-index:2100;cursor:none}
+/* visualiser */
+#prViz{display:none;position:absolute;inset:0;background:#111;z-index:0}
+#present.viz #prViz{display:block}#present.viz #prWrap{background:#111}
+#prVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .3s}
+#prVizMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:18px;padding:40px;text-align:center}
+#prVizCtl{position:absolute;bottom:90px;right:20px;display:flex;gap:6px;z-index:13}#prCamSel{max-width:220px}
+#present.viz #prCard{position:absolute;left:2vw;top:50%;transform:translateY(-50%);max-width:46vw;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 4px #fff,0 0 6px #fff;transition:none}
+#present.viz #prCard svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}#present.viz #prCard .katex svg{filter:none}
+#present.viz #prLabel,#present.viz #prKeys{display:none}
+#present.viz .pr3card{background:rgba(255,255,255,.88)}
+/* print sheet */
+#upgPrint{display:none}
+@media print{
+ body.printupg>*:not(#upgPrint){display:none!important}
+ body.printupg #upgPrint{display:block!important;visibility:visible!important;position:static}
+ body.printupg #upgPrint *{visibility:visible!important}
+ @page{size:A4;margin:9mm}
+}
+.pppage{width:192mm;height:278mm;display:flex;flex-direction:column;gap:2.5mm;page-break-after:always;break-after:page;font-family:Arial,Helvetica,sans-serif;color:#000;overflow:hidden}
+.pppage:last-child{page-break-after:auto;break-after:auto}
+.pphead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:1.5mm}
+.ppk{font-size:8.5pt;color:#444}.pptitle{font-size:16pt;font-weight:700}
+.ppname{font-size:10pt;line-height:2}.ppname span{display:inline-block;width:48mm;border-bottom:1px solid #000;margin-left:2mm}
+.ppset{flex:1;border:1px solid #888;border-radius:2mm;display:flex;flex-direction:column;min-height:0}
+.ppsh{font-size:9pt;background:#eee;padding:1mm 2.5mm;border-bottom:1px solid #888;border-radius:2mm 2mm 0 0}
+.ppgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);min-height:0}
+.ppq{position:relative;padding:2mm 2.5mm 2mm 8mm;display:flex;flex-direction:column;border-left:1px dashed #bbb;min-height:0;font-size:10pt;line-height:1.35}
+.ppgrid .ppq:first-child{border-left:none}
+.ppn{position:absolute;left:1.6mm;top:2mm;width:5mm;height:5mm;border-radius:50%;background:#000;color:#fff;font-size:8pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ppt svg{width:auto!important;height:auto!important;max-width:100%;max-height:36mm;display:block;margin:0 auto 1mm}
+.ppans{margin-top:auto;display:flex;align-items:flex-end;gap:1.5mm;font-size:10pt;padding-top:2mm}.ppline{flex:1;border-bottom:1px dotted #000;height:5mm}
+.ppexam{flex:1.25}.ppexam .ppq{padding-left:3mm;flex:1}.ppimg{width:150mm;max-width:100%;display:block}
+.ppkey table{border-collapse:collapse;width:100%;font-size:9.5pt;margin-top:3mm}.ppkey td,.ppkey th{border:1px solid #999;padding:1.2mm 2mm;text-align:left;vertical-align:top}
+.upgacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.upgacts .btn{padding:6px 12px;font-size:14px}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
 <div class="tabs hidden" id="userArea"><span id="who" style="margin-right:6px;font-size:14px;opacity:.85"></span><button id="bLogout">Log out</button></div></header>
@@ -179,6 +278,31 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
  <div id="tOver"></div><div id="tExam" class="hidden"></div><div id="tUpg" class="hidden"></div><div id="tStu" class="hidden"></div><div id="tCls" class="hidden"></div>
 </section>
 </main>
+<div id="present"><div id="prWrap">
+ <div id="prTop" onclick="event.stopPropagation()"><button class="prb" onclick="presentClose()" title="Close">✕</button><button class="prb" onclick="prFull()" title="Full screen (F)">⛶</button>
+  <span class="prgrp"><span class="prlbl">SIZE</span><button class="prb" onclick="prSize(-1)">−</button><span id="prSz">100%</span><button class="prb" onclick="prSize(1)">+</button></span>
+  <span class="prgrp"><span class="prlbl">DIAGRAM</span><button class="prb" onclick="prDiag(-1)">−</button><span id="prDg">100%</span><button class="prb" onclick="prDiag(1)">+</button></span>
+  <span id="prTitle"></span></div>
+ <div id="prLabel"></div>
+ <div id="prCard" onclick="if(Date.now()-PR.swipeAt>500)prReveal()"><div id="prQ"></div><div id="prHint">tap to reveal</div><div id="prA"></div></div>
+ <div id="pr3"></div>
+ <div id="prViz"><video id="prVideo" autoplay playsinline muted></video><div id="prVizMsg"></div><div id="prVizCtl" onclick="event.stopPropagation()"><select id="prCamSel" onchange="PR.cam=+this.value;prCam()"></select><button class="prb" onclick="prRotate()" title="Rotate the picture">↻</button></div></div>
+ <canvas id="prPen"></canvas>
+ <div id="prTools" onclick="event.stopPropagation()">
+  <button class="prx prcol sel" style="background:#111" title="Black" onclick="prColour('#111',this)"></button><button class="prx prcol" style="background:#1565c0" title="Blue" onclick="prColour('#1565c0',this)"></button><button class="prx prcol" style="background:#d32f2f" title="Red" onclick="prColour('#d32f2f',this)"></button><button class="prx prcol" style="background:#2e7d32" title="Green" onclick="prColour('#2e7d32',this)"></button>
+  <button class="prx prw" id="prFine" title="Fine pen" onclick="prWidth(1.8)"><span style="width:3px;height:3px"></span></button><button class="prx prw sel" id="prThin" title="Thin pen" onclick="prWidth(3.5)"><span style="width:6px;height:6px"></span></button><button class="prx prw" id="prThick" title="Thick pen" onclick="prWidth(9)"><span style="width:14px;height:14px"></span></button>
+  <button class="prx" id="prRub" title="Rubber" onclick="prRubber()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16.2 3.8l4 4a1.5 1.5 0 0 1 0 2.1L11 19H6.5l-3-3a1.5 1.5 0 0 1 0-2.1L14.1 3.8a1.5 1.5 0 0 1 2.1 0z"/><path d="M9.5 8.5l6 6"/><path d="M11 19h9"/></svg></button>
+  <button class="prx" title="Undo last line" onclick="prUndo()">↶</button><button class="prx" title="Clear this question" onclick="prClear()">🗑</button><span class="prx prsep"></span>
+  <button class="prx prtog on" id="prStylus" title="When on, only a stylus (or mouse) writes; a finger tap reveals the answer" onclick="prStylus()">✍ Stylus only</button>
+  <button class="prsm" id="prThreeBtn" title="Show 3 questions at a time" onclick="prThree()">3</button>
+  <button class="prsm" id="prSqBtn" title="Squared paper on/off" onclick="prSquared()"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="15" height="15"/><path d="M6.5 1.5v15M11.5 1.5v15M1.5 6.5h15M1.5 11.5h15"/></svg></button>
+  <button class="prsm" id="prVizBtn" title="Visualiser: the question over the live camera" onclick="prViz()"><svg width="20" height="18" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="12" r="4"/></svg></button>
+  <button id="prPenBtn" title="Pen" onclick="prPenToggle()">✎</button></div>
+ <button class="prnav" id="prPrev" onclick="event.stopPropagation();prNav(-1)">←</button><button class="prnav" id="prNext" onclick="event.stopPropagation();prNav(1)">→</button>
+ <div id="prDots"></div><div id="prProg"><div id="prBar"></div></div>
+ <div id="prKeys">← → move · Esc / F5 show answer · B blank screen · 3 three at a time</div>
+</div><div id="prBlackout" onclick="prBlank(false)"></div></div>
+<div id="upgPrint"></div>
 <script>
 // ---- API layer: talks to the Cloudflare Worker ----
 function call(method,path,data){return fetch(path,{method:method,headers:data?{'content-type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin'}).then(function(r){
@@ -534,6 +658,131 @@ function drawSet(){var set=SETLIST.filter(function(s){return s.id===SETV})[0];if
   $('bScDel').onclick=function(){if(confirmBox('Delete the set '+set.name+'? Its papers and results are kept, as single papers.'))call('DELETE','/api/t/sets/'+set.id).then(function(){SETV=null;renderExams()})}};
 })}
 
+// ── PRESENT: the shadow upgrade questions on the board, working like Focus mode in the Do Now strands app ──
+// One question (or 3 at a time), tap / Space-free reveal, arrows, swipe, clicker keys, blank screen, pen with
+// colours, widths, rubber, undo and clear, squared paper, text and diagram size, visualiser camera.
+var PR={on:false,items:[],i:0,rev:{},three:false,single:0,pen:false,col:'#111',w:3.5,erase:false,stylus:true,store:{},cur:null,lastAt:0,lastType:'mouse',s:1,d:1,swipeAt:0,stream:null,cams:[],cam:0};
+function prAns(q){var p=q.parts[0],lb=p.label||'';return (/=\s*$/.test(lb)?lb+' ':'')+p.answer+(p.unit||'')}
+function presentOpen(C,title){var sh=C.shadow;if(!sh){alert('No shadow questions have been written for this upgrade yet.');return}
+ PR.items=sh.qs.map(function(q,k){var si=Math.floor(k/3);return {q:q.question,a:prAns(q),w:q.workedAnswer,label:'Set '+(si+1)+' of '+C.sets.length+' · '+C.sets[si]}})
+  .concat([{q:sh.exam.question,a:prAns(sh.exam),w:sh.exam.workedAnswer,label:'Exam-style question'}]);
+ PR.title=title;PR.on=true;PR.i=0;PR.rev={};PR.store={};PR.three=false;
+ var P=$('present');P.className='on';$('prTitle').textContent='Shadow · '+title;
+ $('prDots').innerHTML=PR.items.map(function(x,k){return (k&&k%3===0?'<span class="prgap"></span>':'')+'<span class="prdot'+(k===PR.items.length-1?' prex':'')+'" data-k="'+k+'"></span>'}).join('');
+ $('prDots').querySelectorAll('.prdot').forEach(function(d){d.onclick=function(ev){ev.stopPropagation();prGo(+d.dataset.k)}});
+ prScale();prGo(0);document.body.style.overflow='hidden'}
+function presentClose(){PR.on=false;$('present').className='';prBlank(false);prViz(false);document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}
+function prStart(){return PR.i-PR.i%3}
+function prGo(i){var n=PR.items.length;PR.i=Math.max(0,Math.min(n-1,i));var it=PR.items[PR.i];
+ $('prLabel').textContent=it.label;
+ $('prQ').innerHTML=it.q;$('prA').innerHTML='<div class="prbig"><span>✓</span> '+esc(it.a)+'</div><div class="prwork">'+it.w+'</div>';
+ $('prA').classList.toggle('show',!!PR.rev[PR.i]);$('prHint').style.display=PR.rev[PR.i]?'none':'';
+ var s=prStart(),last=PR.three?Math.min(s+3,n):PR.i+1;
+ $('prBar').style.width=(last/n*100)+'%';
+ $('prDots').querySelectorAll('.prdot').forEach(function(d,k){d.classList.toggle('cur',PR.three?(k>=s&&k<s+3):k===PR.i);d.classList.toggle('done',k<(PR.three?s:PR.i))});
+ $('prPrev').style.opacity=(PR.three?s:PR.i)===0?.3:1;$('prNext').style.opacity=(PR.three?s+3>=n:PR.i===n-1)?.3:1;
+ if(PR.three)pr3();
+ math($('prWrap'));prFit();requestAnimationFrame(prRedraw)}
+function pr3(){var s=prStart(),h='';for(var k=s;k<Math.min(s+3,PR.items.length);k++){var it=PR.items[k];
+  h+='<div class="pr3card'+(k===PR.i?' cur':'')+'" data-k="'+k+'"><div class="pr3q">'+it.q+'</div><div class="pr3a'+(PR.rev[k]?' show':'')+'"><span>✓</span> '+esc(it.a)+'</div></div>'}
+ $('pr3').innerHTML=h;$('pr3').querySelectorAll('.pr3card').forEach(function(c){c.onclick=function(ev){ev.stopPropagation();if(Date.now()-PR.swipeAt<500)return;pr3Toggle(+c.dataset.k)}})}
+function pr3Toggle(k){PR.rev[k]=!PR.rev[k];var el=document.querySelector('.pr3card[data-k="'+k+'"] .pr3a');if(el)el.classList.toggle('show',!!PR.rev[k])}
+function prReveal(){if(PR.three){var ks=[].map.call(document.querySelectorAll('.pr3card'),function(c){return +c.dataset.k}),show=ks.some(function(k){return !PR.rev[k]});
+  ks.forEach(function(k){PR.rev[k]=show;var el=document.querySelector('.pr3card[data-k="'+k+'"] .pr3a');if(el)el.classList.toggle('show',show)});return}
+ PR.rev[PR.i]=!PR.rev[PR.i];$('prA').classList.toggle('show',!!PR.rev[PR.i]);$('prHint').style.display=PR.rev[PR.i]?'none':''}
+function prNav(dir){if(PR.three){var s=prStart()+dir*3;if(s<0||s>=PR.items.length)return;prGo(s)}else prGo(PR.i+dir)}
+function prThree(){if(!PR.three)PR.single=PR.i;PR.three=!PR.three;$('present').classList.toggle('three',PR.three);$('prThreeBtn').classList.toggle('on',PR.three);
+ if(PR.three)prGo(prStart());else{var s=prStart();prGo(PR.single>=s&&PR.single<s+3?PR.single:s)}}
+function prTapAt(x,y){if(!PR.three){prReveal();return}var c=document.elementsFromPoint(x,y).filter(function(el){return el.classList&&el.classList.contains('pr3card')})[0];if(c)pr3Toggle(+c.dataset.k)}
+// text / diagram size
+function prSize(d){PR.s=Math.min(2,Math.max(.6,Math.round((PR.s+d*.1)*10)/10));prScale()}
+function prDiag(d){PR.d=Math.min(2,Math.max(.5,Math.round((PR.d+d*.1)*10)/10));prScale()}
+function prScale(){var P=$('present').style;P.setProperty('--prs',PR.s);P.setProperty('--prd',PR.d);$('prSz').textContent=Math.round(PR.s*100)+'%';$('prDg').textContent=Math.round(PR.d*100)+'%';prFit();requestAnimationFrame(prRedraw)}
+// with the pen on in 3-at-a-time, the three questions stack down the left half: size them to fit
+function prFit(){var f=$('pr3');if(!PR.three||!PR.pen){f.style.removeProperty('--pr3h');return}
+ var avail=$('prWrap').getBoundingClientRect().height-120;f.style.setProperty('--pr3h',Math.max(90,Math.floor(avail/3)-14)+'px')}
+function prFull(){var P=$('present');if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else if(P.requestFullscreen)P.requestFullscreen().catch(function(){})}
+// blank screen
+function prBlank(on){var b=$('prBlackout');if(on===undefined)on=b.style.display!=='block';b.style.display=on?'block':'none'}
+function prIsBlank(){return $('prBlackout').style.display==='block'}
+// ── pen ──
+function prPenKey(){return PR.three?'t'+prStart():'q'+PR.i}
+function prCanvas(){return $('prPen')}
+function prPenSize(){var c=prCanvas(),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return{w:r.width,h:r.height,d:d}}
+function prPoint(e){var r=prCanvas().getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+function prStroke(ctx,s,sz){if(!s.pts.length)return;ctx.save();ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=s.col;ctx.fillStyle=s.col;ctx.lineWidth=s.erase?s.w*6:s.w;ctx.lineCap='round';ctx.lineJoin='round';
+ var p=s.pts.map(function(q){return[q[0]*sz.w,q[1]*sz.h]});if(p.length===1){ctx.beginPath();ctx.arc(p[0][0],p[0][1],ctx.lineWidth/2,0,7);ctx.fill()}else{ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(var k=1;k<p.length;k++)ctx.lineTo(p[k][0],p[k][1]);ctx.stroke()}ctx.restore()}
+function prRedraw(){var c=prCanvas();if(!c)return;var sz=prPenSize(),ctx=c.getContext('2d');ctx.setTransform(sz.d,0,0,sz.d,0,0);ctx.clearRect(0,0,sz.w,sz.h);(PR.store[prPenKey()]||[]).forEach(function(s){prStroke(ctx,s,sz)})}
+function prPenToggle(){PR.pen=!PR.pen;var P=$('present');P.classList.add('penanim');clearTimeout(prPenToggle.t);prPenToggle.t=setTimeout(function(){P.classList.remove('penanim')},1600);
+ P.classList.toggle('penon',PR.pen);$('prPenBtn').classList.toggle('on',PR.pen);if(PR.pen&&P.classList.contains('viz'))prViz(false);setTimeout(prFit,0);prRedraw()}
+function prColour(c,b){PR.col=c;PR.erase=false;document.querySelectorAll('#prTools .prcol').forEach(function(x){x.classList.toggle('sel',x===b)});$('prRub').classList.remove('sel')}
+function prWidth(w){PR.w=w;PR.erase=false;['prFine','prThin','prThick'].forEach(function(id,k){$(id).classList.toggle('sel',[1.8,3.5,9][k]===w)});$('prRub').classList.remove('sel')}
+function prRubber(){PR.erase=!PR.erase;$('prRub').classList.toggle('sel',PR.erase)}
+function prUndo(){var k=prPenKey();if(PR.store[k]&&PR.store[k].length){PR.store[k].pop();prRedraw()}}
+function prClear(){delete PR.store[prPenKey()];prRedraw()}
+function prStylus(){PR.stylus=!PR.stylus;$('prStylus').classList.toggle('on',PR.stylus)}
+function prSquared(){$('prSqBtn').classList.toggle('on',$('prWrap').classList.toggle('squared'))}
+function prAccepts(e){return !PR.stylus||e.pointerType!=='touch'}
+(function(){var c=prCanvas();if(!c)return;
+ c.addEventListener('pointerdown',function(e){PR.lastType=e.pointerType;if(!PR.pen||!prAccepts(e))return;e.preventDefault();e.stopPropagation();try{c.setPointerCapture(e.pointerId)}catch(x){}
+  var k=prPenKey();PR.cur={col:PR.col,erase:PR.erase,w:PR.w,pts:[prPoint(e)]};PR.lastAt=Date.now();(PR.store[k]=PR.store[k]||[]).push(PR.cur);prRedraw()});
+ c.addEventListener('pointermove',function(e){if(!PR.pen||!PR.cur||!prAccepts(e))return;e.preventDefault();var evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs||!evs.length)evs=[e];
+  evs.forEach(function(ev){PR.cur.pts.push(prPoint(ev))});var sz=prPenSize(),ctx=c.getContext('2d');ctx.setTransform(sz.d,0,0,sz.d,0,0);prStroke(ctx,{col:PR.cur.col,erase:PR.cur.erase,w:PR.cur.w,pts:PR.cur.pts.slice(-evs.length-1)},sz)});
+ var end=function(){if(PR.cur)PR.lastAt=Date.now();PR.cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ c.addEventListener('click',function(e){if(!PR.pen)return;e.stopPropagation();if(PR.stylus&&PR.lastType==='touch'&&Date.now()-PR.swipeAt>500)prTapAt(e.clientX,e.clientY)});
+ window.addEventListener('resize',function(){if(PR.on){prFit();prRedraw()}})})();
+// swipe left / right with a finger to change question; a finger tap reveals
+(function(){var w=$('prWrap'),st=null;if(!w)return;
+ w.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;if(PR.pen&&!PR.stylus)return;if(e.target.closest('#prTools'))return;st={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}},true);
+ w.addEventListener('pointerup',function(e){if(!st||e.pointerId!==st.id)return;var dx=e.clientX-st.x,dy=e.clientY-st.y,dt=Date.now()-st.t;st=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&dt<900){PR.swipeAt=Date.now();prNav(dx<0?1:-1)}
+  else if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600&&!e.target.closest('#prTools,.prnav')){PR.swipeAt=Date.now();prTapAt(e.clientX,e.clientY)}},true);
+ w.addEventListener('pointercancel',function(){st=null},true);
+ w.addEventListener('click',function(e){if(Date.now()-PR.swipeAt<500){e.stopPropagation();e.preventDefault()}},true)})();
+// keyboard and presentation clickers: arrows / Page Down / Space = next, F5 or Esc = show / hide the answer, "." or "b" = blank screen
+var prKeyAt=0,prAnsAt=0,prBlankAt=0;
+document.addEventListener('keydown',function(e){if(!PR.on)return;var k=e.key;
+ if(k==='F5'||k==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(prIsBlank()){prBlank(false);return}if(e.repeat||Date.now()-prAnsAt<600)return;prAnsAt=Date.now();prReveal();return}
+ if(prIsBlank()&&['ArrowRight','ArrowLeft','ArrowDown','ArrowUp',' ','PageDown','PageUp'].indexOf(k)>=0){e.preventDefault();prBlank(false);return}
+ var dir=(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown')?1:(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp')?-1:0;
+ if(dir){e.preventDefault();if(e.repeat||Date.now()-prKeyAt<250)return;prKeyAt=Date.now();var i=PR.i+dir;if(i>=0&&i<PR.items.length)prGo(i);return}   // one question at a time, also in 3-at-a-time
+ if(k==='.'||k==='b'||k==='B'){e.preventDefault();if(e.repeat||Date.now()-prBlankAt<600)return;prBlankAt=Date.now();prBlank();return}
+ if(k==='f'||k==='F'){prFull();return}if(k==='3'){prThree();return}if(k==='+'||k==='='){prSize(1);return}if(k==='-'){prSize(-1);return}},true);
+// ── visualiser: the live document camera behind the question ──
+function prViz(on){var P=$('present');if(on===undefined)on=!P.classList.contains('viz');
+ if(!on){P.classList.remove('viz');$('prVizBtn').classList.remove('on');if(PR.stream){PR.stream.getTracks().forEach(function(t){t.stop()});PR.stream=null}return}
+ if(PR.pen)prPenToggle();P.classList.add('viz');$('prVizBtn').classList.add('on');prCam()}
+function prCam(){var v=$('prVideo'),msg=$('prVizMsg');msg.textContent='Starting the camera…';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='This browser cannot use a camera here.';return}
+ if(PR.stream){PR.stream.getTracks().forEach(function(t){t.stop()});PR.stream=null}
+ var dev=PR.cams[PR.cam];navigator.mediaDevices.getUserMedia({video:dev?{deviceId:{exact:dev.deviceId},width:{ideal:1920}}:{width:{ideal:1920}},audio:false}).then(function(s){PR.stream=s;v.srcObject=s;msg.textContent='';
+  return navigator.mediaDevices.enumerateDevices()}).then(function(d){if(!d)return;PR.cams=d.filter(function(x){return x.kind==='videoinput'});
+  $('prCamSel').innerHTML=PR.cams.map(function(c,k){return '<option value="'+k+'"'+(k===PR.cam?' selected':'')+'>'+esc(c.label||('Camera '+(k+1)))+'</option>'}).join('');$('prCamSel').style.display=PR.cams.length>1?'':'none'})
+ .catch(function(){msg.textContent='Camera not available — allow camera access for this site, then press the camera button again.'})}
+function prRotate(){PR.rot=((PR.rot||0)+90)%360;$('prVideo').style.transform='rotate('+PR.rot+'deg)'}
+// drag the question around with a mouse or stylus (pen off)
+(function(){var d=null;document.addEventListener('pointerdown',function(e){if(!PR.on||PR.pen||e.pointerType==='touch'||e.button>0)return;var el=e.target.closest&&e.target.closest(PR.three?'#pr3':'#prCard');if(!el)return;
+  var m=(el.style.transform||'').match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/);d={el:el,x:e.clientX,y:e.clientY,ox:m?+m[1]:0,oy:m?+m[2]:0,moved:false}});
+ document.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<8)return;d.moved=true;d.el.style.transform='translate('+(d.ox+dx)+'px, '+(d.oy+dy)+'px)'});
+ document.addEventListener('pointerup',function(){if(d&&d.moved)PR.swipeAt=Date.now();d=null})})();
+function prResetPos(){$('prCard').style.transform='';$('pr3').style.transform=''}
+
+// ── PRINT: the 15 upgrade questions (5 sets of 3) and the exam question on 2 sides of A4 ──
+// which: 'main' (the questions students answer, with the real exam question) or 'shadow'. answers: add a 3rd side with answers.
+function printUpgrade(C,e,q,which,answers){var sh=which==='shadow',S=sh?C.shadow:C,qs=S.qs,ex=sh?C.shadow.exam:C.exam;
+ var cell=function(x,k){var p=x.parts[0],lb=p.label||'';return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppt">'+x.question+'</div><div class="ppans">'+(lb?'<span>'+esc(lb.replace(/\s*=\s*$/,''))+(/=\s*$/.test(lb)?' =':'')+'</span>':'')+'<span class="ppline"></span>'+(p.unit?'<span>'+esc(p.unit)+'</span>':'')+'</div></div>'};
+ var set=function(si){return '<div class="ppset"><div class="ppsh"><b>Set '+(si+1)+'</b> · '+esc(C.sets[si])+'</div><div class="ppgrid">'+qs.slice(si*3,si*3+3).map(function(x,j){return cell(x,si*3+j)}).join('')+'</div></div>'};
+ var head='<div class="pphead"><div><div class="ppk">'+(sh?'Practice questions':'Upgrade')+' · '+esc(e.name)+(sh?'':' · Question '+esc(q))+'</div><div class="pptitle">'+esc(C.title)+'</div></div><div class="ppname">Name <span></span><br>Class <span></span></div></div>';
+ var exP=ex.parts[0],exQ=sh?'<div class="ppt">'+ex.question+'</div>':'<img class="ppimg" src="/api/t/exams/'+e.id+'/img?q='+encodeURIComponent(q)+'" alt="Exam question">';
+ var exam='<div class="ppset ppexam"><div class="ppsh"><b>'+(sh?'Exam-style question':'Exam question')+'</b> · now try the exam question'+(sh?'':' again')+' ('+ex.marks+' marks)</div><div class="ppq">'+exQ+''+(sh?'<div class="ppans" style="margin-top:auto"><span>\'+esc(exP.label||\'Answer\')+\'</span><span class="ppline"></span>\'+(exP.unit?\'<span>\'+esc(exP.unit)+\'</span>\':\'\')+\'</div>':'')+'</div></div>';
+ var h='<div class="pppage">'+head+set(0)+set(1)+set(2)+'</div><div class="pppage">'+set(3)+set(4)+exam+'</div>';
+ if(answers){h+='<div class="pppage ppkey">'+head.replace('Name <span></span><br>Class <span></span>','<b>Answers</b>')+'<table><tr><th>Q</th><th>Set</th><th>Answer</th><th>Working</th></tr>'+qs.map(function(x,k){return '<tr><td>'+(k+1)+'</td><td>'+(Math.floor(k/3)+1)+'</td><td><b>'+esc(prAns(x))+'</b></td><td>'+x.workedAnswer+'</td></tr>'}).join('')+
+  '<tr><td>★</td><td>Exam</td><td><b>'+esc(prAns(ex))+'</b></td><td>'+ex.workedAnswer+'</td></tr></table></div>'}
+ var P=$('upgPrint');P.innerHTML=h;math(P);
+ var imgs=[].slice.call(P.querySelectorAll('img')),go=function(){document.body.classList.add('printupg');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('printupg')},400)},150)};
+ Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){setTimeout(go,250)})}
+window.addEventListener('afterprint',function(){document.body.classList.remove('printupg')});
+
 // Upgrades tab: the papers set to the class (switch upgrades on/off per paper), then a live QLA of each upgrade.
 var UPGV=null,UPGOPEN={},UPGPANEL=null,UPGTIMER=null;
 function fmtT(s){s=Math.round(s||0);if(!s)return '–';var m=Math.floor(s/60),x=s%60;return m?m+'m '+(x<10?'0':'')+x+'s':x+'s'}
@@ -583,6 +832,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   var open=UPGOPEN[key]!==false;   // open by default
   h+='<details class="card upgdet" data-key="'+key+'"'+(open?' open':'')+'><summary><span><b>Question '+esc(u.q)+' · '+esc(u.title)+'</b><span class="small"> · '+C.sets.length+' sets of 3, then the exam question</span></span><span class="upsum"><span><b>'+cnt.need+'</b>need it</span><span class="up2"><b>'+cnt.prog+'</b>in progress</span><span class="up3"><b>'+cnt.up+'</b>upgraded</span></span></summary>';
   // grid header: set groups, then question numbers (click a number to see the whole class on it)
+  h+='<div class="upgacts"><button class="btn" data-pres="'+key+'">▶ Present shadow questions</button><button class="btn ghost" data-print="'+key+'|main">🖨 Print upgrade questions</button><button class="btn ghost" data-print="'+key+'|shadow">🖨 Print shadow questions</button><label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-anskey="'+key+'"> add an answers page</label></div>';
   h+='<div class="grid mkscroll" style="margin-top:10px"><table class="lqla"><tr><th rowspan="2">Student</th>'+C.sets.map(function(sn,si){return '<th colspan="3" class="lset'+(si%2?' alt':'')+'" title="'+esc(sn)+'">Set '+(si+1)+'<br><span>'+esc(sn)+'</span></th>'}).join('')+'<th rowspan="2" class="lset">Exam<br>question</th><th rowspan="2">Status</th><th rowspan="2">Time</th></tr><tr>'+
    C.qs.map(function(q,k){return '<th class="'+(Math.floor(k/3)%2?'alt':'')+'"><button class="qbtn" data-col="'+key+'|'+k+'">'+(k+1)+'</button></th>'}).join('')+'</tr>';
   rows.forEach(function(x){var d=x.d||{},res=d.res||[],cur=d.cur;
@@ -618,10 +868,13 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
    h2='<div class="lphead"><strong>Question '+(k+1)+' · whole class</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'<div class="small" style="margin-top:8px">Correct answer: <b>'+fmtAns(q.parts[0])+'</b></div></div><div><div class="upsum" style="margin-bottom:8px"><span><b>'+n+'</b>answered</span><span class="up3"><b>'+first+'</b>right first time</span><span><b>'+fmtT(n?tt/n:0)+'</b>average time</span></div>'+
     (list.length?'<table class="lattt">'+list.map(function(x){return '<tr><td><b>'+x.u+'</b>'+(x.live?' <span class="small">(on it now)</span>':'')+'</td><td>'+attHtml(q,x.rr.att)+'</td><td class="small">'+fmtT(x.rr.t)+'</td></tr>'}).join('')+'</table>':'<div class="small">Nobody has reached this question yet.</div>')+'</div></div>'}
   box.innerHTML=h2;math(box);box.querySelector('[data-close]').onclick=function(){UPGPANEL=null;box.innerHTML='';$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')})}};
+ $('tUpg').querySelectorAll('[data-pres]').forEach(function(b){b.onclick=function(){var u=findU(b.dataset.pres);presentOpen(u.content,u.content.title)}});
+ $('tUpg').querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){var p=b.dataset.print.split('|'),u=findU(p[0]),a=$('tUpg').querySelector('[data-anskey="'+p[0]+'"]');
+  if(p[1]==='shadow'&&!u.content.shadow){alert('No shadow questions have been written for this upgrade yet.');return}printUpgrade(u.content,e,u.q,p[1],a&&a.checked)}});
  $('tUpg').querySelectorAll('[data-cell]').forEach(function(b){b.onclick=function(){var p=b.dataset.cell.split('|');UPGPANEL={type:'cell',key:p[0],u:p[1],k:p[2]==='ex'?'ex':+p[2]};$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')});b.parentNode.classList.add('lsel');showPanel();$('lp_'+p[0]).scrollIntoView({behavior:'smooth',block:'nearest'})}});
  $('tUpg').querySelectorAll('[data-col]').forEach(function(b){b.onclick=function(){var p=b.dataset.col.split('|');UPGPANEL={type:'col',key:p[0],k:+p[1]};showPanel();$('lp_'+p[0]).scrollIntoView({behavior:'smooth',block:'nearest'})}});
  math($('tUpg'));showPanel();
- var tick=function(){if(UPGV!==id||TT!=='upg')return;if(document.hidden||$('teacher').classList.contains('hidden'))UPGTIMER=setTimeout(tick,15000);else drawUpgPaper()};UPGTIMER=setTimeout(tick,15000);
+ var tick=function(){if(UPGV!==id||TT!=='upg')return;if(PR.on||document.hidden||$('teacher').classList.contains('hidden'))UPGTIMER=setTimeout(tick,15000);else drawUpgPaper()};UPGTIMER=setTimeout(tick,15000);
 })}
 
 function niceWhen(t){var d=new Date(t.replace(' ','T')+'Z');if(isNaN(d))return t;var mins=Math.round((Date.now()-d)/60000);if(mins<2)return 'just now';if(mins<60)return mins+' min ago';var hrs=Math.round(mins/60);if(hrs<24)return hrs+' h ago';return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}

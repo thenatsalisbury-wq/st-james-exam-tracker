@@ -20,15 +20,22 @@ function poly(n,kind){const W=230,H=176,cx=115,cy=n%2?94:92,r=n>=10?66:62,pts=[]
  return s+'</svg>'}
 const MSKEY='';
 function Q(set,pos,question,label,unit,answer,m1,worked){return {set,pos,question,parts:[{type:'num',label,unit,answer,tol:0}],ms:[['M','M1',m1,'oe'],['A','A1','$'+answer+(unit?'°':'')+'$','cao']],marks:2,workedAnswer:worked}}
-const qs=[];
 const S1='Interior angle from the number of sides',S2='Exterior angle from the number of sides',S3='Exterior angle from the interior angle',S4='Number of sides from the exterior angle',S5='Number of sides from the interior angle';
-[5,6,10].forEach((n,k)=>{const I=(n-2)*180/n;qs.push(Q(S1,k+1,poly(n,'int')+`This is a ${NAMES[n]}.<br>Work out the size of each interior angle, $x$.`,'x =','°',I,`for $\\frac{(${n}-2)\\times180}{${n}}$ or $180-\\frac{360}{${n}}$`,`Sum of interior angles $=(${n}-2)\\times180=${(n-2)*180}°$<br>Each interior angle $=${(n-2)*180}\\div${n}=\\mathbf{${I}°}$`))});
-[6,8,12].forEach((n,k)=>{const E=360/n;qs.push(Q(S2,k+1,poly(n,'ext')+`This is a ${NAMES[n]}. One side has been extended.<br>Work out the size of each exterior angle, $x$.`,'x =','°',E,`for $360\\div${n}$`,`The exterior angles of any polygon add up to $360°$<br>Each exterior angle $=360\\div${n}=\\mathbf{${E}°}$`))});
-[140,150,156].forEach((I,k)=>{const E=180-I;qs.push(Q(S3,k+1,`Each interior angle of a regular polygon is $${I}°$<br>Work out the size of each exterior angle.`,'Exterior angle','°',E,`for $180-${I}$`,`Interior and exterior angles lie on a straight line, so they add up to $180°$<br>Exterior angle $=180-${I}=\\mathbf{${E}°}$`))});
-[72,40,24].forEach((E,k)=>{const n=360/E;qs.push(Q(S4,k+1,`Each exterior angle of a regular polygon is $${E}°$<br>Work out the number of sides of the polygon.`,'Number of sides','',n,`for $360\\div${E}$`,`The exterior angles add up to $360°$<br>Number of sides $=360\\div${E}=\\mathbf{${n}}$`))});
-[135,144,160].forEach((I,k)=>{const E=180-I,n=360/E;qs.push(Q(S5,k+1,`Each interior angle of a regular polygon is $${I}°$<br>Work out the number of sides of the polygon.`,'Number of sides','',n,`for $180-${I}\\ (=${E})$ and $360\\div${E}$`,`Exterior angle $=180-${I}=${E}°$<br>Number of sides $=360\\div${E}=\\mathbf{${n}}$`))});
-qs.forEach((q,k)=>q.num=k+1);
+function build(V){const qs=[];
+V[0].forEach((n,k)=>{const I=(n-2)*180/n;qs.push(Q(S1,k+1,poly(n,'int')+`This is a ${NAMES[n]}.<br>Work out the size of each interior angle, $x$.`,'x =','°',I,`for $\\frac{(${n}-2)\\times180}{${n}}$ or $180-\\frac{360}{${n}}$`,`Sum of interior angles $=(${n}-2)\\times180=${(n-2)*180}°$<br>Each interior angle $=${(n-2)*180}\\div${n}=\\mathbf{${I}°}$`))});
+V[1].forEach((n,k)=>{const E=360/n;qs.push(Q(S2,k+1,poly(n,'ext')+`This is a ${NAMES[n]}. One side has been extended.<br>Work out the size of each exterior angle, $x$.`,'x =','°',E,`for $360\\div${n}$`,`The exterior angles of any polygon add up to $360°$<br>Each exterior angle $=360\\div${n}=\\mathbf{${E}°}$`))});
+V[2].forEach((I,k)=>{const E=180-I;qs.push(Q(S3,k+1,`Each interior angle of a regular polygon is $${I}°$<br>Work out the size of each exterior angle.`,'Exterior angle','°',E,`for $180-${I}$`,`Interior and exterior angles lie on a straight line, so they add up to $180°$<br>Exterior angle $=180-${I}=\\mathbf{${E}°}$`))});
+V[3].forEach((E,k)=>{const n=360/E;qs.push(Q(S4,k+1,`Each exterior angle of a regular polygon is $${E}°$<br>Work out the number of sides of the polygon.`,'Number of sides','',n,`for $360\\div${E}$`,`The exterior angles add up to $360°$<br>Number of sides $=360\\div${E}=\\mathbf{${n}}$`))});
+V[4].forEach((I,k)=>{const E=180-I,n=360/E;qs.push(Q(S5,k+1,`Each interior angle of a regular polygon is $${I}°$<br>Work out the number of sides of the polygon.`,'Number of sides','',n,`for $180-${I}\\ (=${E})$ and $360\\div${E}$`,`Exterior angle $=180-${I}=${E}°$<br>Number of sides $=360\\div${E}=\\mathbf{${n}}$`))});
+qs.forEach((q,k)=>q.num=k+1);return qs}
+// The upgrade questions students answer
+const qs=build([[5,6,10],[6,8,12],[140,150,156],[72,40,24],[135,144,160]]);
+// Shadow version: same styles and look, different numbers, for the teacher to model on the board first
+const shadowQs=build([[8,9,12],[5,10,9],[108,120,165],[60,30,20],[108,150,170]]);
 const exam={parts:[{type:'num',label:'Number of sides',unit:'',answer:20,tol:0}],marks:2,
  ms:[['M','M1','for $180-162\\ (=18)$ and $360\\div18$','or $\\frac{(n-2)\\times180}{n}=162$ oe'],['A','A1','$20$','cao']],
  workedAnswer:'Exterior angle $=180-162=18°$<br>Number of sides $=360\\div18=\\mathbf{20}$'};
-process.stdout.write(JSON.stringify({title:'Angles in polygons',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam}));
+const shadowExam={question:'The size of each interior angle of a regular polygon is $168°$<br>Work out the number of sides of the polygon.',
+ parts:[{type:'num',label:'Number of sides',unit:'',answer:30,tol:0}],marks:2,
+ workedAnswer:'Exterior angle $=180-168=12°$<br>Number of sides $=360\\div12=\\mathbf{30}$'};
+process.stdout.write(JSON.stringify({title:'Angles in polygons',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam,shadow:{qs:shadowQs,exam:shadowExam}}));
