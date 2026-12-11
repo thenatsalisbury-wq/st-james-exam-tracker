@@ -120,7 +120,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 #slips{display:none}.slip{border:1px dashed #999;padding:14px;margin:6px;display:inline-block;width:45%;font-size:15px;line-height:1.6;break-inside:avoid}
 
 .unit{font-family:var(--exam);font-size:20px;margin-left:4px}.exbadge{background:#e3eefb;color:var(--blue);border-radius:8px;padding:3px 9px;font-weight:700}.qimg.exq img{max-width:100%;display:block}.fxdone{border-left:4px solid var(--ok)}.badge.okb{background:#e8f5e9;color:#1b5e20}.pd.exq{width:auto;height:auto;background:none;color:#b0b8c4;font-size:13px;line-height:8px}.pd.exq.cur{color:var(--blue)}.pd.exq.ok{color:#00a650}
-.fixbtn{background:#fff3e0;color:#8a4b00;border:1px solid #ffb74d;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}.fixedtag{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}.fixcta{border-left:4px solid #ffb74d}#bPrevQ{display:none}
+.fixbtn{background:#fff3e0;color:#8a4b00;border:1px solid #ffb74d;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}.fixedtag{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}.fixcta{border-left:4px solid #ffb74d}.rulebar{margin:10px 20px 0;font-size:13px;font-weight:600;color:#5b6575;background:#f4f7fb;border-radius:8px;padding:6px 10px;display:inline-block}.setname{background:#eef1f5;border-radius:8px;padding:3px 9px;font-weight:600}.pgap{width:6px}#prevBox{display:none}.wans{padding:10px 14px;border-top:1px solid var(--line);line-height:1.8}.wans b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5b6575}.prevbox hr{border:0;border-top:1px solid var(--line);margin:14px 0}#bPrevQ{display:none}
 .hidden{display:none}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
@@ -255,7 +255,7 @@ function sTab(t){ST=t;document.querySelectorAll('.stabs button').forEach(functio
  if(t==='dash')renderDash();if(t==='mock'){if(ENTRY)return drawEntry();renderMock()}}
 document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=function(){if(b.dataset.s==='mock'){MOCKSEL=null;ENTRY=null;SETSEL=null}sTab(b.dataset.s)}});
 function fixCtas(){var h='';EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],k=e.questions.findIndex(function(x){return x.q===q});if(f.fixed||k<0||e.marks[k]>=+e.questions[k].max)return;
-  h+='<div class="card entcta fixcta"><div><strong>🔧 Fix up Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. 10 practice questions, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
+  h+='<div class="card entcta fixcta"><div><strong>🔧 Fix up Question '+esc(q)+'</strong><div class="small">'+esc(e.name)+' · '+esc(f.title)+'. '+(f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+e.id+'" data-fq="'+esc(q)+'">'+(f.started?'Carry on':'Start')+'</button></div>'})});return h}
 function renderDash(){
  var name=DEMO?DEMOU:USER.username;
  var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+fixCtas()+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
@@ -739,84 +739,79 @@ function toNum(t){t=String(t).replace(/[−–]/g,'-').replace(/[£,°\s]+$/g,''
  var m=t.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m)return (+m[1])+(m[1][0]==='-'?-1:1)*(+m[2])/(+m[3]);
  t=t.replace(/[£,\s]/g,'');if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(t)){var f=t.split('/');return +f[0]/+f[1]}return t===''?NaN:Number(t)}
 function markPart(p,val){var x=toNum(val);if(isNaN(x))return null;return Math.abs(x-p.answer)<=(p.tol||0)+1e-9}
-function getQ(num,ver){var x=FX.qs.filter(function(q){return q.num===num})[0];return x?x[ver]:null}
-function cur(){return getQ(state.nums[state.i],state.phase)}
+// Sets of 3: Q1 = 2 tries, no help · Q2 = 3 tries, can see Q1's mark scheme and worked answer ·
+// Q3 = unlimited tries, can see Q1 and Q2's mark schemes and worked answers, must be right to move on.
+// After a missed Q1 or Q2 the answer and mark scheme show, then they move on.
+var RULE={1:{tries:2,help:0},2:{tries:3,help:1},3:{tries:Infinity,help:2}};
+function cur(){return FX.qs[state.i]}
 function partEl(k){return document.querySelector('#qArea .part[data-k="'+k+'"]')}
 function lockPart(el){el.querySelectorAll('input,button.symbtn').forEach(function(x){x.disabled=true})}
 function qMarks(q){return q.marks||q.parts.length}
 function msHtml(q){if(!q.ms||!q.ms.length)return '<div class="msbody" style="padding:12px 14px">'+q.workedAnswer+'</div>';
  return '<table><tr><th>Mark</th><th>Answer</th><th>Guidance</th></tr>'+q.ms.map(function(r){return '<tr><td class="code '+r[0]+'">'+r[1]+'</td><td>'+r[2]+'</td><td class="guide">'+(r[3]||'')+'</td></tr>'}).join('')+'</table><div class="mskey"><b>M</b> = method mark · <b>A</b> = accuracy mark (needs the method) · <b>B</b> = independent mark · <b>cao</b> = correct answer only · <b>oe</b> = or equivalent</div>'}
+function msBlock(q,title,open){return '<div class="ms'+(open?' show':'')+'"><h3><span>'+title+'</span><span>'+qMarks(q)+' marks</span></h3>'+msHtml(q)+'<div class="wans"><b>Worked answer</b><div>'+q.workedAnswer+'</div></div></div>'}
 function calcLabel(){return /non-?calc/i.test(FX.exam.name)?'✎ Non-calculator':'🖩 Calculator allowed'}
+function setNo(q){return FX.sets.indexOf(q.set)+1}
 function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})[0];if(!e)return;
  call('GET','/api/fix/'+examId+'?q='+encodeURIComponent(q)+(DEMO?'&as='+encodeURIComponent(DEMOU):'')).then(function(r){
-  FX={exam:e,q:q,title:r.title,qs:r.content.qs,examQ:r.content.exam,fixed:r.fixed};
+  FX={exam:e,q:q,title:r.title,qs:r.content.qs,sets:r.content.sets,examQ:r.content.exam,fixed:r.fixed};
   var sv=r.progress||{};
-  state={nums:FX.qs.map(function(x){return x.num}),i:sv.i||0,phase:'V1',attempt:0,wait:false,res:(sv.res||[]).slice(),ex:sv.ex||{tries:0,fixed:false}};
-  if(sv.live&&sv.live.num===state.nums[state.i]){state.phase='V2';state.attempt=sv.live.attempt}
-  else while(state.i<state.nums.length&&state.res[state.i])state.i++;   // already answered: carry on from the next one
+  state={i:sv.i||0,res:(sv.res||[]).slice(),tries:0,ex:sv.ex||{tries:0,fixed:false}};
+  while(state.i<FX.qs.length&&state.res[state.i])state.i++;   // carry on from the first unanswered question
   $('pTitle').textContent='Fix-up: Question '+q+' · '+r.title;show('practice');window.scrollTo(0,0);render();
  }).catch(function(x){alert(x.message)})}
 function closeFix(){var id=FX?FX.exam.id:null;FX=null;MOCKSEL=id;SETSEL=null;goHome('mock').then(function(){window.scrollTo(0,0)})}
-function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex,live:state.phase==='V2'&&state.i<state.nums.length?{phase:'V2',attempt:state.attempt,num:state.nums[state.i]}:null},fixed:!!state.ex.fixed}).catch(function(){netError()})}
-function fixBar(){var d=$('pDots');if(!d||!state.nums)return;d.innerHTML=state.nums.map(function(n,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.outcome==='similar'?'bad':'ok';return '<span class="pd '+c+'" title="Q'+n+'"></span>'}).join('')+'<span class="pd exq '+(state.ex.fixed?'ok':state.i>=state.nums.length?'cur':'')+'" title="Exam question">★</span>'}
+function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex},fixed:!!state.ex.fixed}).catch(function(){netError()})}
+function fixBar(){var d=$('pDots');if(!d||!FX)return;d.innerHTML=FX.qs.map(function(q,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.ok?(r.tries===1?'ok':'part'):'bad';return (q.pos===1&&k?'<span class="pgap"></span>':'')+'<span class="pd '+c+'" title="Set '+setNo(q)+', question '+q.pos+'"></span>'}).join('')+'<span class="pgap"></span><span class="pd exq '+(state.ex.fixed?'ok':state.i>=FX.qs.length?'cur':'')+'" title="Exam question">★</span>'}
 function partHtml(p,k){return '<div class="part" data-k="'+k+'"><div class="ansline"><label>'+p.label+'</label><input type="text" class="box" name="ans'+k+'_'+Date.now()+'" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="decimal" autocomplete="off">'+(p.unit?'<span class="unit">'+p.unit+'</span>':'')+'<button type="button" class="symbtn">±</button></div><div class="symrow hidden">'+SYMS.map(function(k){return '<button type="button" data-s="'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><div class="fb"></div></div>'}
 function bindParts(){document.querySelectorAll('#qArea .part').forEach(function(pe){var inp=pe.querySelector('input'),sb=pe.querySelector('.symbtn'),row=pe.querySelector('.symrow');
   inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('bCheck').click()}};
   sb.onclick=function(){row.classList.toggle('hidden')};
   row.querySelectorAll('button').forEach(function(k){k.addEventListener('pointerdown',function(e){e.preventDefault()});k.onclick=function(){if(inp.disabled)return;var v=k.dataset.s,a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
    if(v==='BS'){if(a===b&&a>0)a--;inp.value=inp.value.slice(0,a)+inp.value.slice(b);inp.setSelectionRange(a,a)}else if(v==='CLR'){inp.value=''}else{inp.value=inp.value.slice(0,a)+v+inp.value.slice(b);inp.setSelectionRange(a+v.length,a+v.length)}}})});
- var f=document.querySelector('#qArea .part input');if(f&&window.innerWidth>700)f.focus()}
+ var f=document.querySelector('#qArea .part input:not([disabled])');if(f&&window.innerWidth>700)f.focus()}
+function triesText(q){var R=RULE[q.pos];return R.tries===Infinity?'Keep trying until you get it right':R.tries+' tries'}
 function render(){
- fixBar();
- if(state.i>=state.nums.length)return renderExamQ();
- var q=cur(),n=state.nums[state.i],mk=qMarks(q);
- var h='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>Practice '+n+' of '+state.nums.length+'</span>'+(state.phase==='V2'?'<span class="simbadge">Similar question</span>':'<span></span>')+'</div>';
- if(state.phase==='V2')h+='<div class="badge" style="margin:12px 20px 0">Try this similar question — you need to get it right to move on</div>';
- h+='<div class="paper"><div class="qrow"><span class="qnum">'+n+'</span><div>'+q.question;
+ fixBar();state.tries=0;
+ if(state.i>=FX.qs.length)return renderExamQ();
+ var q=cur(),R=RULE[q.pos],mk=qMarks(q);
+ var prev=FX.qs.slice(state.i-q.pos+1,state.i);   // earlier questions in this set
+ var h='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>Set '+setNo(q)+' of '+FX.sets.length+' · Question '+q.pos+' of 3</span><span class="setname">'+esc(q.set)+'</span></div>';
+ h+='<div class="rulebar">'+(q.pos===1?'2 tries · no help on this one':q.pos===2?'3 tries · you can look at question 1’s mark scheme':'Keep trying until you get it right · you can look at questions 1 and 2')+'</div>';
+ h+='<div class="paper"><div class="qrow"><span class="qnum">'+q.num+'</span><div>'+q.question;
  q.parts.forEach(function(p,k){h+=partHtml(p,k)});
  h+='<div class="marks">('+mk+')</div></div></div></div>';
  h+='<div class="qfb" id="qfb"></div>';
- var pq=state.phase==='V2'?getQ(n,'V1'):(state.i?getQ(state.nums[state.i-1],'V1'):null);
- if(pq)h+='<div class="prevbox" id="prevBox"><strong>'+(state.phase==='V2'?'Your previous question — mark scheme':'Previous question — mark scheme')+'</strong><div class="paper small-paper">'+pq.question+'</div><div class="ms show"><h3><span>Mark scheme</span><span>'+qMarks(pq)+' marks</span></h3>'+msHtml(pq)+'</div></div>';
- h+='<div class="ms" id="worked"><h3><span>Mark scheme</span><span>'+mk+' mark'+(mk>1?'s':'')+'</span></h3>'+msHtml(q)+'<details class="wsol"><summary>Show full worked solution</summary><div>'+q.workedAnswer+'</div></details></div>';
- h+='</div><div class="actbar"><div class="in"><span class="small" id="mkSoFar"></span><div><button class="btn ghost" id="bPrevQ">Previous question</button> <button class="btn" id="bCheck">Check</button></div></div></div>';
+ if(R.help&&prev.length)h+='<div class="prevbox" id="prevBox">'+prev.map(function(pq){return '<strong>Question '+pq.pos+' of this set</strong><div class="paper small-paper">'+pq.question+'</div>'+msBlock(pq,'Mark scheme',true)}).join('<hr>')+'</div>';
+ h+='<div id="worked" class="msslot"></div>';
+ h+='</div><div class="actbar"><div class="in"><span class="small" id="mkSoFar"></span><div>'+(R.help&&prev.length?'<button class="btn ghost" id="bHelp">'+(prev.length>1?'Show questions 1 and 2':'Show question 1')+'</button> ':'')+'<button class="btn" id="bCheck">Check</button></div></div></div>';
  $('qArea').innerHTML=h;math($('qArea'));
- var got=state.res.reduce(function(a,r){return a+(r&&r.got!==undefined?r.got:0)},0),tot=state.res.reduce(function(a,r){return a+(r&&r.max?r.max:0)},0);$('mkSoFar').textContent=tot?'Marks so far: '+got+' / '+tot:'';
+ var done=state.res.filter(Boolean),firsts=done.filter(function(r){return r.ok&&r.tries===1}).length;$('mkSoFar').textContent=done.length?'Right first time: '+firsts+' / '+done.length:'';
  bindParts();
- $('bPrevQ').onclick=function(){var b=$('prevBox'),open=b.style.display==='block';b.style.display=open?'none':'block';this.textContent=open?'Previous question':'Hide previous question';if(!open)b.scrollIntoView({behavior:'smooth',block:'nearest'})};
- if(state.phase==='V2')showPrevBtn();
+ if($('bHelp'))$('bHelp').onclick=function(){var b=$('prevBox'),open=b.style.display==='block';b.style.display=open?'none':'block';this.textContent=open?(prev.length>1?'Show questions 1 and 2':'Show question 1'):'Hide';if(!open)b.scrollIntoView({behavior:'smooth',block:'nearest'})};
  $('bCheck').onclick=check;
 }
 function qfb(cls,icon,msg){var e=$('qfb');if(!e)return;e.className='qfb '+cls;e.innerHTML='<span class="big">'+icon+'</span><span>'+msg+'</span>'}
-function showPrevBtn(){if($('prevBox'))$('bPrevQ').style.display='inline-block'}
 function check(){
- var q=cur(),missing=false,retryWrong=false,attempt=state.attempt+1,v2=state.phase==='V2';
- q.parts.forEach(function(p,k){var el=partEl(k),fb=el.querySelector('.fb');
-  if(el.dataset.r==='1'||el.dataset.done==='1')return;
-  var r=markPart(p,el.querySelector('input').value);
-  if(r===null){missing=true;fb.className='fb bad';fb.textContent='Enter an answer first';return}
-  el.dataset.r=r?'1':'0';
-  el.querySelectorAll('.box').forEach(function(x){x.classList.toggle('ok',!!r);x.classList.toggle('bad',!r)});
-  if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el)}
-  else if(v2||attempt===1){retryWrong=true;fb.className='fb bad';fb.textContent='✗'}
-  else{el.dataset.done='1';fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(p);lockPart(el)}
- });
- if(missing)return;
- state.attempt=attempt;
- if(v2)persist();
- if(retryWrong){showPrevBtn();qfb('try','↺',v2?'Not quite — check your working and try again.':'Not quite — check your working and try again. Use Previous question if you’re stuck.');$('bCheck').textContent='Check again';return}
- var failed=q.parts.some(function(p,k){return partEl(k).dataset.r!=='1'});
- $('worked').classList.add('show');
- if(failed){qfb('bad','✗','Not this time — the correct answer is shown. Read the mark scheme, then try a similar question. · 0 / '+qMarks(q)+' marks');goSimilarBtn();return}
- record(true);qfb('ok','✓',v2?'Correct — well done, you can move on.':(state.attempt===1?'Correct — full marks':'Correct on your second try')+' · '+qMarks(q)+' / '+qMarks(q)+' marks');nextBtn();
+ var q=cur(),R=RULE[q.pos],el=partEl(0),fb=el.querySelector('.fb'),p=q.parts[0],r=markPart(p,el.querySelector('input').value);
+ if(r===null){fb.className='fb bad';fb.textContent='Enter an answer first';return}
+ state.tries++;var box=el.querySelector('.box');box.classList.toggle('ok',r);box.classList.toggle('bad',!r);
+ if(r){fb.className='fb ok';fb.textContent='✓ Correct';lockPart(el);record(true);
+  qfb('ok','✓',state.tries===1?'Correct first time':'Correct on try '+state.tries);nextBtn();return}
+ var left=R.tries-state.tries;
+ if(left>0){fb.className='fb bad';fb.textContent='✗';
+  qfb('try','↺',R.tries===Infinity?'Not quite — try again. Use the earlier questions in this set if you’re stuck.':'Not quite — '+left+' '+(left===1?'try':'tries')+' left.'+(R.help?' You can look at the earlier question'+(q.pos>2?'s':'')+' to help.':''));
+  $('bCheck').textContent='Check again';return}
+ // out of tries (question 1 or 2 of a set): show the answer and mark scheme, then move on
+ fb.className='fb bad';fb.textContent='✗ Answer: '+fmtAns(p);lockPart(el);record(false);
+ $('worked').innerHTML=msBlock(q,'Mark scheme',true);math($('worked'));
+ qfb('bad','✗','Not this time — read the mark scheme and worked answer, then move on.');nextBtn();
 }
-function goSimilarBtn(){var b=$('bCheck');b.textContent='Try a similar question';b.classList.add('go');b.onclick=function(){state.phase='V2';state.attempt=0;persist();render()}}
-function nextBtn(){var b=$('bCheck'),last=state.i===state.nums.length-1;b.textContent=last?'Go to the exam question':'Next';b.classList.add('go');b.onclick=function(){state.i++;state.phase='V1';state.attempt=0;persist();render();window.scrollTo(0,0)}}
-function record(ok){var o=state.phase==='V1'?(state.attempt===1?'first':'second'):'similar',mx=qMarks(getQ(state.nums[state.i],'V1'));
- state.res[state.i]={outcome:o,v2tries:state.phase==='V2'?state.attempt:0,got:o==='similar'?0:mx,max:mx};fixBar();persist()}
+function nextBtn(){var b=$('bCheck'),last=state.i===FX.qs.length-1,q=cur();b.textContent=last?'Go to the exam question':q.pos===3?'Next set':'Next';b.classList.add('go');b.onclick=function(){state.i++;persist();render();window.scrollTo(0,0)}}
+function record(ok){state.res[state.i]={ok:ok,tries:state.tries};fixBar();persist()}
 // The exam question itself, after the practice set.
-function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,c={first:0,second:0,similar:0};state.res.forEach(function(r){if(r)c[r.outcome]++});
- var h='<div class="card fxdone"><strong>Practice set complete ✓</strong><div class="small">First try: '+c.first+' · Second try: '+c.second+' · Needed a similar question: '+c.similar+'</div></div>';
+function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,R=state.res.filter(Boolean),c1=R.filter(function(r){return r.ok&&r.tries===1}).length,cl=R.filter(function(r){return r.ok&&r.tries>1}).length,cm=R.filter(function(r){return !r.ok}).length;
+ var h='<div class="card fxdone"><strong>All '+FX.sets.length+' sets complete ✓ — now the exam question</strong><div class="small">Right first time: '+c1+' · Right after more tries: '+cl+' · Missed: '+cm+'</div></div>';
  h+='<div class="excard"><div class="chead"><span class="calc">'+calcLabel()+'</span><span>'+esc(e.name)+'</span><span class="exbadge">The exam question</span></div>';
  if(state.ex.fixed)h+='<div class="badge okb" style="margin:12px 20px 0">✓ Fixed — you got this exam question right</div>';
  h+='<div class="paper"><div class="qimg exq"><img src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(FX.q)+'" alt="Question '+FX.q+'"></div>';
@@ -825,7 +820,7 @@ function renderExamQ(){var X=FX.examQ,e=FX.exam,mk=X.marks,c={first:0,second:0,s
  h+='<div class="ms" id="worked"><h3><span>Mark scheme</span><span>'+mk+' marks</span></h3>'+msHtml(X)+'<details class="wsol"><summary>Show full worked solution</summary><div>'+X.workedAnswer+'</div></details></div></div>';
  h+='<div class="actbar"><div class="in"><span class="small">Your mark in the exam: '+(e.marks[e.questions.findIndex(function(q){return q.q===FX.q})])+' / '+mk+'</span><div><button class="btn ghost" id="bRedo">Practise again</button> <button class="btn" id="bCheck">'+(state.ex.fixed?'Back to my exam':'Check')+'</button></div></div></div>';
  $('qArea').innerHTML=h;math($('qArea'));bindParts();
- $('bRedo').onclick=function(){if(!confirmBox('Start the practice set again from question 1?'))return;state.i=0;state.res=[];state.phase='V1';state.attempt=0;persist();render();window.scrollTo(0,0)};
+ $('bRedo').onclick=function(){if(!confirmBox('Start the practice sets again from the beginning?'))return;state.i=0;state.res=[];persist();render();window.scrollTo(0,0)};
  if(state.ex.fixed){$('bCheck').onclick=closeFix;return}
  var tries=0;
  $('bCheck').onclick=function(){var el=partEl(0),fb=el.querySelector('.fb'),r=markPart(X.parts[0],el.querySelector('input').value);

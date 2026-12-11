@@ -55,8 +55,8 @@ async function studentExams(DB, username, classId) {
       LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
-  const fx = {}; (await DB.prepare('SELECT f.exam_id, f.q, f.title, p.fixed, p.data FROM fixups f LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?').bind(username).all()).results
-    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, fixed: r.fixed === 1, started: !!r.data }; });
+  const fx = {}; (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, p.fixed, p.data FROM fixups f LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?').bind(username).all()).results
+    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data }; });
   return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
 // Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
