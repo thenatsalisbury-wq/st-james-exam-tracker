@@ -1205,7 +1205,8 @@ function ansMark(p,val){var t=cleanT(val);if(t==='')return null;var ty=p.type||'
  if(ty==='alg'){var g=algParse(t);if(!g)return null;var h=algParse(p.answer);if(!algEq(g,h))return false;
   if(p.form==='factorised'&&g.src.indexOf('(')<0)return false;
   if(p.form==='expanded'&&g.src.indexOf('(')>=0)return false;
-  if(p.form==='simplified'&&(g.src.indexOf('(')>=0||algTerms(g.src)>algTerms(h.src)))return false;return true}
+  if(p.form==='simplified'&&(g.src.indexOf('(')>=0||algTerms(g.src)>algTerms(h.src)))return false;
+  if(p.form==='power'&&(!/^\d+\^\(?\d+\)?$/.test(g.src)||g.src.split('^')[0]!==String(p.answer).split('^')[0]))return false;return true}
  // num
  var x=toNum(t);if(isNaN(x))return null;
  if(p.min!=null||p.max!=null)return x>=(p.min!=null?p.min:-Infinity)-1e-9&&x<=(p.max!=null?p.max:Infinity)+1e-9;
@@ -1215,6 +1216,7 @@ function ansText(p){var ty=p.type||'num';
  if(p.show)return p.show;
  if(ty==='choice')return p.options[p.answer];
  if(ty==='money'){var mv=+p.answer;return '£'+(Math.abs(mv-Math.round(mv))<1e-9?String(Math.round(mv)):mv.toFixed(2))}
+ if(ty==='alg'&&p.form==='power')return String(p.answer).replace(/\^\(?(\d+)\)?/,function(m,d){return d.split('').map(function(c){return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]}).join('')});
  if(ty==='frac'||ty==='ratio'||ty==='alg')return String(p.answer)+(p.unit||'');
  var v=p.answer;if(v==null&&p.min!=null)return p.min+' to '+p.max+(p.unit||'');if(Math.abs(v-Math.round(v))>1e-9)v=+(+v).toFixed(4);return v+(p.unit||'')}
 function fmtAns(p){return ansText(p)}
@@ -1250,10 +1252,10 @@ function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})
 function closeFix(){var id=FX?FX.exam.id:null;FX=null;if(FXFROM==='upg'){UPGSEL=id;goHome('upg').then(function(){window.scrollTo(0,0)});return}MOCKSEL=id;SETSEL=null;goHome('mock').then(function(){window.scrollTo(0,0)})}
 function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+encodeURIComponent(FX.q),{data:{i:state.i,res:state.res,ex:state.ex,cur:state.i<FX.qs.length&&state.att.length?{i:state.i,att:state.att,t:secs()}:null},fixed:!!state.ex.fixed}).catch(function(){netError()})}
 function fixBar(){var d=$('pDots');if(!d||!FX)return;d.innerHTML=FX.qs.map(function(q,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.ok?(r.tries===1?'ok':'part'):'bad';return (q.pos===1&&k?'<span class="pgap"></span>':'')+'<span class="pd '+c+'" title="Set '+setNo(q)+', question '+q.pos+'"></span>'}).join('')+'<span class="pgap"></span><span class="pd exq '+(state.ex.fixed?'ok':state.i>=FX.qs.length?'cur':'')+'" title="Exam question">★</span>'}
-var SYMX={ratio:[[':',':']],alg:[['x','x'],['²','^2'],['(','('],[')',')']]};
+var SYMX={ratio:[[':',':']],alg:[['x','x'],['²','^2'],['^','^'],['(','('],[')',')']],power:[['^','^']]};
 function partHtml(p,k){var ty=p.type||'num';
  if(ty==='choice')return '<div class="part" data-k="'+k+'">'+(p.label?'<div class="chlabel">'+p.label+'</div>':'')+'<div class="chrow">'+p.options.map(function(o,j){return '<button type="button" class="chopt" data-v="'+j+'">'+o+'</button>'}).join('')+'</div><input type="hidden" class="box chval" value=""><div class="fb"></div></div>';
- var syms=(SYMX[ty]||[]).concat(SYMS);
+ var syms=(p.form==='power'?SYMX.power:(SYMX[ty]||[])).concat(SYMS);
  return '<div class="part" data-k="'+k+'"><div class="ansline"><label>'+(p.label||'')+'</label>'+(ty==='money'?'<span class="unit pre">£</span>':'')+'<input type="text" class="box'+(ty==='alg'?' wide':'')+'" name="ans'+k+'_'+Date.now()+'" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="'+(ty==='alg'?'text':'decimal')+'" autocomplete="off">'+(p.unit&&ty!=='money'?'<span class="unit">'+p.unit+'</span>':'')+'<button type="button" class="symbtn">±</button></div><div class="symrow hidden">'+syms.map(function(k){return '<button type="button" data-s="'+k[1]+'">'+k[0]+'</button>'}).join('')+'</div><div class="fb"></div></div>'}
 // read every box of a question; boxes already right from an earlier try are locked
 function readParts(parts){var vals=[],res=[],empty=false,unread=false;parts.forEach(function(p,k){var el=partEl(k),inp=el.querySelector('input.box'),v=inp.value;vals.push(String(v).slice(0,40));var r=ansMark(p,v);
