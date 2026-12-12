@@ -33,13 +33,13 @@ const SYM=[['A\\cap B',['in $A$ and in $B$ (the overlap)','in $A$ or in $B$ (or 
  ['A\\cup B',['in $A$ and in $B$ (the overlap)','not in $A$ or $B$','in $A$ or in $B$ (or both)','only in $B$'],2],
  ["A'",['in $A$','not in $A$','in $A$ and $B$','in $B$ only'],1]];
 const qs=build([[[v1,'A'],[v1,'AB'],[v1,'E']],SYM,[[v2,'AuB'],[v2,'Ac'],[v2,'Bc']],[[v1,'A'],[v1,'AB'],[v3,'B']],[[v3,'Ac'],[v2,'AuB'],[v1,'AcB']]]);
-const exam={parts:[frac(11,14)],marks:2,ms:[['M','M1','for $\\dfrac{a}{14}$ or $\\dfrac{11}{b}$','$a<14$, $b>11$'],['A','A1','$\\dfrac{11}{14}$','oe']],
- workedAnswer:"$A'$ is everything not in circle $A$: $2, 6, 8, 10, 12, 14$ and $3, 5, 7, 11, 13$, so $11$ numbers<br>There are $14$ numbers in $\\mathscr{E}$, so P $=\\mathbf{\\dfrac{11}{14}}$"};
+const exam={parts:[{type:'choice',label:'(a) Which numbers are in the set $A\\cup B$?',options:['$1, 2, 4, 6, 8, 9, 10, 12, 14$','$4$','$1, 4, 9$','$2, 4, 6, 8, 10, 12, 14$'],answer:0},Object.assign(frac(11,14),{label:'(b) Probability'})],marks:3,ms:[['B','B1','(a) $1, 2, 4, 6, 8, 9, 10, 12, 14$','any order'],['M','M1','for $\\dfrac{a}{14}$ or $\\dfrac{11}{b}$','$a<14$, $b>11$'],['A','A1','$\\dfrac{11}{14}$','oe']],
+ workedAnswer:"(a) $A\\cup B$ is everything inside either circle: $\\mathbf{1, 9, 4, 2, 6, 8, 10, 14, 12}$<br>(b) $A'$ is everything not in circle $A$: $2, 6, 8, 10, 12, 14$ and $3, 5, 7, 11, 13$, so $11$ numbers<br>There are $14$ numbers in $\\mathscr{E}$, so P $=\\mathbf{\\dfrac{11}{14}}$"};
 const w1=[[2,4],[6,8,10],[3,9],[1,5,7,11]],w2=[[1,4],[9,16],[3,5,7],[2,6,8]],w3=[[12,18],[6],[2,4,8,10],[1,3,5,7,9,11]];
 const SYMs=[['A\\cup B',['in $A$ or in $B$ (or both)','in $A$ and in $B$ (the overlap)','not in $B$','only in $A$'],0],
  ["B'",['in $B$','in $A$ and $B$','not in $B$','in $A$ only'],2],
  ['A\\cap B',['not in $A$','in $A$ or in $B$ (or both)','in $A$ but not $B$','in $A$ and in $B$ (the overlap)'],3]];
 const shadowQs=build([[[w1,'B'],[w1,'AB'],[w1,'E']],SYMs,[[w2,'AuB'],[w2,'Bc'],[w2,'Ac']],[[w1,'B'],[w1,'AB'],[w3,'A']],[[w3,'Bc'],[w2,'AuB'],[w1,'AcB']]]);
-const shadowExam={question:'Here is a Venn diagram.'+venn([3,6,9],[12],[2,4,8,10],[1,5,7,11])+"A number is chosen at random from the universal set $\\mathscr{E}$<br>Find the probability that the number is in the set $A'$",parts:[frac(8,12)],marks:2,
- workedAnswer:"Not in $A$: $2,4,8,10$ and $1,5,7,11$, so $8$ of the $12$ numbers<br>P $=\\mathbf{\\dfrac{8}{12}}=\\dfrac23$"};
-process.stdout.write(JSON.stringify({title:'Venn diagrams',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam,shadow:{qs:shadowQs,exam:shadowExam}}));
+const shadowExam={question:'Here is a Venn diagram.'+venn([3,6,9],[12],[2,4,8,10],[1,5,7,11])+"A number is chosen at random from the universal set $\\mathscr{E}$<br>(a) Which numbers are in the set $A\\cup B$?<br>(b) Find the probability that the number is in the set $A'$",parts:[{type:'choice',label:'(a) Which numbers are in the set $A\\cup B$?',options:['$2, 4, 3, 6, 8, 9, 10, 12$','$12$','$3, 6, 9, 12$','$1, 5, 7, 11$'],answer:0},Object.assign(frac(8,12),{label:'(b) Probability'})],marks:3,
+ workedAnswer:"(a) Inside either circle: $\\mathbf{3, 6, 9, 12, 2, 4, 8, 10}$<br>(b) Not in $A$: $2,4,8,10$ and $1,5,7,11$, so $8$ of the $12$ numbers<br>P $=\\mathbf{\\dfrac{8}{12}}=\\dfrac23$"};
+process.stdout.write(JSON.stringify({also:['18a'],title:'Venn diagrams',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam,shadow:{qs:shadowQs,exam:shadowExam}}));

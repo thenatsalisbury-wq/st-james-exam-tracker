@@ -63,7 +63,7 @@ async function studentExams(DB, username, classId) {
       LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?
       WHERE (ec.upgrades = 1 AND uc.state IN ('set', 'on')) OR p.fixed = 1`).bind(classId || -1, classId || -1, username).all()).results
     .forEach(r => { const d = r.data ? JSON.parse(r.data) : null;
-      (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
+      (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: (JSON.parse(r.content).qs || []).length, also: JSON.parse(r.content).also || [], fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
         r.fixed === 1 ? retInfo(r.fixed_at, r.ret_days, d) : {}); });
   return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }

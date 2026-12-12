@@ -21,15 +21,15 @@ const qs=build([
  [[3,'builder',12,['build','wall']],[5,'worker',8,['tile','floor']],[4,'painter',7.5,['paint','hall']]],
  [[2,'painter',10,['paint','house'],3],[4,'cleaner',3,['clean','office'],5],[6,'worker',4,['lay','path'],2]],
  [[2,'gardener',6,['plant','garden'],3,4],[4,'builder',9,['build','wall'],5,2],[5,'worker',8,['paint','house'],2,3]]]);
-const exam={parts:[{type:'num',label:'',unit:'hours',answer:45,tol:0}],marks:3,
- ms:[['P','P1','for $3\\times12\\ (=36)$','hours for 1 worker to paint 1 house'],['P','P1','for $36\\times5\\div4$','oe, e.g. $12\\times\\frac34\\times5$'],['A','A1','$45$','cao']],
- workedAnswer:'$1$ worker, $1$ house: $3\\times12=36$ hours<br>$1$ worker, $5$ houses: $36\\times5=180$ hours<br>$4$ workers: $180\\div4=\\mathbf{45}$ hours'};
+const exam={parts:[{type:'num',label:'(a)',unit:'hours',answer:45,tol:0},{type:'choice',label:'(b) Which is an assumption you made in part (a)?',options:['All the workers work at the same rate','The workers get faster on each house','The houses are different sizes','More workers means it takes longer'],answer:0}],marks:4,
+ ms:[['P','P1','for $3\\times12\\ (=36)$','hours for 1 worker to paint 1 house'],['P','P1','for $36\\times5\\div4$','oe, e.g. $12\\times\\frac34\\times5$'],['A','A1','$45$','cao'],['C','C1','(b) e.g. all workers work at the same rate','or: the houses are all the same size']],
+ workedAnswer:'(a) $1$ worker, $1$ house: $3\\times12=36$ hours<br>$1$ worker, $5$ houses: $36\\times5=180$ hours<br>$4$ workers: $180\\div4=\\mathbf{45}$ hours<br>(b) We assumed <b>all the workers work at the same rate</b> (and the houses are the same size)'};
 const shadowQs=build([
  [[3,'worker',4,['paint','fence'],5],[1,'cleaner',6,['clean','room'],3],[2,'gardener',2.5,['dig','bed'],4]],
  [[3,'worker',8,['build','shed'],4],[5,'machine',12,['fill','tank'],6],[4,'pump',9,['empty','pond'],3]],
  [[4,'builder',9,['build','wall']],[6,'worker',5,['tile','floor']],[2,'painter',8.5,['paint','hall']]],
  [[3,'painter',6,['paint','house'],2],[5,'cleaner',2,['clean','office'],4],[2,'worker',7,['lay','path'],3]],
  [[3,'gardener',4,['plant','garden'],2,5],[2,'builder',15,['build','wall'],6,4],[4,'worker',6,['paint','house'],3,2]]]);
-const shadowExam={question:'$4$ workers take $15$ hours to paint $1$ house.<br>How many hours will $6$ workers take to paint $3$ of these houses?',parts:[{type:'num',label:'',unit:'hours',answer:30,tol:0}],marks:3,
- workedAnswer:'$1$ worker, $1$ house: $4\\times15=60$ hours<br>$1$ worker, $3$ houses: $180$ hours<br>$6$ workers: $180\\div6=\\mathbf{30}$ hours'};
-process.stdout.write(JSON.stringify({title:'Workers and time (inverse proportion)',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam,shadow:{qs:shadowQs,exam:shadowExam}}));
+const shadowExam={question:'$4$ workers take $15$ hours to paint $1$ house.<br>(a) How many hours will $6$ workers take to paint $3$ of these houses?<br>(b) State one assumption you made in part (a).',parts:[{type:'num',label:'(a)',unit:'hours',answer:30,tol:0},{type:'choice',label:'(b) Which is an assumption you made in part (a)?',options:['All the workers work at the same rate','The workers get faster on each house','The houses are different sizes','More workers means it takes longer'],answer:0}],marks:4,
+ workedAnswer:'$1$ worker, $1$ house: $4\\times15=60$ hours<br>$1$ worker, $3$ houses: $180$ hours<br>$6$ workers: $180\\div6=\\mathbf{30}$ hours<br>(b) All the workers work at the same rate'};
+process.stdout.write(JSON.stringify({also:['23b'],title:'Workers and time (inverse proportion)',format:'sets3',sets:[S1,S2,S3,S4,S5],qs,exam,shadow:{qs:shadowQs,exam:shadowExam}}));

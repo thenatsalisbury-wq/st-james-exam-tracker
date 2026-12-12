@@ -22,6 +22,8 @@ import p1q24 from '../fixups/exam1-q24-factorising.json';
 import p3q26a from '../fixups/exam3-q26a-volume-units.json';
 import p3q13a from '../fixups/exam3-q13a-algebra-words.json';
 import p1q3 from '../fixups/exam1-q3-quadrilaterals.json';
+import p1q16 from '../fixups/exam1-q16-area-triangles.json';
+import p3q19 from '../fixups/exam3-q19-angles-equations.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -45,6 +47,8 @@ export const UPGRADES = [
   { exam_id: 3, q: '26a', content: p3q26a },
   { exam_id: 3, q: '13a', content: p3q13a },
   { exam_id: 1, q: '3', content: p1q3 },
+  { exam_id: 1, q: '16', content: p1q16 },
+  { exam_id: 3, q: '19', content: p3q19 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
