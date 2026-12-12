@@ -5,12 +5,16 @@ import p2q21 from '../fixups/exam2-q21-polygons.json';
 import p1q25 from '../fixups/exam1-q25-cuboids.json';
 import p3q25 from '../fixups/exam3-q25-density.json';
 import p3q27 from '../fixups/exam3-q27-reverse-percentages.json';
+import p3q28 from '../fixups/exam3-q28-pythagoras-circumference.json';
+import p3q29b from '../fixups/exam3-q29b-tree-diagrams.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
   { exam_id: 1, q: '25', content: p1q25 },
   { exam_id: 3, q: '25', content: p3q25 },
   { exam_id: 3, q: '27', content: p3q27 },
+  { exam_id: 3, q: '28', content: p3q28 },
+  { exam_id: 3, q: '29b', content: p3q29b },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
