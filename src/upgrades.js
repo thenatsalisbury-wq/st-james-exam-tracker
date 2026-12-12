@@ -14,6 +14,8 @@ import p3q23c from '../fixups/exam3-q23c-index-laws.json';
 import p3q23b from '../fixups/exam3-q23b-index-laws.json';
 import p3q20b from '../fixups/exam3-q20b-translation.json';
 import p2q25 from '../fixups/exam2-q25-error-intervals.json';
+import p2q15b from '../fixups/exam2-q15b-map-scales.json';
+import p2q26 from '../fixups/exam2-q26-vectors.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -29,6 +31,8 @@ export const UPGRADES = [
   { exam_id: 3, q: '23b', content: p3q23b },
   { exam_id: 3, q: '20b', content: p3q20b },
   { exam_id: 2, q: '25', content: p2q25 },
+  { exam_id: 2, q: '15b', content: p2q15b },
+  { exam_id: 2, q: '26', content: p2q26 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
