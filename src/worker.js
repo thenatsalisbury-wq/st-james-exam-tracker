@@ -57,16 +57,33 @@ async function studentExams(DB, username, classId) {
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
   // upgrades the student can do now (paper switched on and the upgrade set or available), plus any they've already upgraded
-  const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, f.content, uc.state, p.fixed, p.data FROM fixups f
+  const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, f.content, uc.state, uc.ret_days, p.fixed, p.fixed_at, p.data FROM fixups f
       LEFT JOIN exam_classes ec ON ec.exam_id = f.exam_id AND ec.class_id = ?
       LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?
       LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?
       WHERE (ec.upgrades = 1 AND uc.state IN ('set', 'on')) OR p.fixed = 1`).bind(classId || -1, classId || -1, username).all()).results
-    .forEach(r => { (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = { title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' }; });
+    .forEach(r => { const d = r.data ? JSON.parse(r.data) : null;
+      (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: (JSON.parse(r.content).qs || []).length, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
+        r.fixed === 1 ? retInfo(r.fixed_at, r.ret_days, d) : {}); });
   return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
 // Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
 // so a student's running total can be shown out of the whole set even before they have sat every paper.
+// Retrieval: 3 quick questions a while after a student upgrades. Taken from the shadow set (questions the
+// student has not answered): the last question of sets 4 and 5, then the exam-style question. An upgrade can list its own.
+function retrievalQs(c) {
+  if (Array.isArray(c.retrieval) && c.retrieval.length) return c.retrieval;
+  const s = c.shadow || {}, qs = s.qs || [];
+  return [qs[11], qs[14], s.exam].filter(Boolean).map(q => ({ question: q.question, parts: q.parts, workedAnswer: q.workedAnswer, ms: q.ms || [] }));
+}
+const RET_DEFAULT = 14;
+function retInfo(fixedAt, days, data) {
+  // when the retrieval is due, whether it is ready now, and the result if it has been done
+  const d = days === null || days === undefined ? RET_DEFAULT : days, ret = (data && data.ret) || null;
+  if (!fixedAt || d < 0) return { retOff: d < 0, ret: ret && ret.done ? { score: ret.score, of: ret.of } : null };
+  const due = new Date(fixedAt.replace(' ', 'T') + 'Z'); due.setUTCDate(due.getUTCDate() + d);
+  return { retDue: due.toISOString(), retReady: Date.now() >= due.getTime(), ret: ret && ret.done ? { score: ret.score, of: ret.of } : null };
+}
 async function setInfo(DB, ids) {
   const out = {}; if (!ids.length) return out;
   const q = ids.map(() => '?').join(',');
@@ -146,20 +163,22 @@ async function api(req, env, url) {
     if (teacher) who = String(url.searchParams.get('as') || '').toLowerCase();
     else {
       if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())) return err('Not found', 404);
-      if (!(await DB.prepare('SELECT 1 FROM exam_classes ec JOIN upgrade_classes uc ON uc.exam_id = ec.exam_id AND uc.class_id = ec.class_id AND uc.q = ? AND uc.state IN (\'set\', \'on\') WHERE ec.exam_id = ? AND ec.class_id = ? AND ec.upgrades = 1').bind(q, id, me.class_id || -1).first())) return err('Your teacher has switched this upgrade off', 403);
+      if (!(await DB.prepare('SELECT 1 FROM exam_classes ec JOIN upgrade_classes uc ON uc.exam_id = ec.exam_id AND uc.class_id = ec.class_id AND uc.q = ? AND uc.state IN (\'set\', \'on\') WHERE ec.exam_id = ? AND ec.class_id = ? AND ec.upgrades = 1').bind(q, id, me.class_id || -1).first())
+        && !(await DB.prepare('SELECT 1 FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ? AND fixed = 1').bind(me.username, id, q).first())) return err('Your teacher has switched this upgrade off', 403);
     }
     const f = await DB.prepare('SELECT title, content FROM fixups WHERE exam_id = ? AND q = ?').bind(id, q).first();
     if (!f) return err('No fix-up for this question yet', 404);
     if (m === 'GET') {
       const pr = await DB.prepare('SELECT data, fixed FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ?').bind(who, id, q).first();
-      const content = JSON.parse(f.content); if (!teacher) delete content.shadow;   // the shadow set is for the teacher's board only
+      const content = JSON.parse(f.content); content.retrieval = retrievalQs(content);
+      if (!teacher) delete content.shadow;   // the shadow set is for the teacher's board only
       return json({ title: f.title, content, progress: pr ? JSON.parse(pr.data) : null, fixed: pr ? pr.fixed === 1 : false });
     }
     if (m === 'PUT') {
       if (teacher) return json({ ok: true, preview: true });
       const b = await body(req), data = JSON.stringify(b.data || {});
       if (data.length > 60000) return err('Progress too large');
-      await DB.prepare("INSERT INTO fix_progress (username, exam_id, q, data, fixed, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(username, exam_id, q) DO UPDATE SET data = excluded.data, fixed = MAX(fix_progress.fixed, excluded.fixed), updated_at = excluded.updated_at").bind(me.username, id, q, data, b.fixed ? 1 : 0).run();
+      await DB.prepare("INSERT INTO fix_progress (username, exam_id, q, data, fixed, updated_at, fixed_at) VALUES (?, ?, ?, ?, ?, datetime('now'), CASE WHEN ? = 1 THEN datetime('now') END) ON CONFLICT(username, exam_id, q) DO UPDATE SET data = excluded.data, fixed = MAX(fix_progress.fixed, excluded.fixed), updated_at = excluded.updated_at, fixed_at = COALESCE(fix_progress.fixed_at, excluded.fixed_at)").bind(me.username, id, q, data, b.fixed ? 1 : 0, b.fixed ? 1 : 0).run();
       return json({ ok: true });
     }
   }
@@ -286,6 +305,13 @@ async function api(req, env, url) {
     await DB.prepare('INSERT INTO exam_classes (exam_id, class_id, self_entry) VALUES (?, ?, ?) ON CONFLICT(exam_id, class_id) DO UPDATE SET self_entry = excluded.self_entry').bind(+mm[1], +mm[2], b.selfEntry ? 1 : 0).run();
     return json({ ok: true });
   }
+  if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)\/retrieval$/)) && m === 'PUT') {
+    // how many days after upgrading the retrieval comes, for one upgrade and one class (-1 = off, 0 = straight away)
+    const b = await body(req), q = String(b.q || ''), days = Math.max(-1, Math.min(60, parseInt(b.days, 10)));
+    if (isNaN(days)) return err('Days must be a number');
+    await DB.prepare("INSERT INTO upgrade_classes (exam_id, q, class_id, state, ret_days) VALUES (?, ?, ?, 'off', ?) ON CONFLICT (exam_id, q, class_id) DO UPDATE SET ret_days = excluded.ret_days").bind(+mm[1], q, +mm[2], days).run();
+    return json({ ok: true, days });
+  }
   if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)$/)) && m === 'PUT') {
     // one upgrade for one class: off / on (available) / set (set by the teacher)
     const b = await body(req), st = ['off', 'on', 'set'].includes(b.state) ? b.state : 'off', q = String(b.q || '');
@@ -334,12 +360,15 @@ async function api(req, env, url) {
     // Upgrades for one class: each upgrade (with its questions when ?exam= is given) and every student's saved progress,
     // including each answer they typed and the time spent, for the live view.
     const c = clsId(url.searchParams.get('cls')), ex = clsId(url.searchParams.get('exam'));
-    const fx = (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, uc.state FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?').bind(c || -1).all()).results
-      .map(r => { const k = JSON.parse(r.content); const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length, state: r.state || 'off' };
-        if (ex && r.exam_id === ex) o.content = k; return o; });
-    const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
+    const days = {};
+    const fx = (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, uc.state, uc.ret_days FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?').bind(c || -1).all()).results
+      .map(r => { const k = JSON.parse(r.content); const rd = r.ret_days === null || r.ret_days === undefined ? RET_DEFAULT : r.ret_days; days[r.exam_id + '|' + r.q] = rd;
+        const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length, state: r.state || 'off', retDays: rd };
+        if (ex && r.exam_id === ex) { o.content = k; o.content.retrieval = retrievalQs(k); } return o; });
+    const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.fixed_at, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
       .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
-        const o = { username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at };
+        const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at },
+          r.fixed === 1 ? retInfo(r.fixed_at, days[r.exam_id + '|' + r.q], d) : {});
         if (ex) o.data = d; return o; });
     return json({ fixups: fx, progress: pr });
   }
