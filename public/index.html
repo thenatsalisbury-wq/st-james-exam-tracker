@@ -1214,7 +1214,7 @@ function ansMark(p,val){var t=cleanT(val);if(t==='')return null;var ty=p.type||'
 function ansText(p){var ty=p.type||'num';
  if(p.show)return p.show;
  if(ty==='choice')return p.options[p.answer];
- if(ty==='money')return '£'+(+p.answer).toFixed(2);
+ if(ty==='money'){var mv=+p.answer;return '£'+(Math.abs(mv-Math.round(mv))<1e-9?String(Math.round(mv)):mv.toFixed(2))}
  if(ty==='frac'||ty==='ratio'||ty==='alg')return String(p.answer)+(p.unit||'');
  var v=p.answer;if(v==null&&p.min!=null)return p.min+' to '+p.max+(p.unit||'');if(Math.abs(v-Math.round(v))>1e-9)v=+(+v).toFixed(4);return v+(p.unit||'')}
 function fmtAns(p){return ansText(p)}
