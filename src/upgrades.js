@@ -37,6 +37,8 @@ import p2q15a from '../fixups/exam2-q15a-bearings.json';
 import p3q23a from '../fixups/exam3-q23a-reciprocals.json';
 import h1q14 from '../fixups/exam4-q14-similar-shapes.json';
 import h1q20 from '../fixups/exam4-q20-trapezium-surds.json';
+import h1q21 from '../fixups/exam4-q21-quadratic-inequalities.json';
+import h1q22 from '../fixups/exam4-q22-circle-proof.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -77,6 +79,8 @@ export const UPGRADES = [
   { exam_id: 4, q: '7', content: p1q25 },
   { exam_id: 4, q: '14', content: h1q14 },
   { exam_id: 4, q: '20', content: h1q20 },
+  { exam_id: 4, q: '21', content: h1q21 },
+  { exam_id: 4, q: '22', content: h1q22 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
