@@ -312,6 +312,12 @@ async function api(req, env, url) {
     await DB.prepare("INSERT INTO upgrade_classes (exam_id, q, class_id, state, ret_days) VALUES (?, ?, ?, 'off', ?) ON CONFLICT (exam_id, q, class_id) DO UPDATE SET ret_days = excluded.ret_days").bind(+mm[1], q, +mm[2], days).run();
     return json({ ok: true, days });
   }
+  if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)\/reset$/)) && m === 'POST') {
+    // send every student in the class back to the start of one upgrade (clears their answers, upgraded tick and retrieval)
+    const q = String((await body(req)).q || '');
+    const r = await DB.prepare('DELETE FROM fix_progress WHERE exam_id = ? AND q = ? AND username IN (SELECT username FROM users WHERE class_id = ?)').bind(+mm[1], q, +mm[2]).run();
+    return json({ ok: true, cleared: (r.meta && r.meta.changes) || 0 });
+  }
   if ((mm = p.match(/^\/api\/t\/upgrades-bulk\/(\d+)$/)) && m === 'PUT') {
     // every upgrade at once for one class (or every upgrade on one paper): off / on (available) / set
     const b = await body(req), st = ['off', 'on', 'set'].includes(b.state) ? b.state : 'off', cls = +mm[1], ex = b.exam ? +b.exam : null;
