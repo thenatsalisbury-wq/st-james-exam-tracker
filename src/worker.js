@@ -312,6 +312,16 @@ async function api(req, env, url) {
     await DB.prepare("INSERT INTO upgrade_classes (exam_id, q, class_id, state, ret_days) VALUES (?, ?, ?, 'off', ?) ON CONFLICT (exam_id, q, class_id) DO UPDATE SET ret_days = excluded.ret_days").bind(+mm[1], q, +mm[2], days).run();
     return json({ ok: true, days });
   }
+  if ((mm = p.match(/^\/api\/t\/upgrades-bulk\/(\d+)$/)) && m === 'PUT') {
+    // every upgrade at once for one class (or every upgrade on one paper): off / on (available) / set
+    const b = await body(req), st = ['off', 'on', 'set'].includes(b.state) ? b.state : 'off', cls = +mm[1], ex = b.exam ? +b.exam : null;
+    const rows = (await DB.prepare('SELECT f.exam_id, f.q FROM fixups f JOIN exam_classes ec ON ec.exam_id = f.exam_id AND ec.class_id = ?' + (ex ? ' WHERE f.exam_id = ?' : '')).bind(...(ex ? [cls, ex] : [cls])).all()).results;
+    const stmts = rows.map(r => DB.prepare('INSERT INTO upgrade_classes (exam_id, q, class_id, state) VALUES (?, ?, ?, ?) ON CONFLICT (exam_id, q, class_id) DO UPDATE SET state = excluded.state').bind(r.exam_id, r.q, cls, st));
+    // switching upgrades on also switches the paper's upgrades on, so students can see them
+    if (st !== 'off') [...new Set(rows.map(r => r.exam_id))].forEach(id => stmts.push(DB.prepare('UPDATE exam_classes SET upgrades = 1 WHERE exam_id = ? AND class_id = ?').bind(id, cls)));
+    if (stmts.length) await DB.batch(stmts);
+    return json({ ok: true, state: st, changed: rows.length });
+  }
   if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)$/)) && m === 'PUT') {
     // one upgrade for one class: off / on (available) / set (set by the teacher)
     const b = await body(req), st = ['off', 'on', 'set'].includes(b.state) ? b.state : 'off', q = String(b.q || '');

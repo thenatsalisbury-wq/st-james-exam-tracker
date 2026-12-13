@@ -287,6 +287,11 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 
 .lret{min-width:52px}.lret button{font-size:12px}.lwait{color:#7a8494;font-size:12px}
 .retsel{display:inline-flex;gap:6px;align-items:center;margin-left:6px}.retsel select{padding:4px 6px;border-radius:7px;border:1.5px solid #cfd6df}
+
+.bulkbar{margin-top:10px;padding-top:10px;border-top:1px solid #e6eaf0}
+.bulkrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.ubulk button{font-size:12px}
+.uplist .bulkrow{padding-bottom:6px;border-bottom:1px dashed #e1e6ec}
+.optcard{border-left:5px solid #90a4ae}.optcard .upgq{padding:9px 0;border-top:1px solid #eef1f5;display:flex;justify-content:space-between;align-items:center;gap:10px}.optcard .upgqn{flex:1;min-width:0;overflow-wrap:anywhere}.optcta{border-left:5px solid #90a4ae}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
 <div class="tabs hidden" id="userArea"><span id="who" style="margin-right:6px;font-size:14px;opacity:.85"></span><button id="bLogout">Log out</button></div></header>
@@ -450,11 +455,16 @@ document.querySelectorAll('.stabs button').forEach(function(b){b.onclick=functio
 function upgQs(e,q,also){return [q].concat(also||[]).map(function(x){return e.questions.findIndex(function(y){return y.q===x})}).filter(function(k){return k>=0}).sort(function(a,b){return a-b})}
 function upgMarks(e,q,also,marks){var mx=0,mk=0,any=false;upgQs(e,q,also).forEach(function(k){mx+=+e.questions[k].max;var v=marks?marks[k]:undefined;if(v!==undefined&&v!==null){any=true;mk+=+v}});return {mx:mx,mk:any?mk:undefined}}
 function fixOf(e,q){var f=e.fix||{};if(f[q])return {q:q,f:f[q]};for(var k in f)if((f[k].also||[]).indexOf(q)>=0)return {q:k,f:f[k]};return null}
+// upgrades switched on for questions the student got full marks on: they can still do them, as optional practice
+function optUpgrades(e){var L=[];Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);if(M.mx&&M.mk!==undefined&&M.mk>=M.mx)L.push({e:e,q:q,f:f})});return L}
+function optCount(e){return optUpgrades(e).filter(function(x){return !x.f.fixed}).length}
 function todoUpgrades(){var L=[];EXAMS.forEach(function(e){Object.keys(e.fix||{}).forEach(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);if(f.fixed||!M.mx||M.mk>=M.mx)return;L.push({e:e,q:q,f:f})})});
  return L.sort(function(a,b){return (b.f.set-a.f.set)||(b.f.started-a.f.started)})}
 function fixCtas(){var L=todoUpgrades(),set=L.filter(function(x){return x.f.set}),more=L.length-set.length,h='';
  retDueList().forEach(function(x){h+='<div class="card entcta fixcta retcta"><div><div class="settag rettag">Retrieval due</div><strong>🔁 Question '+esc(x.q)+' · '+esc(x.f.title)+'</strong><div class="small">You upgraded this. 3 quick questions to check it has stuck.</div></div><button class="btn" data-ret="'+x.e.id+'" data-fq="'+esc(x.q)+'">Start</button></div>'});
  set.forEach(function(x){h+='<div class="card entcta fixcta"><div><div class="settag">Set by your teacher</div><strong>⬆ Upgrade Question '+esc(x.q)+'</strong><div class="small">'+esc(x.e.name)+' · '+esc(x.f.title)+'. '+(x.f.n||15)+' practice questions in sets of 3, then the exam question again.</div></div><button class="btn" data-fix="'+x.e.id+'" data-fq="'+esc(x.q)+'">'+(x.f.started?'Carry on':'Start')+'</button></div>'});
+ var opt=EXAMS.reduce(function(a,e){return a+optCount(e)},0);
+ if(opt&&!more&&!set.length)h+='<div class="card entcta fixmore optcta"><div><strong>⬆ '+opt+' optional upgrade'+(opt===1?'':'s')+'</strong><div class="small">You got full marks on '+(opt===1?'this question':'these questions')+', but you can still practise '+(opt===1?'it':'them')+' in the Upgrade tab.</div></div><button class="btn ghost" data-go="upg">See upgrades</button></div>';
  if(more)h+='<div class="card entcta fixmore"><div><strong>⬆ '+more+' more upgrade'+(more===1?'':'s')+' you can do</strong><div class="small">'+(set.length?'Also available':'Ready for you')+' in the Upgrade tab.</div></div><button class="btn ghost" data-go="upg">See upgrades</button></div>';
  return h}
 // marks won back by upgrading: for each upgraded question, the marks dropped in the exam
@@ -860,9 +870,15 @@ function fmtT(s){s=Math.round(s||0);if(!s)return '–';var m=Math.floor(s/60),x=
 function prTime(d){if(!d)return 0;var t=0;(d.res||[]).forEach(function(r){if(r)t+=r.t||0});if(d.cur)t+=d.cur.t||0;if(d.ex)t+=d.ex.t||0;return t}
 var USTATE={off:'Off',on:'Available',set:'Set'};
 function segHtml(examId,q,st){return '<span class="useg" data-ust="'+examId+'|'+esc(q)+'">'+['off','on','set'].map(function(v){return '<button type="button" data-v="'+v+'" class="'+(st===v?'on '+v:'')+'">'+USTATE[v]+'</button>'}).join('')+'</span>'}
-function bindSeg(root){root.querySelectorAll('.useg').forEach(function(g){g.onclick=function(ev){ev.stopPropagation()};g.querySelectorAll('button').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var p=g.dataset.ust.split('|'),v=b.dataset.v,was=g.querySelector('.on');
+function bindSeg(root){root.querySelectorAll('.useg:not(.ubulk)').forEach(function(g){g.onclick=function(ev){ev.stopPropagation()};g.querySelectorAll('button').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var p=g.dataset.ust.split('|'),v=b.dataset.v,was=g.querySelector('.on');
   g.querySelectorAll('button').forEach(function(x){x.className=x===b?'on '+v:''});
   call('PUT','/api/t/upgrades/'+p[0]+'/'+CLS,{q:p.slice(1).join('|'),state:v}).catch(function(){g.querySelectorAll('button').forEach(function(x){x.className=x===was?was.className:''})})}})})}
+// one control to change many upgrades at once (a whole class, or one paper)
+function bulkHtml(key,U,label){var st=U.length&&U.every(function(u){return (u.state||'off')===U[0].state})?(U[0].state||'off'):'';
+ return '<span class="bulkrow"><span class="small">'+label+'</span><span class="useg ubulk" data-bulk="'+key+'">'+['off','on','set'].map(function(v){return '<button type="button" data-v="'+v+'" class="'+(st===v?'on '+v:'')+'">'+(v==='off'?'All off':v==='on'?'All available':'All set')+'</button>'}).join('')+'</span></span>'}
+function bindBulk(root,after){root.querySelectorAll('.ubulk').forEach(function(g){g.onclick=function(ev){ev.stopPropagation()};g.querySelectorAll('button').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var v=b.dataset.v,k=g.dataset.bulk;
+  g.querySelectorAll('button').forEach(function(x){x.className=x===b?'on '+v:'';x.disabled=true});
+  call('PUT','/api/t/upgrades-bulk/'+CLS,Object.assign({state:v},k==='all'?{}:{exam:+k})).then(after).catch(function(x){alert(x.message);after()})}})})}
 function upgStatus(u,pr,mk,mx){var d=pr&&pr.data;
  if(pr&&pr.fixed)return{t:'✓ Upgraded',c:'up3',o:3};
  if(!pr)return mk===undefined||mk===null?{t:'Didn’t sit',c:'up0',o:6}:+mk>=mx?{t:'Full marks',c:'up0',o:5}:{t:'Not started',c:'up1',o:4};
@@ -873,7 +889,7 @@ function renderUpgrades(){clearTimeout(UPGTIMER);if(UPGV)return drawUpgPaper();
  Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS),call('GET','/api/t/fixups?cls='+CLS)]).then(function(r){
  var EX=r[0],S=r[1].map(function(x){return x.username}),RES=r[2],F=r[3];EXLIST=EX;
  var papers=trkSort(EX.filter(function(e){return e.classes[CLS]}));
- var h='<div class="card"><strong>Upgrades · '+esc(clsName())+'</strong><div class="small">Each upgrade is practice in sets of 3, then the exam question again. Switch upgrades on or off for each paper, and click a paper to watch progress live: every answer students type, the correct answer and the time spent.</div></div>';
+ var h='<div class="card"><strong>Upgrades · '+esc(clsName())+'</strong><div class="small">Each upgrade is practice in sets of 3, then the exam question again. Switch upgrades on or off for each paper, and click a paper to watch progress live: every answer students type, the correct answer and the time spent.</div>'+(F.fixups.some(function(f){return EX.some(function(e){return e.id===f.exam_id&&e.classes[CLS]})})?'<div class="bulkbar">'+bulkHtml('all',F.fixups.filter(function(f){return EX.some(function(e){return e.id===f.exam_id&&e.classes[CLS]})}),'Every upgrade, all papers:')+'</div>':'')+'<div class="small" style="margin-top:6px"><b>Available</b> and <b>Set</b> upgrades go to every student. Students who dropped marks see them first; everyone else sees them as optional.</div></div>';
  if(!papers.length){$('tUpg').innerHTML=h+'<div class="card small">No papers set to '+esc(clsName())+' yet.</div>';return}
  h+='<div class="cgrid">';
  papers.forEach(function(e){var U=F.fixups.filter(function(f){return f.exam_id===e.id}),on=e.classes[CLS].upgrades!==false,need=0,prog=0,up=0;
@@ -882,13 +898,13 @@ function renderUpgrades(){clearTimeout(UPGTIMER);if(UPGV)return drawUpgPaper();
     if(mk!==undefined&&mk!==null&&+mk<mx)need++;if(pr&&pr.fixed)up++;else if(pr)prog++})});
   h+='<div class="card upgpaper'+(U.length?'':' libcard')+'" data-up="'+e.id+'"><div class="uphead"><div style="flex:1;min-width:0">'+(e.setId?'<div class="small" style="font-weight:700;color:var(--blue)">PAPER '+e.paper+'</div>':'')+'<h3 style="margin:2px 0 0">'+esc(e.name)+'</h3></div>'+
    '<label class="selfsw" data-stop="1" title="Switch every upgrade on this paper on or off"><span class="switch"><input type="checkbox" data-uon="'+e.id+'"'+(on?' checked':'')+'><span></span></span><span class="small">Upgrades '+(on?'on':'off')+'</span></label></div>'+
-   (U.length?'<div class="uplist">'+U.map(function(u){return '<div class="uprow"><span><b>Q'+esc([u.q].concat((u.content||{}).also||[]).sort().join(' + Q'))+'</b> · '+esc(u.title)+'</span>'+segHtml(e.id,u.q,u.state)+'</div>'}).join('')+'</div><div class="upfoot"><div class="upsum"><span><b>'+need+'</b>need it</span><span class="up2"><b>'+prog+'</b>in progress</span><span class="up3"><b>'+up+'</b>upgraded</span></div><button class="btn" style="padding:6px 12px">Open live view →</button></div>':'<div class="stat" style="margin-top:8px">No upgrades written for this paper yet</div>')+'</div>'});
+   (U.length?'<div class="uplist">'+bulkHtml(e.id,U,'This paper:')+U.map(function(u){return '<div class="uprow"><span><b>Q'+esc([u.q].concat((u.content||{}).also||[]).sort().join(' + Q'))+'</b> · '+esc(u.title)+'</span>'+segHtml(e.id,u.q,u.state)+'</div>'}).join('')+'</div><div class="upfoot"><div class="upsum"><span><b>'+need+'</b>need it</span><span class="up2"><b>'+prog+'</b>in progress</span><span class="up3"><b>'+up+'</b>upgraded</span></div><button class="btn" style="padding:6px 12px">Open live view →</button></div>':'<div class="stat" style="margin-top:8px">No upgrades written for this paper yet</div>')+'</div>'});
  h+='</div>';
  $('tUpg').innerHTML=h;
  $('tUpg').querySelectorAll('[data-uon]').forEach(function(c){c.onclick=function(ev){ev.stopPropagation()};c.onchange=function(){var lb=c.closest('label').querySelector('.small');c.disabled=true;
   call('PUT','/api/t/exams/'+c.dataset.uon+'/upgrades/'+CLS,{on:c.checked}).then(function(){c.disabled=false;lb.textContent='Upgrades '+(c.checked?'on':'off')}).catch(function(){c.checked=!c.checked;c.disabled=false})}});
  $('tUpg').querySelectorAll('[data-stop]').forEach(function(l){l.onclick=function(ev){ev.stopPropagation()}});
- bindSeg($('tUpg'));
+ bindSeg($('tUpg'));bindBulk($('tUpg'),renderUpgrades);
  $('tUpg').querySelectorAll('.upgpaper:not(.libcard)').forEach(function(c){c.onclick=function(){UPGV=+c.dataset.up;UPGOPEN={};UPGPANEL=null;drawUpgPaper();window.scrollTo(0,0)}});
 })}
 // One paper: a dropdown per upgrade (topic) with a live grid of students x practice questions.
@@ -899,7 +915,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
  var S=r[1].map(function(x){return x.username}),RES=r[2],F=r[3],U=F.fixups.filter(function(f){return f.exam_id===id&&f.content}),on=e.classes[CLS]&&e.classes[CLS].upgrades!==false;
  var keep=window.scrollY;
  var h='<button class="btn ghost" id="bUpgBack" style="padding:6px 12px;margin-bottom:12px">← All papers</button>';
- h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><div class="small" style="font-weight:700;color:var(--blue)">UPGRADES · '+esc(clsName())+'</div><strong style="font-size:19px">'+esc(e.name)+'</strong><div class="small"><span class="livedot"></span>Live: updates every 15 seconds · last updated '+new Date().toLocaleTimeString('en-GB')+'</div></div><label class="selfsw"><span class="switch"><input type="checkbox" id="upgOn"'+(on?' checked':'')+'><span></span></span><span class="small" id="upgOnTxt">Upgrades '+(on?'on':'off')+'</span></label></div></div>';
+ h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><div class="small" style="font-weight:700;color:var(--blue)">UPGRADES · '+esc(clsName())+'</div><strong style="font-size:19px">'+esc(e.name)+'</strong><div class="small"><span class="livedot"></span>Live: updates every 15 seconds · last updated '+new Date().toLocaleTimeString('en-GB')+'</div></div><label class="selfsw"><span class="switch"><input type="checkbox" id="upgOn"'+(on?' checked':'')+'><span></span></span><span class="small" id="upgOnTxt">Upgrades '+(on?'on':'off')+'</span></label></div>'+(U.length?'<div class="bulkbar">'+bulkHtml(id,U,'Every upgrade on this paper:')+'</div>':'')+'</div>';
  if(!U.length)h+='<div class="card small">No upgrades written for this paper yet.</div>';
  U.forEach(function(u){var C=u.content,mx=upgMarks(e,u.q,C.also).mx,key=id+'_'+u.q,rows=[],cnt={need:0,prog:0,up:0};
   S.forEach(function(st){var m=(RES[id]||{})[st],mk=upgMarks(e,u.q,C.also,m).mk,pr=F.progress.filter(function(x){return x.username===st&&x.q===u.q})[0],s2=upgStatus(u,pr,mk,mx);
@@ -909,7 +925,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   var open=UPGOPEN[key]!==false;   // open by default
   h+='<details class="card upgdet" data-key="'+key+'"'+(open?' open':'')+'><summary><span><b>Question '+esc([u.q].concat(C.also||[]).sort().join(' + '))+' · '+esc(u.title)+'</b><span class="small"> · '+C.sets.length+' sets of 3, then the exam question</span></span><span class="upsum"><span><b>'+cnt.need+'</b>need it</span><span class="up2"><b>'+cnt.prog+'</b>in progress</span><span class="up3"><b>'+cnt.up+'</b>upgraded</span></span></summary>';
   // grid header: set groups, then question numbers (click a number to see the whole class on it)
-  h+='<div class="upgacts"><span class="small" style="font-weight:700">For '+esc(clsName())+':</span>'+segHtml(id,u.q,u.state)+'<label class="small retsel">🔁 Retrieval <select data-retdays="'+id+'|'+esc(u.q)+'">'+[[-1,'off'],[0,'straight away'],[7,'after 7 days'],[14,'after 14 days'],[21,'after 21 days']].map(function(o){return '<option value="'+o[0]+'"'+(u.retDays===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><span class="small ustxt">'+({off:'Students can’t see this upgrade',on:'Students can choose this upgrade',set:'Set: shown first to students as “Set by your teacher”'})[u.state]+'</span></div>';
+  h+='<div class="upgacts"><span class="small" style="font-weight:700">For '+esc(clsName())+':</span>'+segHtml(id,u.q,u.state)+'<label class="small retsel">🔁 Retrieval <select data-retdays="'+id+'|'+esc(u.q)+'">'+[[-1,'off'],[0,'straight away'],[7,'after 7 days'],[14,'after 14 days'],[21,'after 21 days']].map(function(o){return '<option value="'+o[0]+'"'+(u.retDays===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><span class="small ustxt">'+({off:'Students can’t see this upgrade',on:'Every student can choose this upgrade (optional if they got full marks)',set:'Set: shown first to students who dropped marks; optional for the rest'})[u.state]+'</span></div>';
   h+='<div class="upgacts"><button class="btn" data-pres="'+key+'">▶ Present shadow questions</button><button class="btn ghost" data-print="'+key+'|main">🖨 Print upgrade questions</button><button class="btn ghost" data-print="'+key+'|shadow">🖨 Print shadow questions</button><label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-anskey="'+key+'"> add an answers page</label></div>';
   h+='<div class="grid mkscroll" style="margin-top:10px"><table class="lqla"><tr><th rowspan="2">Student</th>'+C.sets.map(function(sn,si){return '<th colspan="3" class="lset'+(si%2?' alt':'')+'" title="'+esc(sn)+'">Set '+(si+1)+'<br><span>'+esc(sn)+'</span></th>'}).join('')+'<th rowspan="2" class="lset">Exam<br>question</th><th rowspan="2">Status</th><th rowspan="2">Time</th><th rowspan="2" class="lset">🔁 Retrieval<br><span>after '+(u.retDays<0?'(off)':u.retDays+' days')+'</span></th></tr><tr>'+
    C.qs.map(function(q,k){return '<th class="'+(Math.floor(k/3)%2?'alt':'')+'"><button class="qbtn" data-col="'+key+'|'+k+'">'+(k+1)+'</button></th>'}).join('')+'</tr>';
@@ -954,7 +970,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   box.innerHTML=h2;math(box);box.querySelector('[data-close]').onclick=function(){UPGPANEL=null;box.innerHTML='';$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')})}};
  $('tUpg').querySelectorAll('[data-retdays]').forEach(function(sel){sel.onchange=function(){var p=sel.dataset.retdays.split('|');sel.disabled=true;call('PUT','/api/t/upgrades/'+p[0]+'/'+CLS+'/retrieval',{q:p.slice(1).join('|'),days:+sel.value}).then(function(){sel.disabled=false;drawUpgPaper()}).catch(function(x){sel.disabled=false;alert(x.message)})}});
  $('tUpg').querySelectorAll('[data-ret]').forEach(function(b){b.onclick=function(){var p=b.dataset.ret.split('|');UPGPANEL={type:'ret',key:p[0],u:p[1]};$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')});b.parentNode.classList.add('lsel');showPanel();$('lp_'+p[0]).scrollIntoView({behavior:'smooth',block:'nearest'})}});
- bindSeg($('tUpg'));$('tUpg').querySelectorAll('.useg button').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.upgacts').querySelector('.ustxt');if(t)t.textContent=({off:'Students can’t see this upgrade',on:'Students can choose this upgrade',set:'Set: shown first to students as “Set by your teacher”'})[b.dataset.v]})});
+ bindSeg($('tUpg'));bindBulk($('tUpg'),drawUpgPaper);$('tUpg').querySelectorAll('.useg:not(.ubulk) button').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.upgacts').querySelector('.ustxt');if(t)t.textContent=({off:'Students can’t see this upgrade',on:'Every student can choose this upgrade (optional if they got full marks)',set:'Set: shown first to students who dropped marks; optional for the rest'})[b.dataset.v]})});
  $('tUpg').querySelectorAll('[data-pres]').forEach(function(b){b.onclick=function(){var u=findU(b.dataset.pres);presentOpen(u.content,u.content.title)}});
  $('tUpg').querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){var p=b.dataset.print.split('|'),u=findU(p[0]),a=$('tUpg').querySelector('[data-anskey="'+p[0]+'"]');
   if(p[1]==='shadow'&&!u.content.shadow){alert('No shadow questions have been written for this upgrade yet.');return}printUpgrade(u.content,e,u.q,p[1],a&&a.checked)}});
@@ -1441,7 +1457,7 @@ function renderUpg(){
  if(!L.some(function(e){return e.id===UPGSEL})){var w=L.slice().reverse().filter(function(e){return upgCount(e)})[0];UPGSEL=(w||L[L.length-1]).id}
  var e=L.filter(function(x){return x.id===UPGSEL})[0];
  var h='<h2 style="margin:4px 0 4px">Upgrade</h2><div class="small" style="margin-bottom:10px">Pick an exam, then a topic. Each upgrade is practice in sets of 3, then the exam question again.</div>';
- h+='<div class="upgpick">'+L.map(function(x){var n=upgCount(x),sc=examScore(x);return '<button data-ue="'+x.id+'" class="'+(x.id===UPGSEL?'on':'')+'"><span>'+esc(x.set?'Paper '+x.paper:x.name)+'</span><small>'+(x.set?esc(x.set.name)+'<br>':'')+sc.got+'/'+sc.max+' marks'+(n?' · <b>'+n+' to upgrade</b>':'')+'</small></button>'}).join('')+'</div>';
+ h+='<div class="upgpick">'+L.map(function(x){var n=upgCount(x),sc=examScore(x);return '<button data-ue="'+x.id+'" class="'+(x.id===UPGSEL?'on':'')+'"><span>'+esc(x.set?'Paper '+x.paper:x.name)+'</span><small>'+(x.set?esc(x.set.name)+'<br>':'')+sc.got+'/'+sc.max+' marks'+(n?' · <b>'+n+' to upgrade</b>':'')+(optCount(x)?' · '+optCount(x)+' optional':'')+'</small></button>'}).join('')+'</div>';
  var T=weakTopics(e),fix=e.fix||{};
  var rows=T.map(function(t){var qs=[];e.questions.forEach(function(q,k){if((q.topic||'Other')===t.topic&&+e.marks[k]<+q.max){var fo=fixOf(e,q.q);qs.push({q:q,k:k,f:fo&&fo.f,fq:fo&&fo.q})}});return{t:t,qs:qs,set:qs.some(function(x){return x.f&&x.f.set&&!x.f.fixed}),avail:qs.some(function(x){return x.f&&!x.f.fixed}),done:qs.length&&qs.every(function(x){return x.f&&x.f.fixed})}});
  rows.sort(function(a,b){return (b.set-a.set)||(b.avail-a.avail)||(a.t.pct-b.t.pct)});
@@ -1461,6 +1477,13 @@ function renderUpg(){
  has.forEach(function(r){h+=topicHtml(r)});
  if(rest.length)h+='<details class="upgrest"><summary>Other topics you dropped marks on ('+rest.length+') · no upgrade yet</summary>'+rest.map(topicHtml).join('')+'</details>';
  h+='</div>';
+ var OP=optUpgrades(e);
+ if(OP.length){h+='<div class="card optcard" style="padding:6px 14px"><div style="padding:8px 0"><strong>Optional upgrades</strong><div class="small">You got full marks on these questions. Well done! You can still practise them to keep them fresh.</div></div>';
+  OP.forEach(function(x){var qn=[x.q].concat(x.f.also||[]).sort().join(' + '),a;
+   if(x.f.fixed){var rl=retLabel(x.f);a='<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="fixedtag">✓ Done</span>'+(rl==='due'?'<button class="btn" style="padding:6px 14px" data-ret="'+e.id+'" data-fq="'+esc(x.q)+'">🔁 Retrieval</button>':rl?'<span class="small rettxt">'+(rl.indexOf('🔁')===0?rl:'🔁 Retrieval '+rl)+'</span>':'')+'</span>'}
+   else a='<button class="btn ghost" style="padding:6px 14px" data-fix="'+e.id+'" data-fq="'+esc(x.q)+'">'+(x.f.started?'Carry on':'Practise')+'</button>';
+   h+='<div class="upgq"><span class="upgqn">Question '+esc(qn)+' · '+esc(x.f.title)+'</span>'+a+'</div>'});
+  h+='</div>'}
  $('sUpg').innerHTML=h;
  $('sUpg').querySelectorAll('[data-ue]').forEach(function(b){b.onclick=function(){UPGSEL=+b.dataset.ue;renderUpg()}});
  $('sUpg').querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(){openFix(+b.dataset.fix,b.dataset.fq)}});
