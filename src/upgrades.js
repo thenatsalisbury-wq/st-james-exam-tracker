@@ -114,6 +114,16 @@ import g3q29a from '../fixups/exam3-q29a-complete-tree.json';
 import g3q12 from '../fixups/exam3-q12-primes.json';
 import g1q13 from '../fixups/exam1-q13-fractions-of-amounts.json';
 import g1q12a from '../fixups/exam1-q12a-speed-time.json';
+import k3q8 from '../fixups/exam3-q8-lengths-claim.json';
+import k3q6 from '../fixups/exam3-q6-bar-charts.json';
+import k2q27a from '../fixups/exam2-q27a-turning-points.json';
+import k3q5 from '../fixups/exam3-q5-ordering-decimals.json';
+import k3q17a from '../fixups/exam3-q17a-expand-factorise.json';
+import k1q4 from '../fixups/exam1-q4-square-cube.json';
+import k2q5 from '../fixups/exam2-q5-square-cube.json';
+import k1q11a from '../fixups/exam1-q11a-ratio-cost.json';
+import k3q13b from '../fixups/exam3-q13b-expressions-equations.json';
+import k2q14b from '../fixups/exam2-q14b-percentages.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -268,6 +278,17 @@ export const UPGRADES = [
   { exam_id: 3, q: '12', content: g3q12 },
   { exam_id: 1, q: '13', content: g1q13 },
   { exam_id: 1, q: '12a', content: g1q12a },   // with 12b
+  // Foundation quick upgrades (2 sets), batch 3
+  { exam_id: 3, q: '8', content: k3q8 },
+  { exam_id: 3, q: '6', content: k3q6 },
+  { exam_id: 2, q: '27a', content: k2q27a },
+  { exam_id: 3, q: '5', content: k3q5 },
+  { exam_id: 3, q: '17a', content: k3q17a },   // with 17b
+  { exam_id: 1, q: '4', content: k1q4 },   // same practice as 2F Q5
+  { exam_id: 2, q: '5', content: k2q5 },   // same practice as 1F Q4
+  { exam_id: 1, q: '11a', content: k1q11a },   // with 11b
+  { exam_id: 3, q: '13b', content: k3q13b },   // with 13c
+  { exam_id: 2, q: '14b', content: k2q14b },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
