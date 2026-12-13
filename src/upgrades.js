@@ -57,6 +57,8 @@ import p3q24 from '../fixups/exam3-q24-grouped-mean.json';
 import p2q24 from '../fixups/exam2-q24-compound-interest.json';
 import p3q22a from '../fixups/exam3-q22a-number-line-inequalities.json';
 import p1q22a from '../fixups/exam1-q22a-nth-term.json';
+import p2q19a from '../fixups/exam2-q19a-lcm-hcf.json';
+import p3q21a from '../fixups/exam3-q21a-calculator-sf.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -142,6 +144,10 @@ export const UPGRADES = [
   { exam_id: 6, q: '2a', content: reuse(p3q22a, { also: ['2b'] }) },   // 3F Q22a + 22b
   { exam_id: 1, q: '22a', content: p1q22a },                            // with 22b
   { exam_id: 4, q: '4a', content: reuse(p1q22a, { also: ['4b'] }) },   // 1F Q22a + 22b
+  { exam_id: 2, q: '19a', content: p2q19a },                            // with 19b
+  { exam_id: 5, q: '1a', content: reuse(p2q19a, { also: ['1b'] }) },   // 2F Q19a + 19b
+  { exam_id: 3, q: '21a', content: p3q21a },                            // with 21b
+  { exam_id: 6, q: '1a', content: reuse(p3q21a, { also: ['1b'] }) },   // 3F Q21a + 21b
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
