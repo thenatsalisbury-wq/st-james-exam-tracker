@@ -105,6 +105,15 @@ import f1q7 from '../fixups/exam1-q7-make-equal.json';
 import f2q16 from '../fixups/exam2-q16-nth-term-substitution.json';
 import f3q7a from '../fixups/exam3-q7a-dot-patterns.json';
 import f1q9a from '../fixups/exam1-q9a-converting-units.json';
+import g2q8a from '../fixups/exam2-q8a-pictograms.json';
+import g1q14a from '../fixups/exam1-q14a-factorise-substitute.json';
+import g1q10a from '../fixups/exam1-q10a-averages.json';
+import g2q11a from '../fixups/exam2-q11a-angles-3d.json';
+import g3q9a from '../fixups/exam3-q9a-negative-numbers.json';
+import g3q29a from '../fixups/exam3-q29a-complete-tree.json';
+import g3q12 from '../fixups/exam3-q12-primes.json';
+import g1q13 from '../fixups/exam1-q13-fractions-of-amounts.json';
+import g1q12a from '../fixups/exam1-q12a-speed-time.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -249,6 +258,16 @@ export const UPGRADES = [
   { exam_id: 2, q: '16', content: f2q16 },
   { exam_id: 3, q: '7a', content: f3q7a },   // with 7b
   { exam_id: 1, q: '9a', content: f1q9a },   // with 9b
+  // Foundation quick upgrades (2 sets), batch 2
+  { exam_id: 2, q: '8a', content: g2q8a },   // with 8b, 8c
+  { exam_id: 1, q: '14a', content: g1q14a },   // with 14b
+  { exam_id: 1, q: '10a', content: g1q10a },   // with 10b, 10c
+  { exam_id: 2, q: '11a', content: g2q11a },   // with 11bi, 11bii
+  { exam_id: 3, q: '9a', content: g3q9a },   // with 9b, 9c
+  { exam_id: 3, q: '29a', content: g3q29a },
+  { exam_id: 3, q: '12', content: g3q12 },
+  { exam_id: 1, q: '13', content: g1q13 },
+  { exam_id: 1, q: '12a', content: g1q12a },   // with 12b
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
