@@ -414,7 +414,7 @@ function doLogin(e){e.preventDefault();var u=$('lUser').value.trim().toLowerCase
  $('bLogin').disabled=true;$('bLogin').textContent='Logging in…';
  API.login(u,p).then(function(user){$('bLogin').disabled=false;$('bLogin').textContent='Log in';
   if(!user){$('lErr').textContent='Username or password not recognised';$('lPass').value='';return}
-  startSession(user).then(unmountLogin)}).catch(function(){$('bLogin').disabled=false;$('bLogin').textContent='Log in';$('lErr').textContent='Could not reach the server. Check your internet connection.'});
+  startSession(user).then(unmountLogin)}).catch(function(x){$('bLogin').disabled=false;$('bLogin').textContent='Log in';$('lErr').textContent=x&&x.status===429?x.message:'Could not reach the server. Check your internet connection.'});
 }
 function examScore(e){var got=0,max=0;e.questions.forEach(function(q,k){max+=+q.max||0;got+=+e.marks[k]||0});return{got:got,max:max,pct:max?Math.round(100*got/max):0}}
 function gradeFor(e,got){var g=Object.keys(e.boundaries||{}).filter(function(k){return e.boundaries[k]!==''&&e.boundaries[k]!==null&&!isNaN(+e.boundaries[k])}).sort(function(a,b){return b-a});if(!g.length)return null;for(var i=0;i<g.length;i++)if(got>=+e.boundaries[g[i]])return g[i];return 'U'}

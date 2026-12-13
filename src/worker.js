@@ -12,6 +12,7 @@ const randHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 function randInt(n) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
 function makePw() { return WORDS[randInt(WORDS.length)] + (10 + randInt(90)); }
 
+const LOCK_MS = 15 * 60000, MAX_USER = 10;   // login attempt limit
 async function hashPw(pw, saltHex) {
   const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
   const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
@@ -101,9 +102,21 @@ async function api(req, env, url) {
   if (p === '/api/login' && m === 'POST') {
     const b = await body(req);
     const u = String(b.username || '').trim().toLowerCase(), pw = String(b.password || '');
+    const now = Date.now(), keys = ['u:' + u];   // per username only: a whole school shares one network address
+    const locks = (await DB.prepare('SELECT k, locked_until FROM login_fails WHERE k = ?').bind(...keys).all()).results.filter(r => r.locked_until > now);
+    if (locks.length) { const mins = Math.max(1, Math.ceil((Math.max(...locks.map(r => r.locked_until)) - now) / 60000)); return err(`Too many wrong passwords. Try again in ${mins} minute${mins === 1 ? '' : 's'}, or ask your teacher to reset your password.`, 429); }
     const row = await DB.prepare('SELECT * FROM users WHERE username = ?').bind(u).first();
     const h = await hashPw(pw, row ? row.salt : '00'.repeat(16));
-    if (!row || !safeEq(h, row.pw_hash)) return err('Username or password not recognised', 401);
+    if (!row || !safeEq(h, row.pw_hash)) {
+      // count the wrong try against the username; lock it after too many in 15 minutes
+      await DB.batch(keys.map((k, i) => DB.prepare(`INSERT INTO login_fails (k, n, first_at, locked_until) VALUES (?, 1, ?, 0) ON CONFLICT(k) DO UPDATE SET
+        n = CASE WHEN ? - first_at > ${LOCK_MS} THEN 1 ELSE n + 1 END,
+        first_at = CASE WHEN ? - first_at > ${LOCK_MS} THEN ? ELSE first_at END,
+        locked_until = CASE WHEN ? - first_at <= ${LOCK_MS} AND n + 1 >= ? THEN ? + ${LOCK_MS} ELSE locked_until END`).bind(k, now, now, now, now, now, MAX_USER, now)));
+      if (Math.random() < 0.02) await DB.prepare('DELETE FROM login_fails WHERE first_at < ? AND locked_until < ?').bind(now - 864e5, now).run();
+      return err('Username or password not recognised', 401);
+    }
+    await DB.prepare('DELETE FROM login_fails WHERE k = ?').bind('u:' + u).run();
     const token = randHex(32);
     await DB.batch([
       DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),
@@ -271,7 +284,7 @@ async function api(req, env, url) {
   if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)\/password$/)) && m === 'POST') {
     const u = mm[1], row = await DB.prepare("SELECT 1 FROM users WHERE username = ? AND role = 'student'").bind(u).first(); if (!row) return err('No such student', 404);
     const pw = makePw(), salt = randHex(16);
-    await DB.batch([DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u)]);
+    await DB.batch([DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u), DB.prepare('DELETE FROM login_fails WHERE k = ?').bind('u:' + u)]);
     return json({ password: pw });
   }
   if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)\/class$/)) && m === 'PUT') {
@@ -464,8 +477,13 @@ async function api(req, env, url) {
   return err('Not found', 404);
 }
 
+const SEC = { 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'content-security-policy': "frame-ancestors 'none'", 'referrer-policy': 'same-origin', 'strict-transport-security': 'max-age=31536000', 'permissions-policy': 'camera=(self), microphone=(), geolocation=(), payment=()' };
+function secure(r) { const o = new Response(r.body, r); for (const [k, v] of Object.entries(SEC)) if (!o.headers.has(k)) o.headers.set(k, v); return o; }
 export default {
-  async fetch(req, env) {
+  async fetch(req, env) { return secure(await route(req, env)); }
+};
+async function route(req, env) {
+  {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/papers/')) return new Response('Not found', { status: 404 });
     if (url.pathname.startsWith('/api/')) {
@@ -473,4 +491,4 @@ export default {
     }
     return env.ASSETS.fetch(req);
   }
-};
+}
