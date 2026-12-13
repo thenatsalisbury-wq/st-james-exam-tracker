@@ -20,8 +20,14 @@ function wk(r){
   return `$x=${r.long(1).slice(2)}$<br>`+(r.lo>1?`$${r.long(r.lo)}$<br>`:'')+`$${r.long(r.hi)}$<br>`+
     `$${r.mult(r.hi)}-${r.mult(r.lo)}=${r.top}$ <span style="color:#666">(the repeating parts cancel)</span><br>$${r.bot}x=${r.top}$<br>`+
     `$x=${g>1?`\\frac{${r.top}}{${r.bot}}`+simp:`\\mathbf{\\frac{${r.top}}{${r.bot}}}`}$`}
-function stepQ(set,pos,r){
-  const q=`Let $x=${r.tex}$<br>(a) Work out $${r.mult(r.hi)}-${r.mult(r.lo)}$<br>(b) Write $${r.tex}$ as a fraction in its simplest form.`;
+function stepQ(set,pos,r,given){
+  // given: part (a) shows both long decimals and asks for the exact value of e.g. 9x (sets 1-3)
+  const bx=(r.bot===1?'':r.bot)+'x',lowL=r.lo>1?r.long(r.lo):'x='+r.long(1).slice(2),highL=r.long(r.hi);
+  const q=given?`Given that $${lowL}$ and $${highL}$<br>(a) Work out the exact value of $${bx}$<br>(b) Write $${r.tex}$ as a fraction in its simplest form.`
+    :`Let $x=${r.tex}$<br>(a) Work out $${r.mult(r.hi)}-${r.mult(r.lo)}$<br>(b) Write $${r.tex}$ as a fraction in its simplest form.`;
+  if(given){const ms=[['M','M1',`for $${r.mult(r.hi)}-${r.mult(r.lo)}$`,`e.g. $${highL.split('=')[1]}-${lowL.split('=')[1]}$`],['A','A1',`$${bx}=${r.top}$`,''],['A','A1',`$${ftx(r.top,r.bot)}$`,`oe, e.g. $\\frac{${r.top}}{${r.bot}}$`]];
+    const w=`$${r.mult(r.hi)}-${r.mult(r.lo)}=${bx}$ <span style="color:#666">(${r.mult(r.hi)} take away ${r.mult(r.lo)})</span><br>$${highL.split('=')[1]}-${lowL.split('=')[1]}=${r.top}$ <span style="color:#666">(the repeating parts cancel)</span><br>So $${bx}=${r.top}$<br>$x=${gcd(r.top,r.bot)>1?`\\frac{${r.top}}{${r.bot}}=\\mathbf{${ftx(r.top,r.bot)}}`:`\\mathbf{\\frac{${r.top}}{${r.bot}}}`}$`;
+    return Q(set,pos,q,[num(`(a) $${bx}$ =`,r.top),frac('(b) $x$ =',r.top,r.bot)],ms,3,w)}
   const ms=[['M','M1',`for $${r.long(r.hi)}$${r.lo>1?` and $${r.long(r.lo)}$`:''}`,'or the recurring decimals written with dots'],['M','M1',`for $${r.mult(r.hi)}-${r.mult(r.lo)}=${r.top}$`,`so $${r.bot}x=${r.top}$`],['A','A1',`$${ftx(r.top,r.bot)}$`,`oe, e.g. $\\frac{${r.top}}{${r.bot}}$`]];
   return Q(set,pos,q,[num(`(a) $${r.mult(r.hi)}-${r.mult(r.lo)}$ =`,r.top),frac('(b) $x$ =',r.top,r.bot)],ms,3,wk(r));
 }
@@ -31,7 +37,7 @@ function examQ(set,pos,r){
   return Q(set,pos,q,[frac('',r.top,r.bot)],ms,3,wk(r));
 }
 function build(D){const qs=[];
-  [S1,S2,S3,S4].forEach((S,si)=>D[si].forEach(([pre,rep],k)=>qs.push(stepQ(S,k+1,R(pre,rep)))));
+  [S1,S2,S3,S4].forEach((S,si)=>D[si].forEach(([pre,rep],k)=>qs.push(stepQ(S,k+1,R(pre,rep),si<3))));
   D[4].forEach(([pre,rep],k)=>qs.push(examQ(S5,k+1,R(pre,rep))));
   qs.forEach((q,i)=>q.num=String(i+1));return qs}
 const qs=build([[['','7'],['','2'],['','5']],[['','27'],['','15'],['','72']],[['1','6'],['8','3'],['2','7']],[['2','45'],['1','36'],['7','18']],[['5','18'],['0','36'],['3','8']]]);
