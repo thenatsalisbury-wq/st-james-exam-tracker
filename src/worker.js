@@ -109,21 +109,57 @@ async function api(req, env, url) {
       DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),
       DB.prepare('INSERT INTO sessions (token, username, expires_at) VALUES (?, ?, ?)').bind(token, u, Date.now() + SESSION_DAYS * 864e5)
     ]);
-    return json({ username: u, role: row.role }, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
+    const role = row.role === 'student' && !row.class_id && await DB.prepare('SELECT 1 FROM reviewers WHERE username = ?').bind(u).first() ? 'reviewer' : row.role;
+    return json({ username: u, role }, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
   }
   if (p === '/api/logout' && m === 'POST') {
     const t = cookie(req, COOKIE); if (t) await DB.prepare('DELETE FROM sessions WHERE token = ?').bind(t).run();
     return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
   }
 
+  let sm, sm0;
   const me = await currentUser(req, env);
   if (!me) return err('Not logged in', 401);
-  const teacher = me.role === 'teacher';
+  if (me.role === 'student' && !me.class_id && await DB.prepare('SELECT 1 FROM reviewers WHERE username = ?').bind(me.username).first()) me.role = 'reviewer';
+  const teacher = me.role === 'teacher', reviewer = me.role === 'reviewer', staff = teacher || reviewer;
   if (p === '/api/me') {
     let cls = '';
     if (me.class_id) { const c = await DB.prepare('SELECT name FROM classes WHERE id = ?').bind(me.class_id).first(); cls = c ? c.name : ''; }
     return json({ username: me.username, role: me.role, cls });
   }
+
+  // ---- reviewing upgrades and flagging questions (teacher + reviewers) ----
+  const PLACE = /^(q:\d{1,2}|s:\d{1,2}|exam|sexam|all)$/;
+  if (staff && p === '/api/review' && m === 'GET') {
+    await syncUpgrades(DB);
+    const ups = (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, e.name FROM fixups f JOIN exams e ON e.id = f.exam_id WHERE f.content IS NOT NULL ORDER BY f.exam_id').all()).results;
+    const fl = (await DB.prepare("SELECT exam_id, q, COUNT(*) n FROM flags WHERE status = 'open' GROUP BY exam_id, q").all()).results;
+    const open = {}; fl.forEach(r => { open[r.exam_id + '|' + r.q] = r.n; });
+    const out = [];
+    ups.forEach(u => { let c; try { c = JSON.parse(u.content); } catch (e) { return; } if (!c || !c.qs) return;
+      let ex = out.find(x => x.id === u.exam_id); if (!ex) { ex = { id: u.exam_id, name: u.name, ups: [] }; out.push(ex); }
+      ex.ups.push({ q: u.q, title: u.title, also: c.also || [], sets: (c.sets || []).length, open: open[u.exam_id + '|' + u.q] || 0 }); });
+    out.forEach(ex => ex.ups.sort((a, b) => parseFloat(a.q) - parseFloat(b.q) || a.q.localeCompare(b.q)));
+    return json(out);
+  }
+  if (staff && (sm0 = p.match(/^\/api\/review\/(\d+)$/)) && m === 'GET') {
+    const id = +sm0[1], q = url.searchParams.get('q') || '';
+    const f = await DB.prepare('SELECT title, content FROM fixups WHERE exam_id = ? AND q = ?').bind(id, q).first();
+    const e = await DB.prepare('SELECT id, name, tier, questions, meta FROM exams WHERE id = ?').bind(id).first();
+    if (!f || !e) return err('Not found', 404);
+    const flags = (await DB.prepare('SELECT id, place, text, by_user, status, note, created_at, resolved_at FROM flags WHERE exam_id = ? AND q = ? ORDER BY id').bind(id, q).all()).results;
+    return json({ title: f.title, content: JSON.parse(f.content), exam: { id: e.id, name: e.name, tier: e.tier, questions: JSON.parse(e.questions) }, flags });
+  }
+  if (staff && p === '/api/flags' && m === 'POST') {
+    const b = await body(req), id = +b.exam, q = String(b.q || ''), place = String(b.place || 'all'), text = String(b.text || '').trim();
+    if (!PLACE.test(place)) return err('Unknown question');
+    if (text.length < 5) return err('Write what the problem is, or what it should say');
+    if (text.length > 2000) return err('Keep it under 2000 characters');
+    if (!(await DB.prepare('SELECT 1 FROM fixups WHERE exam_id = ? AND q = ?').bind(id, q).first())) return err('No such upgrade', 404);
+    const r = await DB.prepare('INSERT INTO flags (exam_id, q, place, text, by_user) VALUES (?, ?, ?, ?, ?)').bind(id, q, place, text, me.username).run();
+    return json({ ok: true, id: r.meta && r.meta.last_row_id });
+  }
+  if (reviewer && !(/^\/api\/exams\/\d+\/(images|img)$/.test(p) || /^\/api\/fix\/\d+$/.test(p) || p === '/api/password')) return err('Reviewer logins can only review upgrades', 403);
 
   // ---- students (and the teacher's "View as student") ----
   if (p === '/api/exams' && m === 'GET') {
@@ -136,7 +172,6 @@ async function api(req, env, url) {
     }
     return json(await studentExams(DB, me.username, me.class_id));
   }
-  let sm;
   if ((sm = p.match(/^\/api\/exams\/(\d+)\/mymarks$/)) && m === 'PUT') {
     if (teacher) return err('Teachers enter marks from Exam Results', 403);
     const id = +sm[1], e = await DB.prepare('SELECT questions FROM exams WHERE id = ?').bind(id).first();
@@ -151,7 +186,7 @@ async function api(req, env, url) {
   if ((sm = p.match(/^\/api\/exams\/(\d+)\/(images|img)$/)) && m === 'GET') {
     // Students see question pictures only for exams they have results for, or that are open for them to enter marks.
     const id = +sm[1];
-    if (!teacher && !(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())
+    if (!staff && !(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())
       && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND self_entry = 1').bind(id, me.class_id || -1).first())) return err('Not found', 404);
     if (sm[2] === 'images') return json(await imageList(DB, env, url, id));
     return imageFor(DB, env, url, id, url.searchParams.get('q') || '');
@@ -161,6 +196,7 @@ async function api(req, env, url) {
     const id = +sm[1], q = url.searchParams.get('q') || '';
     let who = me.username;
     if (teacher) who = String(url.searchParams.get('as') || '').toLowerCase();
+    else if (reviewer) who = '';   // reviewers try upgrades as a blank student: nothing is saved
     else {
       if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())) return err('Not found', 404);
       if (!(await DB.prepare('SELECT 1 FROM exam_classes ec JOIN upgrade_classes uc ON uc.exam_id = ec.exam_id AND uc.class_id = ec.class_id AND uc.q = ? AND uc.state IN (\'set\', \'on\') WHERE ec.exam_id = ? AND ec.class_id = ? AND ec.upgrades = 1').bind(q, id, me.class_id || -1).first())
@@ -171,11 +207,11 @@ async function api(req, env, url) {
     if (m === 'GET') {
       const pr = await DB.prepare('SELECT data, fixed FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ?').bind(who, id, q).first();
       const content = JSON.parse(f.content); content.retrieval = retrievalQs(content);
-      if (!teacher) delete content.shadow;   // the shadow set is for the teacher's board only
+      if (!staff) delete content.shadow;   // the shadow set is for the teacher's board only
       return json({ title: f.title, content, progress: pr ? JSON.parse(pr.data) : null, fixed: pr ? pr.fixed === 1 : false });
     }
     if (m === 'PUT') {
-      if (teacher) return json({ ok: true, preview: true });
+      if (staff) return json({ ok: true, preview: true });
       const b = await body(req), data = JSON.stringify(b.data || {});
       if (data.length > 60000) return err('Progress too large');
       await DB.prepare("INSERT INTO fix_progress (username, exam_id, q, data, fixed, updated_at, fixed_at) VALUES (?, ?, ?, ?, ?, datetime('now'), CASE WHEN ? = 1 THEN datetime('now') END) ON CONFLICT(username, exam_id, q) DO UPDATE SET data = excluded.data, fixed = MAX(fix_progress.fixed, excluded.fixed), updated_at = excluded.updated_at, fixed_at = COALESCE(fix_progress.fixed_at, excluded.fixed_at)").bind(me.username, id, q, data, b.fixed ? 1 : 0, b.fixed ? 1 : 0).run();
@@ -222,7 +258,7 @@ async function api(req, env, url) {
   if (p === '/api/t/students' && m === 'GET') {
     const c = clsId(url.searchParams.get('cls'));
     const rows = c ? (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' AND class_id = ? ORDER BY username").bind(c).all()).results
-      : (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' ORDER BY username").all()).results;
+      : (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' AND username NOT IN (SELECT username FROM reviewers) ORDER BY username").all()).results;
     return json(rows);
   }
   if (p === '/api/t/students' && m === 'POST') {
@@ -314,9 +350,51 @@ async function api(req, env, url) {
   }
   if ((mm = p.match(/^\/api\/t\/upgrades\/(\d+)\/(\d+)\/reset$/)) && m === 'POST') {
     // send every student in the class back to the start of one upgrade (clears their answers, upgraded tick and retrieval)
-    const q = String((await body(req)).q || '');
-    const r = await DB.prepare('DELETE FROM fix_progress WHERE exam_id = ? AND q = ? AND username IN (SELECT username FROM users WHERE class_id = ?)').bind(+mm[1], q, +mm[2]).run();
+    // optional users: [...] resets just those students (only ones in this class are touched)
+    const b = await body(req), q = String(b.q || '');
+    const users = Array.isArray(b.users) ? b.users.map(String).filter(Boolean).slice(0, 500) : null;
+    if (users && !users.length) return err('Choose at least one student');
+    const r = users
+      ? await DB.prepare('DELETE FROM fix_progress WHERE exam_id = ? AND q = ? AND username IN (SELECT username FROM users WHERE class_id = ? AND username IN (' + users.map(() => '?').join(',') + '))').bind(+mm[1], q, +mm[2], ...users).run()
+      : await DB.prepare('DELETE FROM fix_progress WHERE exam_id = ? AND q = ? AND username IN (SELECT username FROM users WHERE class_id = ?)').bind(+mm[1], q, +mm[2]).run();
     return json({ ok: true, cleared: (r.meta && r.meta.changes) || 0 });
+  }
+  // ---- QA flags and reviewer logins ----
+  if (p === '/api/t/flags' && m === 'GET') {
+    return json((await DB.prepare('SELECT fl.id, fl.exam_id, fl.q, fl.place, fl.text, fl.by_user, fl.status, fl.note, fl.created_at, fl.resolved_at, e.name exam_name, f.title FROM flags fl LEFT JOIN exams e ON e.id = fl.exam_id LEFT JOIN fixups f ON f.exam_id = fl.exam_id AND f.q = fl.q ORDER BY fl.id DESC LIMIT 1000').all()).results);
+  }
+  if ((mm = p.match(/^\/api\/t\/flags\/(\d+)$/)) && m === 'PUT') {
+    const b = await body(req), st = String(b.status || ''), note = String(b.note || '').slice(0, 1000);
+    if (!['open', 'fixed', 'nochange'].includes(st)) return err('Unknown status');
+    await DB.prepare("UPDATE flags SET status = ?, note = ?, resolved_at = CASE WHEN ? = 'open' THEN NULL ELSE datetime('now') END WHERE id = ?").bind(st, note, st, +mm[1]).run();
+    return json({ ok: true });
+  }
+  if ((mm = p.match(/^\/api\/t\/flags\/(\d+)$/)) && m === 'DELETE') {
+    await DB.prepare('DELETE FROM flags WHERE id = ?').bind(+mm[1]).run();
+    return json({ ok: true });
+  }
+  if (p === '/api/t/reviewers' && m === 'GET') {
+    return json((await DB.prepare("SELECT r.username, r.created_at, (SELECT COUNT(*) FROM flags f WHERE f.by_user = r.username) flags FROM reviewers r ORDER BY r.username").all()).results);
+  }
+  if (p === '/api/t/reviewers' && m === 'POST') {
+    const u = String((await body(req)).name || '').trim().toLowerCase();
+    if (!/^[a-z][a-z0-9._-]{1,29}$/.test(u)) return err('Use 2 to 30 letters or numbers, starting with a letter (e.g. jsmith)');
+    if (await DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(u).first()) return err('That username is already taken');
+    const pw = makePw(), salt = randHex(16);
+    await DB.batch([DB.prepare("INSERT INTO users (username, pw_hash, salt, role, class_id) VALUES (?, ?, ?, 'student', NULL)").bind(u, await hashPw(pw, salt), salt), DB.prepare('INSERT INTO reviewers (username) VALUES (?)').bind(u)]);
+    return json({ username: u, password: pw });
+  }
+  if ((mm = p.match(/^\/api\/t\/reviewers\/([^/]+)\/password$/)) && m === 'POST') {
+    const u = decodeURIComponent(mm[1]); if (!(await DB.prepare('SELECT 1 FROM reviewers WHERE username = ?').bind(u).first())) return err('No such reviewer', 404);
+    const pw = makePw(), salt = randHex(16);
+    await DB.batch([DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u)]);
+    return json({ username: u, password: pw });
+  }
+  if ((mm = p.match(/^\/api\/t\/reviewers\/([^/]+)$/)) && m === 'DELETE') {
+    // their flags stay (with their name on them); the login goes
+    const u = decodeURIComponent(mm[1]); if (!(await DB.prepare('SELECT 1 FROM reviewers WHERE username = ?').bind(u).first())) return err('No such reviewer', 404);
+    await DB.batch([DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u), DB.prepare('DELETE FROM reviewers WHERE username = ?').bind(u), DB.prepare("DELETE FROM users WHERE username = ? AND role = 'student' AND class_id IS NULL").bind(u)]);
+    return json({ ok: true });
   }
   if ((mm = p.match(/^\/api\/t\/upgrades-bulk\/(\d+)$/)) && m === 'PUT') {
     // every upgrade at once for one class (or every upgrade on one paper): off / on (available) / set
@@ -360,7 +438,7 @@ async function api(req, env, url) {
   if ((mm = p.match(/^\/api\/t\/exams\/(\d+)\/results$/)) && m === 'PUT') {
     // Replaces the results of the students in the given class (plus anyone in the rows); other classes are left alone.
     const id = +mm[1], b = await body(req), rows = Array.isArray(b.rows) ? b.rows : [], c = clsId(b.cls);
-    const known = new Set((await DB.prepare("SELECT username FROM users WHERE role = 'student'").all()).results.map(r => r.username));
+    const known = new Set((await DB.prepare("SELECT username FROM users WHERE role = 'student' AND username NOT IN (SELECT username FROM reviewers)").all()).results.map(r => r.username));
     const bad = rows.filter(r => !known.has(String(r.username || '').toLowerCase())).map(r => r.username);
     if (bad.length) return err('Unknown usernames: ' + bad.join(', '));
     const scope = new Set(rows.map(r => String(r.username).toLowerCase()));
