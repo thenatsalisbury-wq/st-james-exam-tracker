@@ -13,7 +13,7 @@ function plot(g,items){const W=g.W||300,H=g.H||240,L=46,T=14,B=34,R=22,sx=W/(g.x
  for(let x=g.xmin;x<=g.xmax+1e-9;x+=g.xstep){const v=+x.toFixed(4);if(v===0&&ay!==L)continue;s+=`<text x="${X(x)}" y="${ax+15}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${v<0?'−'+(-v):v}</text>`}
  for(let y=g.ymin;y<=g.ymax+1e-9;y+=g.ystep){const v=+y.toFixed(4);if(v===0&&ax!==T+H)continue;s+=`<text x="${ay-5}" y="${Y(y)+4}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">${v<0?'−'+(-v):v}</text>`}
  if(ay!==L&&ax!==T+H)s+=`<text x="${ay-5}" y="${ax+15}" text-anchor="end" font-style="italic">O</text>`;
- s+=`<text x="${L+W+14}" y="${ax-7}" font-style="italic">${g.xlab||'x'}</text><text x="${ay+7}" y="${T-2}" font-style="italic">${g.ylab||'y'}</text>`;
+ s+=`<text x="${L+W+14}" y="${ax-7}" font-style="italic">${g.xlab??'x'}</text><text x="${ay+7}" y="${T-2}" font-style="italic">${g.ylab??'y'}</text>`;
  if(g.xtitle)s+=`<text x="${L+W/2}" y="${T+H+30}" text-anchor="middle" font-size="13">${g.xtitle}</text>`;
  if(g.ytitle)s+=`<text transform="translate(12 ${T+H/2}) rotate(-90)" text-anchor="middle" font-size="13">${g.ytitle}</text>`;
  s+=`<g clip-path="url(#c${g.id||0})">`;

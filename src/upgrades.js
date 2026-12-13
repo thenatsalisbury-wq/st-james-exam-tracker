@@ -69,6 +69,12 @@ import h2q15a from '../fixups/exam5-q15a-tangent-gradients.json';
 import h3q13 from '../fixups/exam6-q13-quadratics-graphically.json';
 import p1q27 from '../fixups/exam1-q27-exact-trig.json';
 import h1q9a from '../fixups/exam4-q9a-exact-trig.json';
+import h3q17 from '../fixups/exam6-q17-bounds-calculations.json';
+import h2q14 from '../fixups/exam5-q14-quadratic-formula.json';
+import h3q10a from '../fixups/exam6-q10a-cumulative-frequency.json';
+import h2q9a from '../fixups/exam5-q9a-box-plots.json';
+import h2q17 from '../fixups/exam5-q17-graph-transformations.json';
+import h3q21 from '../fixups/exam6-q21-combined-transformations.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -173,6 +179,13 @@ export const UPGRADES = [
   { exam_id: 6, q: '13', content: h3q13 },
   { exam_id: 1, q: '27', content: p1q27 },                              // quick upgrade (2 sets); same practice as 1H Q9a
   { exam_id: 4, q: '9a', content: h1q9a },                              // quick upgrade (2 sets); same practice as 1F Q27
+  // batch 2
+  { exam_id: 6, q: '17', content: h3q17 },
+  { exam_id: 5, q: '14', content: h2q14 },
+  { exam_id: 6, q: '10a', content: h3q10a },                            // with 10b and 10c
+  { exam_id: 5, q: '9a', content: h2q9a },                              // with 9b
+  { exam_id: 5, q: '17', content: h2q17 },                              // quick upgrade (2 sets)
+  { exam_id: 6, q: '21', content: h3q21 },                              // quick upgrade (2 sets)
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
