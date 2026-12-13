@@ -61,6 +61,8 @@ import p2q19a from '../fixups/exam2-q19a-lcm-hcf.json';
 import p3q21a from '../fixups/exam3-q21a-calculator-sf.json';
 import p2q20a from '../fixups/exam2-q20a-brackets-equations.json';
 import p1q20a from '../fixups/exam1-q20a-scatter-graphs.json';
+import p2q23a from '../fixups/exam2-q23a-standard-form-small.json';
+import p1q21a from '../fixups/exam1-q21a-probability-tables.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -154,6 +156,10 @@ export const UPGRADES = [
   { exam_id: 5, q: '2a', content: reuse(p2q20a, { also: ['2b'] }) },   // 2F Q20a + 20b
   { exam_id: 1, q: '20a', content: p1q20a },                            // with 20b
   { exam_id: 4, q: '2a', content: reuse(p1q20a, { also: ['2b'] }) },   // 1F Q20a + 20b
+  { exam_id: 2, q: '23a', content: p2q23a },
+  { exam_id: 5, q: '5a', content: reuse(p2q23a) },                     // 2F Q23a
+  { exam_id: 1, q: '21a', content: p1q21a },                            // with 21b and 21c
+  { exam_id: 4, q: '3a', content: reuse(p1q21a, { also: ['3b', '3c'] }) },  // 1F Q21a + 21b + 21c
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
