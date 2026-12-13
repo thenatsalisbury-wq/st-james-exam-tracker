@@ -94,6 +94,17 @@ import h1q11b from '../fixups/exam4-q11b-fraction-mistake.json';
 import h1q16 from '../fixups/exam4-q16-triple-brackets.json';
 import h3q9a from '../fixups/exam6-q9a-cancelling-fractions.json';
 import h3q9b from '../fixups/exam6-q9b-change-subject.json';
+import f3q16 from '../fixups/exam3-q16-direct-proportion.json';
+import f1q15 from '../fixups/exam1-q15-direct-proportion.json';
+import f1q17 from '../fixups/exam1-q17-direct-proportion.json';
+import f2q17 from '../fixups/exam2-q17-direct-proportion.json';
+import f1q8a from '../fixups/exam1-q8a-coordinates.json';
+import f2q12c from '../fixups/exam2-q12c-halfway-fractions.json';
+import f1q18 from '../fixups/exam1-q18-straight-line-graph.json';
+import f1q7 from '../fixups/exam1-q7-make-equal.json';
+import f2q16 from '../fixups/exam2-q16-nth-term-substitution.json';
+import f3q7a from '../fixups/exam3-q7a-dot-patterns.json';
+import f1q9a from '../fixups/exam1-q9a-converting-units.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -226,6 +237,18 @@ export const UPGRADES = [
   { exam_id: 4, q: '16', content: h1q16 },
   { exam_id: 6, q: '9a', content: h3q9a },   // quick upgrade (2 sets)
   { exam_id: 6, q: '9b', content: h3q9b },
+  // Foundation quick upgrades (2 sets), batch 1
+  { exam_id: 3, q: '16', content: f3q16 },   // direct proportion (shared practice with 1F Q15, 1F Q17, 2F Q17)
+  { exam_id: 1, q: '15', content: f1q15 },   // direct proportion
+  { exam_id: 1, q: '17', content: f1q17 },   // direct proportion
+  { exam_id: 2, q: '17', content: f2q17 },   // direct proportion
+  { exam_id: 1, q: '8a', content: f1q8a },   // with 8b, 8c, 8d
+  { exam_id: 2, q: '12c', content: f2q12c },
+  { exam_id: 1, q: '18', content: f1q18 },
+  { exam_id: 1, q: '7', content: f1q7 },
+  { exam_id: 2, q: '16', content: f2q16 },
+  { exam_id: 3, q: '7a', content: f3q7a },   // with 7b
+  { exam_id: 1, q: '9a', content: f1q9a },   // with 9b
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).

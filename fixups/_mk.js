@@ -5,7 +5,7 @@ const num=(label,a,unit)=>({type:'num',label,unit:unit||'',answer:+(+a).toFixed(
 const rng=(label,a,min,max,unit)=>({type:'num',label,unit:unit||'',answer:a,min,max,show:String(a)});
 const frac=(label,a)=>({type:'frac',label,unit:'',answer:a});
 const alg=(label,a,o)=>Object.assign({type:'alg',label,unit:'',answer:a,show:a.replace(/\^2/g,'²').replace(/\^3/g,'³')},o||{});
-const money=(label,a)=>({type:'money',label,answer:a});
+const money=(label,a)=>({type:'money',label,answer:+(+a).toFixed(2)});
 // options: the first is right; it is moved to position pos
 const ch=(label,opts,pos)=>{const o=opts.slice(1);o.splice(pos,0,opts[0]);return {type:'choice',label,options:o,answer:pos}};
 // one set: [ [question, parts, ms, marks, worked], ... ]
