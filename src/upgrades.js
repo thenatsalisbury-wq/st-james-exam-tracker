@@ -54,6 +54,11 @@ import h3q16 from '../fixups/exam6-q16-hemisphere-cylinder.json';
 import h3q8 from '../fixups/exam6-q8-circle-coordinates.json';
 import h3q18 from '../fixups/exam6-q18-sine-area-rule.json';
 
+// Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
+// also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
+const reuse = (c, o) => { o = o || {}; const r = Object.assign({}, c, { also: o.also || [] });
+  if (o.swap) r.exam = JSON.parse(JSON.stringify(c.exam).split(o.swap[0]).join(o.swap[1]));
+  return r; };
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
   { exam_id: 1, q: '25', content: p1q25 },
@@ -109,6 +114,21 @@ export const UPGRADES = [
   { exam_id: 6, q: '16', content: h3q16 },
   { exam_id: 6, q: '8', content: h3q8 },
   { exam_id: 6, q: '18', content: h3q18 },
+  // Foundation upgrades reused on the matching Higher papers (identical exam questions, checked Dec 2026)
+  { exam_id: 4, q: '5a', content: reuse(p1q23a, { also: ['5b'] }) },   // 1F Q23a + 23b
+  { exam_id: 4, q: '6', content: reuse(p1q24) },                       // 1F Q24
+  { exam_id: 4, q: '1', content: reuse(p1q19) },                       // 1F Q19
+  { exam_id: 5, q: '3', content: reuse(p2q21) },                       // 2F Q21
+  { exam_id: 5, q: '5b', content: reuse(p2q23b) },                     // 2F Q23b
+  { exam_id: 5, q: '7', content: reuse(p2q25) },                       // 2F Q25
+  { exam_id: 5, q: '4', content: reuse(p2q22) },                       // 2F Q22
+  { exam_id: 6, q: '5', content: reuse(p3q25) },                       // 3F Q25
+  { exam_id: 6, q: '7', content: reuse(p3q27, { swap: ['Amy', 'Shey'] }) },  // 3F Q27 (Amy is Shey on 3H)
+  { exam_id: 6, q: '3a', content: reuse(p3q23a) },                     // 3F Q23a
+  { exam_id: 6, q: '3b', content: reuse(p3q23b) },                     // 3F Q23b
+  { exam_id: 6, q: '3c', content: reuse(p3q23c) },                     // 3F Q23c
+  { exam_id: 6, q: '6a', content: reuse(p3q26a) },                     // 3F Q26a
+  { exam_id: 6, q: '6b', content: reuse(p3q26b) },                     // 3F Q26b
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
