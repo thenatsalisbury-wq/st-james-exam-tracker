@@ -45,6 +45,8 @@ import h1q12 from '../fixups/exam4-q12-regions.json';
 import h1q13 from '../fixups/exam4-q13-recurring.json';
 import h2q19 from '../fixups/exam5-q19-vectors.json';
 import h2q21 from '../fixups/exam5-q21-trig3d.json';
+import h2q22 from '../fixups/exam5-q22-pressure-surds.json';
+import h2q16 from '../fixups/exam5-q16-arc-sector.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -93,6 +95,8 @@ export const UPGRADES = [
   { exam_id: 4, q: '13', content: h1q13 },
   { exam_id: 5, q: '19', content: h2q19 },
   { exam_id: 5, q: '21', content: h2q21 },
+  { exam_id: 5, q: '22', content: h2q22 },
+  { exam_id: 5, q: '16', content: h2q16 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
