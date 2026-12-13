@@ -305,9 +305,10 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .flagbtn{background:#fff8e1;border:1px solid #f0c36d;color:#8a5a00;border-radius:16px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:13px}.flagbtn:hover{background:#ffefc2}
 .flpill{display:inline-block;background:#fff3cd;color:#8a5a00;border:1px solid #f0c36d;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:6px}
 .fllist{padding:0 16px 12px}.fl{border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px;border:1px solid #f0c36d;background:#fffaf0}.fl.fixed{border-color:#a5d6a7;background:#f3fbf4}.fl.nochange{border-color:#ddd;background:#f7f7f7;color:#555}.fl .who{font-size:12px;color:#666;margin-top:3px}.fl .fnote{margin-top:5px;font-size:13px}.fl .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.fl .facts .btn{padding:4px 10px;font-size:13px}.fltext{white-space:pre-wrap}
-#flagM{position:fixed;inset:0;background:rgba(20,30,45,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:14px}#flagM.on{display:flex}#flagM .card{max-width:520px;width:100%;margin:0}#flagM textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box;margin-top:8px}
-.ptop .flagbtn{margin-left:auto}.flgrp{margin-bottom:14px}.flgrp>.rvhead{padding-bottom:6px;border-bottom:1px solid var(--line)}.pwbox{background:#eef8f0;border:1px solid #a5d6a7;border-radius:8px;padding:10px;margin-top:10px;font-size:15px}
-.rvrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.rvrow:first-of-type{border-top:0}
+#flagM{position:fixed;inset:0;background:rgba(20,30,45,.45);display:none;align-items:center;justify-content:center;z-index:3000;padding:14px}#flagM.on{display:flex}#flagM .card{max-width:520px;width:100%;margin:0}#flagM textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box;margin-top:8px}
+.ptop .flagbtn{margin-left:auto}.lphead .flagbtn{margin-left:auto;margin-right:8px;padding:3px 10px;font-size:12px}.lphead{gap:6px}.qflag{display:block;font-size:10px;color:#b26a00;line-height:1}#prFlag{background:#fff3cd;color:#8a5a00;border-color:#f0c36d}
+#flagName{width:100%;box-sizing:border-box;margin-top:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px}.flgrp{margin-bottom:14px}.flgrp>.rvhead{padding-bottom:6px;border-bottom:1px solid var(--line)}.pwbox{background:#eef8f0;border:1px solid #a5d6a7;border-radius:8px;padding:10px;margin-top:10px;font-size:15px}
+.rvall{border-top:1px solid var(--line);padding:6px 0}.rvall summary{cursor:pointer;padding:4px 0}.rvrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.rvrow:first-of-type{border-top:0}
 </style></head><body>
 <header><h1>St James Exam Tracker</h1>
 <div class="tabs hidden" id="userArea"><span id="who" style="margin-right:6px;font-size:14px;opacity:.85"></span><button id="bLogout">Log out</button></div></header>
@@ -351,13 +352,14 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 </main>
 <div id="flagM"><div class="card"><strong id="flagTitle">Flag a question</strong><div class="small" id="flagSub"></div>
  <textarea id="flagText" placeholder="What’s wrong, and what should it be?&#10;e.g. “The answer should be 12, not 14”, “Label B overlaps the line”, “Two of the multiple-choice answers are both right”"></textarea>
- <div class="small">Your name is added automatically. Be specific so it can be fixed without asking you.</div><div class="fb bad" id="flagErr"></div>
+ <input type="text" id="flagName" placeholder="Your name or initials (optional, remembered on this device)" maxlength="40">
+ <div class="small" style="margin-top:4px">Be specific so it can be fixed without asking you.</div><div class="fb bad" id="flagErr"></div>
  <div class="row" style="margin-top:10px;justify-content:flex-end;gap:8px"><button class="btn ghost" type="button" id="bFlagCancel">Cancel</button><button class="btn" type="button" id="bFlagSend">⚑ Send flag</button></div></div></div>
 <div id="present"><div id="prWrap">
  <div id="prTop" onclick="event.stopPropagation()"><button class="prb" onclick="presentClose()" title="Close">✕</button><button class="prb" onclick="prFull()" title="Full screen (F)">⛶</button>
   <span class="prgrp"><span class="prlbl">SIZE</span><button class="prb" onclick="prSize(-1)">−</button><span id="prSz">100%</span><button class="prb" onclick="prSize(1)">+</button></span>
   <span class="prgrp"><span class="prlbl">DIAGRAM</span><button class="prb" onclick="prDiag(-1)">−</button><span id="prDg">100%</span><button class="prb" onclick="prDiag(1)">+</button></span>
-  <span id="prTitle"></span></div>
+  <button class="prb" id="prFlag" onclick="prFlag()" title="Flag a problem with this question">⚑ Flag</button><span id="prTitle"></span></div>
  <div id="prLabel"></div>
  <div id="prCard" onclick="if(Date.now()-PR.swipeAt>500)prReveal()"><div id="prQ"></div><div id="prHint">tap to reveal</div><div id="prA"></div></div>
  <div id="pr3"></div>
@@ -401,7 +403,7 @@ var CLASSES=[],CLS=null,TT='over';
 function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function clsName(id){var c=CLASSES.filter(function(x){return x.id===(id||CLS)})[0];return c?c.name:''}
 function show(id){['login','home','teacher','practice','review'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
-function startSession(user){USER=user;$('who').textContent=user.username+(user.cls?' · '+user.cls:'');$('userArea').classList.remove('hidden');return Promise.resolve(user.role==='teacher'?goTeacher():user.role==='reviewer'?goReviewHome():goHome('dash'))}
+function startSession(user){USER=user;$('who').textContent=user.username+(user.cls?' · '+user.cls:'');$('userArea').classList.remove('hidden');return Promise.resolve(user.role==='teacher'?goTeacher():goHome('dash'))}
 function logoutLocal(){hideRowRes();DEMO=false;DEMOU='';$('demoBar').classList.add('hidden');NEWPW={};USER=null;ALLEX=[];EXAMS=[];MOCKSEL=null;ENTRY=null;RESV=null;MKED=null;EXED=null;$('userArea').classList.add('hidden');mountLogin();show('login')}
 function logout(){API.logout().catch(function(){}).then(logoutLocal)}
 
@@ -771,6 +773,7 @@ function presentOpen(C,title){var sh=C.shadow;if(!sh){alert('No shadow questions
  $('prDots').innerHTML=PR.items.map(function(x,k){return (k&&k%3===0?'<span class="prgap"></span>':'')+'<span class="prdot'+(k===PR.items.length-1?' prex':'')+'" data-k="'+k+'"></span>'}).join('');
  $('prDots').querySelectorAll('.prdot').forEach(function(d){d.onclick=function(ev){ev.stopPropagation();prGo(+d.dataset.k)}});
  prScale();prGo(0);document.body.style.overflow='hidden'}
+function prFlag(){if(!PR.at)return;var last=PR.i===PR.items.length-1;flagOpen(PR.at.ex,PR.at.q,last?'sexam':'s:'+PR.i,PR.title,function(){var b=$('prFlag');b.textContent='✓ Flag sent';setTimeout(function(){b.textContent='⚑ Flag'},2500)})}
 function presentClose(){PR.on=false;$('present').className='';prBlank(false);prViz(false);document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}
 function prStart(){return PR.i-PR.i%3}
 function prGo(i){var n=PR.items.length;PR.i=Math.max(0,Math.min(n-1,i));var it=PR.items[PR.i];
@@ -841,7 +844,7 @@ function prAccepts(e){return !PR.stylus||e.pointerType!=='touch'}
  w.addEventListener('click',function(e){if(Date.now()-PR.swipeAt<500){e.stopPropagation();e.preventDefault()}},true)})();
 // keyboard and presentation clickers: arrows / Page Down / Space = next, F5 or Esc = show / hide the answer, "." or "b" = blank screen
 var prKeyAt=0,prAnsAt=0,prBlankAt=0;
-document.addEventListener('keydown',function(e){if(!PR.on)return;var k=e.key;
+document.addEventListener('keydown',function(e){if(!PR.on||$('flagM').classList.contains('on'))return;var k=e.key;
  if(k==='F5'||k==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(prIsBlank()){prBlank(false);return}if(e.repeat||Date.now()-prAnsAt<600)return;prAnsAt=Date.now();prReveal();return}
  if(prIsBlank()&&['ArrowRight','ArrowLeft','ArrowDown','ArrowUp',' ','PageDown','PageUp'].indexOf(k)>=0){e.preventDefault();prBlank(false);return}
  var dir=(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown')?1:(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp')?-1:0;
@@ -934,7 +937,7 @@ function renderUpgrades(){clearTimeout(UPGTIMER);if(UPGV)return drawUpgPaper();
 var RSEL={};   // ticked students per upgrade, kept through the live refresh
 function rselBtn(key){var n=(RSEL[key]||[]).length;return '↺ Reset selected ('+n+')'}
 function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
- Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS),call('GET','/api/t/fixups?cls='+CLS+'&exam='+id),call('GET','/api/t/flags').catch(function(){return []})]).then(function(r){var FLG=r[4]||[];
+ Promise.all([call('GET','/api/t/exams'),API.listStudents(CLS),call('GET','/api/t/overview?cls='+CLS),call('GET','/api/t/fixups?cls='+CLS+'&exam='+id),call('GET','/api/t/flags').catch(function(){return []})]).then(function(r){var FLG=r[4]||[];FLGN={};FLG.forEach(function(f){if(f.status==='open'){var k=f.exam_id+'|'+f.q+'|'+f.place;FLGN[k]=(FLGN[k]||0)+1}});
  if(UPGV!==id||TT!=='upg')return;
  var e=r[0].filter(function(x){return x.id===id})[0];if(!e){UPGV=null;return renderUpgrades()}
  var S=r[1].map(function(x){return x.username}),RES=r[2],F=r[3],U=F.fixups.filter(function(f){return f.exam_id===id&&f.content}),on=e.classes[CLS]&&e.classes[CLS].upgrades!==false;
@@ -954,7 +957,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   var fop=FLG.filter(function(f){return f.exam_id===id&&f.q===u.q&&f.status==='open'}).length;
   h+='<div class="upgacts"><button class="btn" data-pres="'+key+'">▶ Present shadow questions</button><button class="flagbtn" data-review="'+id+'|'+esc(u.q)+'">🔍 Review &amp; flag'+(fop?' ('+fop+' open)':'')+'</button><button class="btn ghost resetbtn" data-reset="'+id+'|'+esc(u.q)+'|'+esc(u.title)+'">↺ Reset progress (whole class)</button><button class="btn ghost resetbtn" data-resetsel="'+id+'|'+esc(u.q)+'|'+esc(u.title)+'|'+key+'"'+((RSEL[key]||[]).length?'':' disabled')+'>'+rselBtn(key)+'</button><button class="btn ghost" data-print="'+key+'|main">🖨 Print upgrade questions</button><button class="btn ghost" data-print="'+key+'|shadow">🖨 Print shadow questions</button><label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-anskey="'+key+'"> add an answers page</label></div>';
   h+='<div class="grid mkscroll" style="margin-top:10px"><table class="lqla"><tr><th rowspan="2"><label class="selhd" title="Tick students to reset just them"><input type="checkbox" class="rsel" data-rall="'+key+'"'+(rows.length&&rows.every(function(x){return (RSEL[key]||[]).indexOf(x.u)>=0})?' checked':'')+'>Student</label></th>'+C.sets.map(function(sn,si){return '<th colspan="3" class="lset'+(si%2?' alt':'')+'" title="'+esc(sn)+'">Set '+(si+1)+'<br><span>'+esc(sn)+'</span></th>'}).join('')+'<th rowspan="2" class="lset">Exam<br>question</th><th rowspan="2">Status</th><th rowspan="2">Time</th><th rowspan="2" class="lset">🔁 Retrieval<br><span>after '+(u.retDays<0?'(off)':u.retDays+' days')+'</span></th></tr><tr>'+
-   C.qs.map(function(q,k){return '<th class="'+(Math.floor(k/3)%2?'alt':'')+'"><button class="qbtn" data-col="'+key+'|'+k+'">'+(k+1)+'</button></th>'}).join('')+'</tr>';
+   C.qs.map(function(q,k){var nf=FLGN[id+'|'+u.q+'|q:'+k];return '<th class="'+(Math.floor(k/3)%2?'alt':'')+'"><button class="qbtn" data-col="'+key+'|'+k+'">'+(k+1)+'</button>'+(nf?'<span class="qflag" title="'+nf+' open flag'+(nf>1?'s':'')+'">⚑'+(nf>1?nf:'')+'</span>':'')+'</th>'}).join('')+'</tr>';
   rows.forEach(function(x){var d=x.d||{},res=d.res||[],cur=d.cur;
    h+='<tr><td><input type="checkbox" class="rsel" data-rs="'+key+'|'+x.u+'"'+((RSEL[key]||[]).indexOf(x.u)>=0?' checked':'')+' title="Tick to reset this student"><button class="stuname" data-u="'+x.u+'">'+x.u+'</button> <span class="mk '+(+x.mk>=mx?'mk3':+x.mk>0?'mk2':'mk1')+'" title="Exam mark">'+(x.mk===undefined||x.mk===null?'–':x.mk)+'/'+mx+'</span></td>';
    C.qs.forEach(function(q,k){var rr=res[k],sel=UPGPANEL&&UPGPANEL.key===key&&UPGPANEL.u===x.u&&UPGPANEL.k===k,c,t='';
@@ -982,18 +985,18 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   var attHtml=function(q,att){return (att&&att.length?att.map(function(a){var r=attOk(q,a);return '<span class="latt '+(r?'ok':'bad')+'">'+(r?'✓ ':'✗ ')+esc(attShow(q,a))+'</span>'}).join(''):'<span class="small">No answers yet</span>')};
   var h2='';
   if(UPGPANEL.type==='ret'){var pr=F.progress.filter(function(x){return x.username===UPGPANEL.u&&x.q===u.q})[0],rt=(pr&&pr.data&&pr.data.ret)||{res:[]},RQ=C.retrieval||[];
-   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · Retrieval'+(pr&&pr.ret?' · '+pr.ret.score+' / '+pr.ret.of+(rt.at?' on '+new Date(rt.at).toLocaleDateString('en-GB'):''):' · in progress')+'</strong><button class="linkbtn" data-close="1">Close ✕</button></div>'+
+   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · Retrieval'+(pr&&pr.ret?' · '+pr.ret.score+' / '+pr.ret.of+(rt.at?' on '+new Date(rt.at).toLocaleDateString('en-GB'):''):' · in progress')+'</strong><button class="flagbtn" data-lpflag="1">⚑ Flag</button><button class="linkbtn" data-close="1">Close ✕</button></div>'+
     RQ.map(function(q,k){var r=rt.res[k]||{};return '<div class="lpgrid" style="margin-bottom:12px"><div class="lpq"><b>'+(k+1)+'.</b> '+q.question+'</div><div><div class="small">Correct answer</div><div class="lans">'+ansAll(q.parts)+'</div><div class="small" style="margin-top:8px">Their answers</div><div>'+attHtml(q,r.att)+'</div><div class="small" style="margin-top:8px">Time: <b>'+fmtT(r.t)+'</b></div></div></div>'}).join('');
   }else if(UPGPANEL.type==='cell'){var pr=F.progress.filter(function(x){return x.username===UPGPANEL.u&&x.q===u.q})[0],d=(pr&&pr.data)||{},k=UPGPANEL.k,q=qOf(k),rr,att,t,label;
    if(k==='ex'){rr=d.ex||{};att=rr.att;t=rr.t;label='Exam question'}else{rr=(d.res||[])[k];if(!rr&&d.cur&&d.cur.i===k)rr={att:d.cur.att,t:d.cur.t,live:true};rr=rr||{};att=rr.att;t=rr.t;label='Set '+(Math.floor(k/3)+1)+', question '+(k%3+1)+' (question '+(k+1)+' of '+C.qs.length+')'}
-   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · '+label+'</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'</div><div><div class="small">Correct answer</div><div class="lans">'+ansAll(q.parts)+'</div><div class="small" style="margin-top:10px">'+(rr.live?'Answers so far (on it now)':'Their answers, in order')+'</div><div>'+attHtml(q,att)+'</div><div class="small" style="margin-top:10px">Time spent</div><div class="lans" style="font-size:20px">'+fmtT(t)+'</div>'+(k!=='ex'&&rr.ok===false?'<div class="small" style="color:var(--bad);margin-top:6px">Ran out of tries — shown the answer and mark scheme.</div>':'')+(k==='ex'&&pr&&pr.fixed?'<div class="small" style="color:var(--ok);margin-top:6px">Upgraded ✓</div>':'')+'</div></div>';
+   h2='<div class="lphead"><strong>'+UPGPANEL.u+' · '+label+'</strong><button class="flagbtn" data-lpflag="1">⚑ Flag</button><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'</div><div><div class="small">Correct answer</div><div class="lans">'+ansAll(q.parts)+'</div><div class="small" style="margin-top:10px">'+(rr.live?'Answers so far (on it now)':'Their answers, in order')+'</div><div>'+attHtml(q,att)+'</div><div class="small" style="margin-top:10px">Time spent</div><div class="lans" style="font-size:20px">'+fmtT(t)+'</div>'+(k!=='ex'&&rr.ok===false?'<div class="small" style="color:var(--bad);margin-top:6px">Ran out of tries — shown the answer and mark scheme.</div>':'')+(k==='ex'&&pr&&pr.fixed?'<div class="small" style="color:var(--ok);margin-top:6px">Upgraded ✓</div>':'')+'</div></div>';
   }else{var k=UPGPANEL.k,q=qOf(k),list=[],first=0,n=0,tt=0;
    F.progress.filter(function(x){return x.q===u.q}).forEach(function(pr){var d=pr.data||{},rr=(d.res||[])[k],live=false;if(!rr&&d.cur&&d.cur.i===k){rr={att:d.cur.att,t:d.cur.t};live=true}if(!rr)return;
     if(!live){n++;if(rr.ok&&rr.tries===1)first++;tt+=rr.t||0}list.push({u:pr.username,rr:rr,live:live})});
    list.sort(function(a,b){return a.u.localeCompare(b.u)});
-   h2='<div class="lphead"><strong>Question '+(k+1)+' · whole class</strong><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'<div class="small" style="margin-top:8px">Correct answer: <b>'+ansAll(q.parts)+'</b></div></div><div><div class="upsum" style="margin-bottom:8px"><span><b>'+n+'</b>answered</span><span class="up3"><b>'+first+'</b>right first time</span><span><b>'+fmtT(n?tt/n:0)+'</b>average time</span></div>'+
+   h2='<div class="lphead"><strong>Question '+(k+1)+' · whole class</strong><button class="flagbtn" data-lpflag="1">⚑ Flag</button><button class="linkbtn" data-close="1">Close ✕</button></div><div class="lpgrid"><div class="lpq">'+q.question+'<div class="small" style="margin-top:8px">Correct answer: <b>'+ansAll(q.parts)+'</b></div></div><div><div class="upsum" style="margin-bottom:8px"><span><b>'+n+'</b>answered</span><span class="up3"><b>'+first+'</b>right first time</span><span><b>'+fmtT(n?tt/n:0)+'</b>average time</span></div>'+
     (list.length?'<table class="lattt">'+list.map(function(x){return '<tr><td><b>'+x.u+'</b>'+(x.live?' <span class="small">(on it now)</span>':'')+'</td><td>'+attHtml(q,x.rr.att)+'</td><td class="small">'+fmtT(x.rr.t)+'</td></tr>'}).join('')+'</table>':'<div class="small">Nobody has reached this question yet.</div>')+'</div></div>'}
-  box.innerHTML=h2;math(box);box.querySelector('[data-close]').onclick=function(){UPGPANEL=null;box.innerHTML='';$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')})}};
+  box.innerHTML=h2;math(box);var lf=box.querySelector('[data-lpflag]');if(lf)lf.onclick=function(){var k=UPGPANEL.k,pl=UPGPANEL.type==='ret'||k===undefined?'all':k==='ex'?'exam':'q:'+k;flagOpen(id,u.q,pl,u.title,function(){lf.textContent='✓ Flag sent';FLGN[id+'|'+u.q+'|'+pl]=(FLGN[id+'|'+u.q+'|'+pl]||0)+1})};box.querySelector('[data-close]').onclick=function(){UPGPANEL=null;box.innerHTML='';$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')})}};
  $('tUpg').querySelectorAll('[data-retdays]').forEach(function(sel){sel.onchange=function(){var p=sel.dataset.retdays.split('|');sel.disabled=true;call('PUT','/api/t/upgrades/'+p[0]+'/'+CLS+'/retrieval',{q:p.slice(1).join('|'),days:+sel.value}).then(function(){sel.disabled=false;drawUpgPaper()}).catch(function(x){sel.disabled=false;alert(x.message)})}});
  $('tUpg').querySelectorAll('[data-ret]').forEach(function(b){b.onclick=function(){var p=b.dataset.ret.split('|');UPGPANEL={type:'ret',key:p[0],u:p[1]};$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')});b.parentNode.classList.add('lsel');showPanel();$('lp_'+p[0]).scrollIntoView({behavior:'smooth',block:'nearest'})}});
  bindSeg($('tUpg'));bindBulk($('tUpg'),drawUpgPaper);
@@ -1008,7 +1011,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
   if(!confirm('Reset “'+p[2]+'” (Question '+p[1]+') for '+L.length+' student'+(L.length===1?'':'s')+'?\n\n'+L.join(', ')+'\n\nThey go back to the start of this upgrade. Their answers, upgraded tick and retrieval score for it are deleted. Everyone else keeps their progress. This can’t be undone.'))return;
   b.disabled=true;call('POST','/api/t/upgrades/'+p[0]+'/'+CLS+'/reset',{q:p[1],users:L}).then(function(){RSEL[key]=[];drawUpgPaper()}).catch(function(x){b.disabled=false;alert(x.message)})}});
  $('tUpg').querySelectorAll('[data-review]').forEach(function(b){b.onclick=function(){var p=b.dataset.review.split('|');clearTimeout(UPGTIMER);openReview(+p[0],p.slice(1).join('|'),'upg')}});
- $('tUpg').querySelectorAll('[data-pres]').forEach(function(b){b.onclick=function(){var u=findU(b.dataset.pres);presentOpen(u.content,u.content.title)}});
+ $('tUpg').querySelectorAll('[data-pres]').forEach(function(b){b.onclick=function(){var u=findU(b.dataset.pres);PR.at={ex:id,q:u.q};presentOpen(u.content,u.content.title)}});
  $('tUpg').querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){var p=b.dataset.print.split('|'),u=findU(p[0]),a=$('tUpg').querySelector('[data-anskey="'+p[0]+'"]');
   if(p[1]==='shadow'&&!u.content.shadow){alert('No shadow questions have been written for this upgrade yet.');return}printUpgrade(u.content,e,u.q,p[1],a&&a.checked)}});
  $('tUpg').querySelectorAll('[data-cell]').forEach(function(b){b.onclick=function(){var p=b.dataset.cell.split('|');UPGPANEL={type:'cell',key:p[0],u:p[1],k:p[2]==='ex'?'ex':+p[2]};$('tUpg').querySelectorAll('.lsel').forEach(function(x){x.classList.remove('lsel')});b.parentNode.classList.add('lsel');showPanel();$('lp_'+p[0]).scrollIntoView({behavior:'smooth',block:'nearest'})}});
@@ -1373,7 +1376,7 @@ function closeRet(){var id=RT?RT.exam.id:null;RT=null;if(FXFROM==='upg'){UPGSEL=
 function setNo(q){return FX.sets.indexOf(q.set)+1}
 
 // ===================== QA: review every question of an upgrade and flag problems =====================
-var RV=null,FLF='open';
+var RV=null,FLF='open',FLGN={};
 function placeLabel(pl){if(pl==='all')return 'Whole upgrade';if(pl==='exam')return 'Exam question';if(pl==='sexam')return 'Shadow · exam-style question';
  var m=/^(q|s):(\d+)$/.exec(pl||'');if(!m)return pl;var k=+m[2];return (m[1]==='s'?'Shadow · ':'')+'Set '+(Math.floor(k/3)+1)+' · Question '+(k%3+1)+' (#'+(k+1)+')'}
 function fmtD(t){if(!t)return '';var d=new Date(String(t).replace(' ','T')+'Z');return isNaN(d)?t:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
@@ -1381,21 +1384,15 @@ function flHtml(f,acts){var st=f.status;return '<div class="fl '+st+'"><div clas
  (acts?'<div class="facts">'+(st==='open'?'<button class="btn" data-fact="'+f.id+'|fixed">✓ Fixed</button><button class="btn ghost" data-fact="'+f.id+'|nochange">No change needed</button>':'<button class="btn ghost" data-fact="'+f.id+'|open">Reopen</button>')+'<button class="btn ghost" data-fact="'+f.id+'|del" title="Delete this flag">🗑</button></div>':'')+'</div>'}
 function bindFacts(root,after){root.querySelectorAll('[data-fact]').forEach(function(b){b.onclick=function(){var p=b.dataset.fact.split('|'),id=p[0],st=p[1];
  if(st==='del'){if(!confirm('Delete this flag? (Use “Fixed” or “No change needed” to keep a record.)'))return;b.disabled=true;call('DELETE','/api/t/flags/'+id).then(after).catch(function(x){b.disabled=false;alert(x.message)});return}
- var note='';if(st!=='open'){note=prompt(st==='fixed'?'What was changed? (optional — the reviewer sees this)':'Why does it not need changing? (optional — the reviewer sees this)','');if(note===null)return}
+ var note='';if(st!=='open'){note=prompt(st==='fixed'?'What was changed? (optional — shown on the flag)':'Why does it not need changing? (optional — shown on the flag)','');if(note===null)return}
  b.disabled=true;call('PUT','/api/t/flags/'+id,{status:st,note:note}).then(after).catch(function(x){b.disabled=false;alert(x.message)})}})}
 var FLAGCB=null,FLAGAT=null;
-function flagOpen(ex,q,place,title,cb){FLAGAT={exam:ex,q:q,place:place};FLAGCB=cb;$('flagTitle').textContent='⚑ Flag: '+placeLabel(place);$('flagSub').textContent='Question '+q+' · '+title;$('flagText').value='';$('flagErr').textContent='';$('bFlagSend').disabled=false;$('flagM').classList.add('on');setTimeout(function(){$('flagText').focus()},50)}
+function flagOpen(ex,q,place,title,cb){FLAGAT={exam:ex,q:q,place:place};FLAGCB=cb;$('flagTitle').textContent='⚑ Flag: '+placeLabel(place);$('flagSub').textContent='Question '+q+' · '+title;$('flagText').value='';$('flagErr').textContent='';try{$('flagName').value=localStorage.getItem('sjFlagName')||''}catch(e){}$('bFlagSend').disabled=false;$('flagM').classList.add('on');setTimeout(function(){$('flagText').focus()},50)}
 function flagClose(){$('flagM').classList.remove('on');FLAGAT=null}
 $('bFlagCancel').onclick=flagClose;$('flagText').oninput=function(){$('flagErr').textContent=''};$('flagM').onclick=function(e){if(e.target===$('flagM'))flagClose()};
-$('bFlagSend').onclick=function(){var t=$('flagText').value.trim();if(t.length<5){$('flagErr').textContent='Write what the problem is, or what it should say';return}
- $('bFlagSend').disabled=true;call('POST','/api/flags',{exam:FLAGAT.exam,q:FLAGAT.q,place:FLAGAT.place,text:t}).then(function(){var cb=FLAGCB;flagClose();if(USER&&USER.role==='teacher')flagBadge();if(cb)cb()}).catch(function(x){$('bFlagSend').disabled=false;$('flagErr').textContent=x.message})};
+$('bFlagSend').onclick=function(){var t=$('flagText').value.trim(),nm=$('flagName').value.trim();try{localStorage.setItem('sjFlagName',nm)}catch(e){}if(t.length<5){$('flagErr').textContent='Write what the problem is, or what it should say';return}
+ $('bFlagSend').disabled=true;call('POST','/api/flags',{exam:FLAGAT.exam,q:FLAGAT.q,place:FLAGAT.place,text:t,name:nm}).then(function(){var cb=FLAGCB;flagClose();if(USER&&USER.role==='teacher')flagBadge();if(cb)cb()}).catch(function(x){$('bFlagSend').disabled=false;$('flagErr').textContent=x.message})};
 function flagBadge(){if(!USER||USER.role!=='teacher')return;call('GET','/api/t/flags').then(function(L){var n=L.filter(function(f){return f.status==='open'}).length;$('tbFlags').innerHTML='⚑ Flags'+(n?' <span class="flpill">'+n+'</span>':'')}).catch(function(){})}
-// reviewer home: every upgrade on every paper
-function goReviewHome(){show('review');RV=null;$('rvBody').innerHTML='<div class="card">Loading…</div>';
- return call('GET','/api/review').then(function(L){var h='<div class="card"><strong style="font-size:19px">Upgrade review</strong><div class="small" style="margin-top:4px">Check each upgrade’s questions, answers, mark schemes and diagrams. When something is wrong, press <b>⚑ Flag</b> on that question and write what it should be. You can also <b>try it as a student</b> (nothing is saved).</div></div>';
-  if(!L.length)h+='<div class="card small">No upgrades have been written yet.</div>';
-  L.forEach(function(ex){h+='<div class="card"><strong>'+esc(ex.name)+'</strong><div style="margin-top:6px">'+ex.ups.map(function(u){return '<div class="rvrow"><div><b>Question '+esc([u.q].concat(u.also).join(' + '))+'</b> · '+esc(u.title)+(u.open?'<span class="flpill">⚑ '+u.open+' open</span>':'')+'</div><button class="btn" style="padding:6px 14px" data-rvo="'+ex.id+'|'+esc(u.q)+'">Review</button></div>'}).join('')+'</div></div>'});
-  $('rvBody').innerHTML=h;$('rvBody').querySelectorAll('[data-rvo]').forEach(function(b){b.onclick=function(){var p=b.dataset.rvo.split('|');openReview(+p[0],p.slice(1).join('|'),'home')}});window.scrollTo(0,0)}).catch(function(x){$('rvBody').innerHTML='<div class="card">'+esc(x.message)+'</div>'})}
 function openReview(ex,q,from){return call('GET','/api/review/'+ex+'?q='+encodeURIComponent(q)).then(function(r){RV={ex:ex,q:q,from:from,tab:(RV&&RV.ex===ex&&RV.q===q)?RV.tab:'main',d:r};show('review');drawReview();window.scrollTo(0,0)}).catch(function(x){alert(x.message)})}
 function reloadReview(){if(!RV)return;var y=window.scrollY;call('GET','/api/review/'+RV.ex+'?q='+encodeURIComponent(RV.q)).then(function(r){RV.d=r;drawReview();window.scrollTo(0,y)})}
 function rvQ(q,place,lbl,examPics){var C=RV.d,fl=C.flags.filter(function(f){return f.place===place}),op=fl.filter(function(f){return f.status==='open'}).length,mk=q.marks||(q.ms||[]).length;
@@ -1405,14 +1402,14 @@ function rvQ(q,place,lbl,examPics){var C=RV.d,fl=C.flags.filter(function(f){retu
  h+='<div class="rvans">Answer: '+prAns(q)+'</div>';
  if(q.ms&&q.ms.length)h+='<div class="rvms">'+msHtml(q)+'</div>';
  if(q.workedAnswer)h+='<div class="rvw"><b>Worked answer</b><div>'+q.workedAnswer+'</div></div>';
- h+='</div>'+(fl.length?'<div class="fllist">'+fl.map(function(f){return flHtml(f,USER.role==='teacher')}).join('')+'</div>':'')+'</div>';return h}
+ h+='</div>'+(fl.length?'<div class="fllist">'+fl.map(function(f){return flHtml(f,true)}).join('')+'</div>':'')+'</div>';return h}
 function drawReview(){var C=RV.d,c=C.content,e=C.exam,sh=c.shadow,tab=RV.tab,open=C.flags.filter(function(f){return f.status==='open'}).length;
- var back=RV.from==='home'?'← All upgrades':RV.from==='flags'?'← Back to Flags':'← Back to Upgrades';
+ var back=RV.from==='flags'?'← Back to Flags':'← Back to Upgrades';
  var h='<button class="btn ghost" id="bRvBack" style="padding:6px 12px;margin-bottom:12px">'+back+'</button>';
  h+='<div class="card"><div class="rvhead"><div><div class="small" style="font-weight:700;color:var(--blue)">REVIEW · '+esc(e.name)+'</div><strong style="font-size:19px">Question '+esc([RV.q].concat(c.also||[]).join(' + '))+' · '+esc(C.title)+'</strong><div class="small">'+c.sets.length+' sets of 3, then the exam question'+(open?' · <b>'+open+' open flag'+(open===1?'':'s')+'</b>':' · no open flags')+'</div></div>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bRvTry">▶ Try it as a student</button><button class="flagbtn" data-flag="all">⚑ Flag the whole upgrade</button></div></div>'+
   '<div class="rvtabs"><button class="btn ghost'+(tab==='main'?' on':'')+'" data-rvt="main">Practice questions + exam question</button>'+(sh?'<button class="btn ghost'+(tab==='shadow'?' on':'')+'" data-rvt="shadow">Shadow set (teacher board)</button>':'')+'</div>';
- var gen=C.flags.filter(function(f){return f.place==='all'});if(gen.length)h+='<div style="margin-top:6px">'+gen.map(function(f){return flHtml(f,USER.role==='teacher')}).join('')+'</div>';
+ var gen=C.flags.filter(function(f){return f.place==='all'});if(gen.length)h+='<div style="margin-top:6px">'+gen.map(function(f){return flHtml(f,true)}).join('')+'</div>';
  h+='</div>';
  var Q=tab==='shadow'&&sh?sh.qs:c.qs,pre=tab==='shadow'?'s:':'q:';
  Q.forEach(function(q,k){if(k%3===0)h+='<h3 style="margin:18px 4px 8px">Set '+(k/3+1)+' · '+esc(c.sets[k/3]||'')+'</h3>';h+=rvQ(q,pre+k,'Question '+(k%3+1)+' of 3 <span class="small">(#'+(k+1)+')</span>')});
@@ -1420,36 +1417,28 @@ function drawReview(){var C=RV.d,c=C.content,e=C.exam,sh=c.shadow,tab=RV.tab,ope
  if(tab==='shadow'&&sh)h+=rvQ(sh.exam,'sexam','Exam-style question');
  else h+=rvQ(c.exam,'exam','Exam question',upgQs(e,RV.q,c.also).map(function(k){var qq=e.questions[k].q;return '<div class="qimg"><img loading="lazy" src="/api/exams/'+e.id+'/img?q='+encodeURIComponent(qq)+'" alt="Question '+qq+'"></div>'}).join(''));
  var B=$('rvBody');B.innerHTML=h;B.querySelectorAll('.mathy').forEach(math);
- $('bRvBack').onclick=function(){var f=RV.from;if(f==='home')return goReviewHome();RV=null;show('teacher');tTab(f==='flags'?'flags':'upg');window.scrollTo(0,0)};
+ $('bRvBack').onclick=function(){var f=RV.from;RV=null;show('teacher');tTab(f==='flags'?'flags':'upg');window.scrollTo(0,0)};
  B.querySelectorAll('[data-rvt]').forEach(function(b){b.onclick=function(){RV.tab=b.dataset.rvt;drawReview();window.scrollTo(0,0)}});
  B.querySelectorAll('[data-flag]').forEach(function(b){b.onclick=function(){flagOpen(RV.ex,RV.q,b.dataset.flag,C.title,reloadReview)}});
  bindFacts(B,reloadReview);
  $('bRvTry').onclick=function(){var ex=Object.assign({},e);ALLEX=(ALLEX||[]).filter(function(x){return x.id!==e.id}).concat([ex]);FXREV=true;openFix(e.id,RV.q)}}
 // teacher Flags tab
 function renderFlags(){var box=$('tFlags');box.innerHTML='<div class="card">Loading…</div>';
- Promise.all([call('GET','/api/t/flags'),call('GET','/api/t/reviewers')]).then(function(r){var L=r[0],RVW=r[1],n={open:0,fixed:0,nochange:0};L.forEach(function(f){n[f.status]++});
+ Promise.all([call('GET','/api/t/flags'),call('GET','/api/review')]).then(function(r){var L=r[0],ALLU=r[1],n={open:0,fixed:0,nochange:0};L.forEach(function(f){n[f.status]++});
   $('tbFlags').innerHTML='⚑ Flags'+(n.open?' <span class="flpill">'+n.open+'</span>':'');
-  var h='<div class="card"><strong>Flags</strong><div class="small" style="margin:4px 0 10px">Problems colleagues have flagged on upgrade questions. Mark each one <b>✓ Fixed</b> or <b>No change needed</b> once it’s dealt with. Your reply is shown to whoever flagged it.</div><div class="rvtabs">'+
+  var h='<div class="card"><strong>Flags</strong><div class="small" style="margin:4px 0 10px">Problems flagged on upgrade questions — from the live view, the presenter, or a Review page. Mark each one <b>✓ Fixed</b> or <b>No change needed</b> once it’s dealt with. Your reply is shown to whoever flagged it.</div><div class="rvtabs">'+
    [['open','Open'],['fixed','Fixed'],['nochange','No change needed'],['all','All']].map(function(o){return '<button class="btn ghost'+(FLF===o[0]?' on':'')+'" data-flf="'+o[0]+'">'+o[1]+' ('+(o[0]==='all'?L.length:n[o[0]])+')</button>'}).join('')+'</div></div>';
   var S=L.filter(function(f){return FLF==='all'||f.status===FLF}),G={},order=[];
   S.forEach(function(f){var k=f.exam_id+'|'+f.q;if(!G[k]){G[k]=[];order.push(k)}G[k].push(f)});
   if(!S.length)h+='<div class="card small">'+(FLF==='open'?'No open flags 🎉':'Nothing here.')+'</div>';
   order.forEach(function(k){var F=G[k],f0=F[0];h+='<div class="card flgrp"><div class="rvhead"><div><div class="small" style="font-weight:700;color:var(--blue)">'+esc(f0.exam_name||'Paper '+f0.exam_id)+'</div><strong>Question '+esc(f0.q)+' · '+esc(f0.title||'')+'</strong></div><button class="btn ghost" style="padding:5px 12px" data-rvo="'+f0.exam_id+'|'+esc(f0.q)+'">🔍 Review</button></div>'+
    F.slice().sort(function(a,b){return a.id-b.id}).map(function(f){return '<div style="margin-top:8px"><div class="small" style="font-weight:700">'+placeLabel(f.place)+'</div>'+flHtml(f,true)+'</div>'}).join('')+'</div>'});
-  h+='<div class="card"><strong>Reviewer logins</strong><div class="small" style="margin:4px 0 10px">Give colleagues their own login. They can only see the upgrade questions and flag problems — no classes, students or marks.</div>'+
-   '<div class="row" style="align-items:center;gap:8px;margin:0"><input type="text" id="rvName" placeholder="Username, e.g. jsmith" autocapitalize="none" style="max-width:220px"><button class="btn" id="bRvAdd">Add reviewer</button></div><div id="rvPw"></div>'+
-   (RVW.length?'<table style="margin-top:10px"><tr><th>Reviewer</th><th>Flags</th><th></th></tr>'+RVW.map(function(x){return '<tr><td><b>'+esc(x.username)+'</b></td><td>'+x.flags+'</td><td style="text-align:right"><button class="btn ghost" style="padding:4px 10px" data-rvpw="'+esc(x.username)+'">New password</button> <button class="btn ghost resetbtn" style="padding:4px 10px" data-rvdel="'+esc(x.username)+'">Remove</button></td></tr>'}).join('')+'</table>':'<div class="small" style="margin-top:8px">No reviewers yet.</div>')+'</div>';
+  h+='<div class="card"><strong>Review an upgrade</strong><div class="small" style="margin:4px 0 6px">Open any upgrade to check every question, answer, mark scheme and diagram on one page, and flag anything wrong.</div>'+ALLU.map(function(ex){return '<details class="rvall"><summary><b>'+esc(ex.name)+'</b> <span class="small">· '+ex.ups.length+' upgrade'+(ex.ups.length===1?'':'s')+'</span></summary>'+ex.ups.map(function(u){return '<div class="rvrow"><div><b>Question '+esc([u.q].concat(u.also).join(' + '))+'</b> · '+esc(u.title)+(u.open?'<span class="flpill">⚑ '+u.open+' open</span>':'')+'</div><button class="btn ghost" style="padding:5px 12px" data-rvo="'+ex.id+'|'+esc(u.q)+'">🔍 Review</button></div>'}).join('')+'</details>'}).join('')+'</div>';
   box.innerHTML=h;
   box.querySelectorAll('[data-flf]').forEach(function(b){b.onclick=function(){FLF=b.dataset.flf;renderFlags()}});
   box.querySelectorAll('[data-rvo]').forEach(function(b){b.onclick=function(){var p=b.dataset.rvo.split('|');openReview(+p[0],p.slice(1).join('|'),'flags')}});
   bindFacts(box,renderFlags);
-  var pwShow=function(r,what){$('rvPw').innerHTML='<div class="pwbox">'+what+'<br>Username: <b>'+esc(r.username)+'</b> · Password: <b>'+esc(r.password)+'</b><div class="small">Give these to your colleague — they log in on this same site. You won’t see this password again.</div></div>'};
-  $('bRvAdd').onclick=function(){var v=$('rvName').value.trim();if(!v)return;$('bRvAdd').disabled=true;call('POST','/api/t/reviewers',{name:v}).then(function(r){renderFlagsKeep(function(){pwShow(r,'✓ Reviewer added.')})}).catch(function(x){$('bRvAdd').disabled=false;$('rvPw').innerHTML='<div class="fb bad">'+esc(x.message)+'</div>'})};
-  box.querySelectorAll('[data-rvpw]').forEach(function(b){b.onclick=function(){var u=b.dataset.rvpw;if(!confirm('Make a new password for '+u+'? Their old one stops working.'))return;call('POST','/api/t/reviewers/'+encodeURIComponent(u)+'/password').then(function(r){pwShow(r,'✓ New password made.')}).catch(function(x){alert(x.message)})}});
-  box.querySelectorAll('[data-rvdel]').forEach(function(b){b.onclick=function(){var u=b.dataset.rvdel;if(!confirm('Remove the reviewer login '+u+'? Their flags are kept.'))return;call('DELETE','/api/t/reviewers/'+encodeURIComponent(u)).then(renderFlags).catch(function(x){alert(x.message)})}});
  }).catch(function(x){box.innerHTML='<div class="card">'+esc(x.message)+'</div>'})}
-function renderFlagsKeep(after){var y=window.scrollY;renderFlagsP().then(function(){window.scrollTo(0,y);if(after)after()})}
-function renderFlagsP(){return new Promise(function(res){var o=$('tFlags'),mo=new MutationObserver(function(){if(o.querySelector('#rvPw')){mo.disconnect();res()}});mo.observe(o,{childList:true,subtree:true});renderFlags()})}
 var FXREV=false;
 function openFix(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})[0];if(!e)return;FXFROM=FXREV?'review':ST;FXREV=false;
  call('GET','/api/fix/'+examId+'?q='+encodeURIComponent(q)+(DEMO?'&as='+encodeURIComponent(DEMOU):'')).then(function(r){
