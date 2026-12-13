@@ -83,6 +83,17 @@ import h2q8 from '../fixups/exam5-q8-algebraic-mean.json';
 import h3q15 from '../fixups/exam6-q15-algebraic-proof.json';
 import h1q15a from '../fixups/exam4-q15a-trig-graphs.json';
 import h1q17 from '../fixups/exam4-q17-completing-square.json';
+import h2q10 from '../fixups/exam5-q10-at-least-one.json';
+import h2q12 from '../fixups/exam5-q12-product-rule.json';
+import h2q13 from '../fixups/exam5-q13-capture-recapture.json';
+import h2q11 from '../fixups/exam5-q11-double-inequalities.json';
+import h2q18 from '../fixups/exam5-q18-algebraic-fractions.json';
+import h1q10 from '../fixups/exam4-q10-ratio-fractions.json';
+import h1q9b from '../fixups/exam4-q9b-pythagoras-tan.json';
+import h1q11b from '../fixups/exam4-q11b-fraction-mistake.json';
+import h1q16 from '../fixups/exam4-q16-triple-brackets.json';
+import h3q9a from '../fixups/exam6-q9a-cancelling-fractions.json';
+import h3q9b from '../fixups/exam6-q9b-change-subject.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -203,6 +214,18 @@ export const UPGRADES = [
   { exam_id: 6, q: '15', content: h3q15 },                              // teacher-marked
   { exam_id: 4, q: '15a', content: h1q15a },                            // with 15b
   { exam_id: 4, q: '17', content: h1q17 },
+  // batch 4: the last Higher parts
+  { exam_id: 5, q: '10', content: h2q10 },
+  { exam_id: 5, q: '12', content: h2q12 },   // quick upgrade (2 sets)
+  { exam_id: 5, q: '13', content: h2q13 },
+  { exam_id: 5, q: '11', content: h2q11 },
+  { exam_id: 5, q: '18', content: h2q18 },
+  { exam_id: 4, q: '10', content: h1q10 },
+  { exam_id: 4, q: '9b', content: h1q9b },
+  { exam_id: 4, q: '11b', content: h1q11b },   // quick upgrade (2 sets)
+  { exam_id: 4, q: '16', content: h1q16 },
+  { exam_id: 6, q: '9a', content: h3q9a },   // quick upgrade (2 sets)
+  { exam_id: 6, q: '9b', content: h3q9b },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
