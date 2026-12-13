@@ -35,6 +35,8 @@ import p3q11 from '../fixups/exam3-q11-time-money.json';
 import p2q22 from '../fixups/exam2-q22-ratio-mass.json';
 import p2q15a from '../fixups/exam2-q15a-bearings.json';
 import p3q23a from '../fixups/exam3-q23a-reciprocals.json';
+import h1q14 from '../fixups/exam4-q14-similar-shapes.json';
+import h1q20 from '../fixups/exam4-q20-trapezium-surds.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -71,6 +73,10 @@ export const UPGRADES = [
   { exam_id: 2, q: '22', content: p2q22 },
   { exam_id: 2, q: '15a', content: p2q15a },
   { exam_id: 3, q: '23a', content: p3q23a },
+  // Higher Shadow Set 1, Paper 1H (exam 4). Q7 is the same question as Foundation Paper 1 Q25, so it reuses that upgrade.
+  { exam_id: 4, q: '7', content: p1q25 },
+  { exam_id: 4, q: '14', content: h1q14 },
+  { exam_id: 4, q: '20', content: h1q20 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
