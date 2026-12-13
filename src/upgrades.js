@@ -75,6 +75,14 @@ import h3q10a from '../fixups/exam6-q10a-cumulative-frequency.json';
 import h2q9a from '../fixups/exam5-q9a-box-plots.json';
 import h2q17 from '../fixups/exam5-q17-graph-transformations.json';
 import h3q21 from '../fixups/exam6-q21-combined-transformations.json';
+import h3q11 from '../fixups/exam6-q11-percentage-change.json';
+import h1q8 from '../fixups/exam4-q8-percentage-change.json';
+import h3q14 from '../fixups/exam6-q14-negative-fractional-indices.json';
+import h1q11a from '../fixups/exam4-q11a-simplifying-indices.json';
+import h2q8 from '../fixups/exam5-q8-algebraic-mean.json';
+import h3q15 from '../fixups/exam6-q15-algebraic-proof.json';
+import h1q15a from '../fixups/exam4-q15a-trig-graphs.json';
+import h1q17 from '../fixups/exam4-q17-completing-square.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -186,6 +194,15 @@ export const UPGRADES = [
   { exam_id: 5, q: '9a', content: h2q9a },                              // with 9b
   { exam_id: 5, q: '17', content: h2q17 },                              // quick upgrade (2 sets)
   { exam_id: 6, q: '21', content: h3q21 },                              // quick upgrade (2 sets)
+  // batch 3
+  { exam_id: 6, q: '11', content: h3q11 },                              // percentage change, full
+  { exam_id: 4, q: '8', content: h1q8 },                                // percentage change, quick (first 2 sets of 3H Q11)
+  { exam_id: 6, q: '14', content: h3q14 },
+  { exam_id: 4, q: '11a', content: h1q11a },                            // quick upgrade (2 sets)
+  { exam_id: 5, q: '8', content: h2q8 },
+  { exam_id: 6, q: '15', content: h3q15 },                              // teacher-marked
+  { exam_id: 4, q: '15a', content: h1q15a },                            // with 15b
+  { exam_id: 4, q: '17', content: h1q17 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).

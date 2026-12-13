@@ -1,0 +1,39 @@
+// Upgrade: Paper 3H Q15, algebraic proof (product of the outer of three consecutive multiples is 9 less than the square of the middle). node algebraic-proof.js > exam6-q15-algebraic-proof.json
+const alg=(label,a,show)=>({type:'alg',form:'expanded',label,unit:'',answer:a,show:show||a.replace(/\^2/g,'²')});
+const ch=(label,opts,pos)=>{const o=opts.slice(1);o.splice(pos,0,opts[0]);return {type:'choice',label,options:o,answer:pos}};
+function Q(set,pos,question,parts,ms,marks,worked){return {set,pos,question,parts,ms,marks,workedAnswer:worked}}
+const S1='Writing numbers with algebra',S2='Expanding brackets for a proof',S3='Comparing two expressions',S4='Finishing a proof',S5='Exam-style: prove it';
+// k: the step (2 for even, 3 for multiples of 3, ...); the three numbers are kn-k, kn, kn+k
+function build(D){const qs=[];
+ D[0].forEach(([q,a,w],i)=>qs.push(Q(S1,i+1,q,[alg('Expression',a)],[['B','B1',`$${a}$`,'oe']],1,w)));
+ D[1].forEach(([q,a,w],i)=>qs.push(Q(S2,i+1,`Expand and simplify $\\quad ${q}$`,[alg('',a)],[['M','M1','for $4$ terms with $3$ right',''],['A','A1',`$${a.replace(/\^2/g,'^2')}$`,'']],2,w)));
+ D[2].forEach(([q,a,w],i)=>qs.push(Q(S3,i+1,q,[alg('',a)],[['M','M1','for expanding both correctly',''],['A','A1',`$${a}$`,'']],2,w)));
+ D[3].forEach(([q,right,wrong,pos,w],i)=>qs.push(Q(S4,i+1,q,[ch('Choose the best final line',[right,...wrong],pos)],[['C','C1','a correct conclusion','']],1,w)));
+ D[4].forEach(([k,kind,diff,pos],i)=>{const a=`${k}n-${k}`,b=`${k}n`,c=`${k}n+${k}`,sq=k*k;
+  qs.push(Q(S5,i+1,`$a$, $b$ and $c$ are three consecutive ${kind}, where $a\\lt b\\lt c$<br>Prove algebraically that the product of $a$ and $c$ is always $${diff}$ less than the square of $b$<br>Use $a=${a}$, $b=${b}$ and $c=${c}$`,
+   [alg('$ac$ =',`${sq}n^2-${sq}`),alg('$b^2$ =',`${sq}n^2`),ch('Conclusion',[`$b^2-ac=${sq}n^2-(${sq}n^2-${sq})=${sq}$, so $ac$ is always $${diff}$ less than $b^2$`,`$${k}\\times${3*k}=${3*k*k}$ and $${2*k}^2=${4*k*k}$, so it works`,`$ac$ and $b^2$ both have $${sq}n^2$, so they are equal`,`$b^2-ac=${sq}n^2$, so $ac$ is less than $b^2$`],pos)],
+   [['M','M1','for three consecutive multiples',`eg $${a},\\ ${b},\\ ${c}$`],['M','M1','for $ac$ and $b^2$ expanded',`$${sq}n^2-${sq}$ and $${sq}n^2$`],['C','C1',`for $b^2-ac=${sq}$ with a conclusion`,'']],3,
+   `$ac=(${a})(${c})=${sq}n^2+${sq}n-${sq}n-${sq}=${sq}n^2-${sq}$<br>$b^2=(${b})^2=${sq}n^2$<br>$b^2-ac=${sq}n^2-(${sq}n^2-${sq})=\\mathbf{${sq}}$<br>So $ac$ is always $${diff}$ less than $b^2$ ✓<br><span style="color:#b71c1c">Trying numbers is not a proof: you must use $n$</span>`))});
+ qs.forEach((q,k)=>q.num=k+1);return qs}
+const D=[
+ [['$n$ is an integer. Write an expression for the next integer after $n$','n+1','The next integer is one more: $\\mathbf{n+1}$'],['$2n$ is an even number. Write an expression for the next even number.','2n+2','Even numbers go up in $2$s: $\\mathbf{2n+2}$'],['$3n$ is a multiple of $3$. Write an expression for the next multiple of $3$','3n+3','Multiples of $3$ go up in $3$s: $\\mathbf{3n+3}$']],
+ [['(3n+3)^2','9n^2+18n+9','$(3n+3)(3n+3)=9n^2+9n+9n+9=\\mathbf{9n^2+18n+9}$'],['(6n-6)(6n+6)','36n^2-36','$36n^2+36n-36n-36=\\mathbf{36n^2-36}$<br>The $n$ terms cancel'],['(2n-2)(2n+2)','4n^2-4','$4n^2+4n-4n-4=\\mathbf{4n^2-4}$']],
+ [['Work out $(n+1)^2-n^2$ and simplify.','2n+1','$(n+1)^2=n^2+2n+1$<br>$n^2+2n+1-n^2=\\mathbf{2n+1}$'],['Work out $(n+1)^2-n(n+2)$ and simplify.','1','$(n+1)^2=n^2+2n+1$ and $n(n+2)=n^2+2n$<br>Difference $=\\mathbf{1}$'],['Work out $(2n+1)^2-(2n-1)^2$ and simplify.','8n','$4n^2+4n+1-(4n^2-4n+1)=\\mathbf{8n}$']],
+ [['Sam is proving that the sum of two consecutive integers is always odd.<br>He writes $n+(n+1)=2n+1$',`$2n$ is even, so $2n+1$ is always odd`,['$2n+1=3$ when $n=1$, which is odd','It is odd because $n$ is odd','$2n+1$ is bigger than $2n$'],0,'$2n$ is always even (it is $2\\times$ an integer), so one more than it is <b>always odd</b>'],
+  ['Ali is proving that $(n+3)^2-(n+1)^2$ is always a multiple of $4$<br>He gets $4n+8$',`$4n+8=4(n+2)$, so it is always a multiple of $4$`,['$4n+8=12$ when $n=1$, a multiple of $4$','$4n+8$ is even','$4n+8$ ends in $8$'],2,'Factorise: $4n+8=4(n+2)$, which is $4\\times$ an integer: <b>always a multiple of $4$</b>'],
+  ['Jo is proving that the product of the first and last of three consecutive integers is $1$ less than the square of the middle one.<br>She gets $(n-1)(n+1)=n^2-1$',`$n^2-1$ is always $1$ less than $n^2$, the square of the middle number`,['$3\\times5=15$ and $4^2=16$, so it works','$n^2-1$ is odd','$n^2$ is bigger than $n$'],3,'The middle number is $n$ and its square is $n^2$, so $n^2-1$ is <b>always $1$ less</b>']],
+ [[4,'multiples of $4$',16,1],[2,'even numbers',4,2],[5,'multiples of $5$',25,3]]];
+const SD=[
+ [['$m$ is an integer. Write an expression for the integer before $m$','m-1','$\\mathbf{m-1}$'],['$2n+1$ is an odd number. Write an expression for the next odd number.','2n+3','$\\mathbf{2n+3}$'],['$4n$ is a multiple of $4$. Write an expression for the next multiple of $4$','4n+4','$\\mathbf{4n+4}$']],
+ [['(4n+4)^2','16n^2+32n+16','$\\mathbf{16n^2+32n+16}$'],['(4n-4)(4n+4)','16n^2-16','$\\mathbf{16n^2-16}$'],['(5n-5)(5n+5)','25n^2-25','$\\mathbf{25n^2-25}$']],
+ [['Work out $(n+2)^2-n^2$ and simplify.','4n+4','$\\mathbf{4n+4}$'],['Work out $(n+2)^2-n(n+4)$ and simplify.','4','$\\mathbf{4}$'],['Work out $(n+3)^2-(n-3)^2$ and simplify.','12n','$\\mathbf{12n}$']],
+ [['Sam is proving that the sum of three consecutive integers is a multiple of $3$<br>He writes $n+(n+1)+(n+2)=3n+3$',`$3n+3=3(n+1)$, so it is always a multiple of $3$`,['$3n+3=6$ when $n=1$','$3n+3$ is bigger than $3$','It ends in $3$'],1,'$3(n+1)$ is $3\\times$ an integer'],
+  ['Ali is proving that $(2n+1)^2$ is always odd.<br>He gets $4n^2+4n+1$',`$4n^2+4n=2(2n^2+2n)$ is even, so adding $1$ makes it always odd`,['$4n^2+4n+1=9$ when $n=1$','It has a $+1$ on the end, so it is odd','$4n^2$ is a square'],0,'$4n^2+4n$ is $2\\times$ an integer, so even; $+1$ makes it odd'],
+  ['Jo is proving that $(n+1)^2-(n-1)^2$ is always a multiple of $4$<br>She gets $4n$',`$4n$ is $4\\times$ an integer, so it is always a multiple of $4$`,['$4n=8$ when $n=2$','$4n$ is even','$4n$ is bigger than $n$'],2,'$4n=4\\times n$']],
+ [[4,'multiples of $4$',16,2],[3,'multiples of $3$',9,0],[6,'multiples of $6$',36,1]]];
+const exam={parts:[alg('$ac$ =','9n^2-9'),alg('$b^2$ =','9n^2'),ch('Conclusion',['$b^2-ac=9n^2-(9n^2-9)=9$, so $ac$ is always $9$ less than $b^2$','$3\\times9=27$ and $6^2=36$, so it works','$ac$ and $b^2$ both have $9n^2$, so they are equal','$b^2-ac=9n^2$, so $ac$ is less than $b^2$'],2)],marks:3,
+ ms:[['M','M1','for three consecutive multiples of $3$','eg $3n-3,\\ 3n,\\ 3n+3$'],['M','M1','for multiplying the smallest and largest and squaring the middle','eg $(3n-3)(3n+3)=9n^2-9$ and $(3n)^2=9n^2$'],['C','C1','for $9n^2-(9n^2-9)=9$ with a conclusion','']],
+ workedAnswer:'Let $a=3n-3$, $b=3n$, $c=3n+3$<br>$ac=(3n-3)(3n+3)=9n^2-9$<br>$b^2=(3n)^2=9n^2$<br>$b^2-ac=9n^2-(9n^2-9)=9$<br>So the product of $a$ and $c$ is always $9$ less than the square of $b$ ✓'};
+const shadowExam={question:'$a$, $b$ and $c$ are three consecutive multiples of $4$, where $a\\lt b\\lt c$<br>Prove algebraically that the product of $a$ and $c$ is always $16$ less than the square of $b$',
+ parts:[alg('$ac$ =','16n^2-16'),alg('$b^2$ =','16n^2'),ch('Conclusion',['$b^2-ac=16$, so $ac$ is always $16$ less than $b^2$','$4\\times12=48$ and $8^2=64$, so it works','They are equal','$b^2-ac=16n^2$'],1)],marks:3,workedAnswer:'$(4n-4)(4n+4)=16n^2-16$ and $(4n)^2=16n^2$, so the difference is $16$'};
+process.stdout.write(JSON.stringify({title:'Algebraic proof',format:'sets3',teacherMark:'Proof question: students choose and build each step here, but in the exam they must write the whole proof. Worth checking their written proofs.',sets:[S1,S2,S3,S4,S5],qs:build(D),exam,shadow:{qs:build(SD),exam:shadowExam}}));
