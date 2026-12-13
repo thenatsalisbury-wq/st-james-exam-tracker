@@ -124,6 +124,23 @@ import k2q5 from '../fixups/exam2-q5-square-cube.json';
 import k1q11a from '../fixups/exam1-q11a-ratio-cost.json';
 import k3q13b from '../fixups/exam3-q13b-expressions-equations.json';
 import k2q14b from '../fixups/exam2-q14b-percentages.json';
+import m1q6b from '../fixups/exam1-q6b-probability-words.json';
+import m1q2 from '../fixups/exam1-q2-order-of-operations.json';
+import m1q1 from '../fixups/exam1-q1-fdp.json';
+import m3q1 from '../fixups/exam3-q1-fdp.json';
+import m3q10 from '../fixups/exam3-q10-fraction-of.json';
+import m2q1 from '../fixups/exam2-q1-percentage-of.json';
+import m2q9 from '../fixups/exam2-q9-full-half-price.json';
+import m2q3 from '../fixups/exam2-q3-simplify.json';
+import m3q4 from '../fixups/exam3-q4-simplify.json';
+import m2q7 from '../fixups/exam2-q7-mean.json';
+import m2q6 from '../fixups/exam2-q6-division-context.json';
+import m2q4 from '../fixups/exam2-q4-time.json';
+import m2q10a from '../fixups/exam2-q10a-number-machines.json';
+import m2q13a from '../fixups/exam2-q13a-scale-factor.json';
+import m2q12a from '../fixups/exam2-q12a-multiplying-fractions.json';
+import m3q2 from '../fixups/exam3-q2-multiples.json';
+import m3q3 from '../fixups/exam3-q3-measuring-angles.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -289,6 +306,24 @@ export const UPGRADES = [
   { exam_id: 1, q: '11a', content: k1q11a },   // with 11b
   { exam_id: 3, q: '13b', content: k3q13b },   // with 13c
   { exam_id: 2, q: '14b', content: k2q14b },
+  // Foundation quick upgrades (2 sets), batch 4 (final Foundation parts)
+  { exam_id: 1, q: '6b', content: m1q6b },   // with 6a
+  { exam_id: 1, q: '2', content: m1q2 },
+  { exam_id: 1, q: '1', content: m1q1 },   // same practice as 3F Q1, 3F Q10
+  { exam_id: 3, q: '1', content: m3q1 },   // same practice as 1F Q1
+  { exam_id: 3, q: '10', content: m3q10 },   // same practice as 1F Q1
+  { exam_id: 2, q: '1', content: m2q1 },
+  { exam_id: 2, q: '9', content: m2q9 },
+  { exam_id: 2, q: '3', content: m2q3 },   // same practice as 3F Q4
+  { exam_id: 3, q: '4', content: m3q4 },   // same practice as 2F Q3
+  { exam_id: 2, q: '7', content: m2q7 },
+  { exam_id: 2, q: '6', content: m2q6 },
+  { exam_id: 2, q: '4', content: m2q4 },
+  { exam_id: 2, q: '10a', content: m2q10a },   // with 10b
+  { exam_id: 2, q: '13a', content: m2q13a },
+  { exam_id: 2, q: '12a', content: m2q12a },
+  { exam_id: 3, q: '2', content: m3q2 },
+  { exam_id: 3, q: '3', content: m3q3 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
