@@ -53,6 +53,8 @@ import h3q19 from '../fixups/exam6-q19-congruence-proof.json';
 import h3q16 from '../fixups/exam6-q16-hemisphere-cylinder.json';
 import h3q8 from '../fixups/exam6-q8-circle-coordinates.json';
 import h3q18 from '../fixups/exam6-q18-sine-area-rule.json';
+import p3q24 from '../fixups/exam3-q24-grouped-mean.json';
+import p2q24 from '../fixups/exam2-q24-compound-interest.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -129,6 +131,11 @@ export const UPGRADES = [
   { exam_id: 6, q: '3c', content: reuse(p3q23c) },                     // 3F Q23c
   { exam_id: 6, q: '6a', content: reuse(p3q26a) },                     // 3F Q26a
   { exam_id: 6, q: '6b', content: reuse(p3q26b) },                     // 3F Q26b
+  // Crossover questions: built once, on both papers
+  { exam_id: 3, q: '24', content: p3q24 },
+  { exam_id: 6, q: '4', content: reuse(p3q24) },                       // 3F Q24 (sponsored silence is a sponsored walk on 3H; the picture shows it)
+  { exam_id: 2, q: '24', content: p2q24 },
+  { exam_id: 5, q: '6', content: reuse(p2q24) },                       // 2F Q24
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).

@@ -1289,7 +1289,7 @@ function algEq(a,b){var vs={};a.vars.concat(b.vars).forEach(function(v){vs[v]=1}
 function ansMark(p,val){var t=cleanT(val);if(t==='')return null;var ty=p.type||'num';
  if(ty==='choice'){return +val===p.answer}
  if(ty==='money'){var m=t.replace(/\s+/g,'');var pence=/p$/i.test(m)&&!/^£/.test(m);m=m.replace(/^£/,'').replace(/p$/i,'').replace(/,/g,'');if(!/^-?\d+(\.\d+)?$/.test(m))return null;var v=+m;if(pence)v=v/100;
-  if(/\.\d$/.test(m)&&!pence&&p.strict)return false;return Math.abs(v-p.answer)<0.005}
+  if(/\.\d$/.test(m)&&!pence&&p.strict)return false;if(p.min!=null)return v>=p.min-1e-9&&v<=p.max+1e-9;return Math.abs(v-p.answer)<(p.tol||0)+0.005}
  if(ty==='frac'){var f=toFrac(t);if(!f)return null;var a=toFrac(p.answer);if(Math.abs(fracVal(f)-fracVal(a))>1e-9)return false;
   if(p.form==='fraction'&&!(f.slash||f.mixed)&&a.d!==1)return false;
   if(p.simplest&&(f.dec||(f.slash&&gcd(f.n,f.d)!==1)||(f.mixed&&gcd(f.n,f.d)!==1)))return false;return true}
