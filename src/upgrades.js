@@ -51,6 +51,8 @@ import h3q22 from '../fixups/exam6-q22-dependent-probability.json';
 import h3q20 from '../fixups/exam6-q20-perpendicular-lines.json';
 import h3q19 from '../fixups/exam6-q19-congruence-proof.json';
 import h3q16 from '../fixups/exam6-q16-hemisphere-cylinder.json';
+import h3q8 from '../fixups/exam6-q8-circle-coordinates.json';
+import h3q18 from '../fixups/exam6-q18-sine-area-rule.json';
 
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
@@ -105,6 +107,8 @@ export const UPGRADES = [
   { exam_id: 6, q: '20', content: h3q20 },
   { exam_id: 6, q: '19', content: h3q19 },
   { exam_id: 6, q: '16', content: h3q16 },
+  { exam_id: 6, q: '8', content: h3q8 },
+  { exam_id: 6, q: '18', content: h3q18 },
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
