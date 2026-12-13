@@ -15,12 +15,25 @@ function hist(cls,h,o){o=o||{};const X0=58,Y0=200,W=300,H=170,xmax=cls[cls.lengt
  if(o.fd)for(let y=0;y<=top;y+=1)s+=t(X0-7,Y(y),y,'end');else s+=t(X0-7,Y0,0,'end');
  s+=t(X0+W/2,Y0+33,o.xlab||'Age (years)')+`<text x="16" y="${RR(Y0-H/2)}" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111" transform="rotate(-90 16 ${RR(Y0-H/2)})">Frequency density</text>`;
  return `<svg width="380" height="248" viewBox="0 0 380 248" style="display:block;margin:4px auto 8px;max-width:100%">${s}</svg>`}
+// one bar for Set 1: class from a to b, frequency written in the bar, '?' for the frequency density
+const XL={cm:'Length (cm)',kg:'Mass (kg)',seconds:'Time (seconds)'};
+function bar1(a,w,fr,what){const X0=70,Y0=150,AX=280,bx=X0+60,bw=150,by=Y0-105,b=a+w;let s='';
+ const t=(x,y,v,an,sz,wt)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" dominant-baseline="middle" font-family="Times New Roman,serif" font-size="${sz||14}"${wt?' font-weight="bold"':''} fill="#111">${v}</text>`;
+ s+=`<line x1="${X0}" y1="${by}" x2="${bx}" y2="${by}" stroke="#888" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+ s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${Y0-by}" fill="#cfd8e6" stroke="#1f2a44" stroke-width="1.8"/>`;
+ s+=t(bx+bw/2,by+(Y0-by)/2,'frequency = '+fr,'middle',15,1);
+ s+=`<line x1="${X0}" y1="${Y0}" x2="${X0+AX}" y2="${Y0}" stroke="#111" stroke-width="1.8"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${by-22}" stroke="#111" stroke-width="1.8"/>`;
+ s+=`<line x1="${X0-5}" y1="${by}" x2="${X0}" y2="${by}" stroke="#111" stroke-width="1.6"/>`+t(X0-10,by,'?','end',18,1);
+ [[bx,a],[bx+bw,b]].forEach(([x,v])=>{s+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y0+6}" stroke="#111" stroke-width="1.6"/>`+t(x,Y0+16,v)});
+ const ay=Y0+38;s+=`<line x1="${bx+3}" y1="${ay}" x2="${bx+bw-3}" y2="${ay}" stroke="#1565c0" stroke-width="1.6"/><path d="M${bx} ${ay} l8 -5 v10z M${bx+bw} ${ay} l-8 -5 v10z" fill="#1565c0"/>`+`<rect x="${bx+bw/2-46}" y="${ay-10}" width="92" height="20" fill="#fff"/>`+t(bx+bw/2,ay,'class width','middle',14);
+ s+=t(X0+AX/2,Y0+64,XL[what]||what)+`<text x="20" y="${(by+Y0)/2}" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111" transform="rotate(-90 20 ${(by+Y0)/2})">Frequency density</text>`;
+ return `<svg width="380" height="228" viewBox="0 0 380 228" style="display:block;margin:6px auto 8px;max-width:100%">${s}</svg>`}
 const area=(cls,h,i)=>(cls[i+1]-cls[i])*h[i];
 const nm=(cls,i)=>`${cls[i]} to ${cls[i+1]}`;
 const S1='Frequency density',S2='Reading a frequency from a histogram',S3='Total frequency',S4='When the axis has no numbers',S5='Exam-style: work out the scale first';
 function build(D){const qs=[];
- D[0].forEach(([fr,w,what],k)=>qs.push(Q(S1,k+1,`A class has a width of $${w}$ ${what} and a frequency of $${fr}$.<br>Work out the frequency density.`,[num('',fr/w)],[['M','M1',`for $${fr}\\div${w}$`,''],['A','A1',`$${f(fr/w)}$`,'']],2,
-  `Frequency density $=$ frequency $\\div$ class width<br>$${fr}\\div${w}=\\mathbf{${f(fr/w)}}$`)));
+ D[0].forEach(([fr,w,what,a],k)=>qs.push(Q(S1,k+1,`The diagram shows one bar of a histogram. The class goes from $${a}$ to $${a+w}$ ${what} and has a frequency of $${fr}$.`+bar1(a,w,fr,what)+`Work out the frequency density.`,[num('',fr/w)],[['M','M1',`for $${fr}\\div${w}$`,`class width $${a+w}-${a}=${w}$`],['A','A1',`$${f(fr/w)}$`,'']],2,
+  `Class width $=${a+w}-${a}=${w}$<br>Frequency density $=$ frequency $\\div$ class width<br>$${fr}\\div${w}=\\mathbf{${f(fr/w)}}$`)));
  const [c2,h2,ask2]=D[1];ask2.forEach((i,k)=>{const a=area(c2,h2,i);qs.push(Q(S2,k+1,'The histogram shows the ages of people at a sports club.'+hist(c2,h2,{fd:true})+`How many people were aged ${nm(c2,i)}?`,[num('',a)],[['M','M1',`for $${c2[i+1]-c2[i]}\\times${h2[i]}$`,''],['A','A1',`$${f(a)}$`,'']],2,
   `Frequency $=$ class width $\\times$ frequency density<br>$${c2[i+1]-c2[i]}\\times${h2[i]}=\\mathbf{${f(a)}}$`))});
  D[2].forEach(([c,h],k)=>{const parts=h.map((v,i)=>area(c,h,i)),tot=parts.reduce((a,b)=>a+b,0);qs.push(Q(S3,k+1,'The histogram shows the ages of some people.'+hist(c,h,{fd:true})+'Work out the total number of people.',[num('',tot)],
@@ -35,13 +48,13 @@ function build(D){const qs=[];
    [['M','M1',`for a correct proportion, e.g. $${f(ab)}-${f(as)}=${f(ab-as)}$ units $=${more}$ people`,''],['M','M1','for a frequency for one bar',''],['M','M1','for a complete method for the total',''],['A','A1',`$${f(ans)}$`,'']],4,
    `Area of ${nm(c,big)}: $${f(ab)}$ units. Area of ${nm(c,small)}: $${f(as)}$ units<br>The difference, $${f(ab-as)}$ units, is $${more}$ people, so $1$ unit $=${f(per)}$ people<br>Total area: ${h.map((v,i)=>f(area(c,h,i))).join(' + ')} $=${f(units)}$ units<br>$${f(units)}\\times${f(per)}=\\mathbf{${f(ans)}}$ people`))});
  qs.forEach((q,k)=>q.num=k+1);return qs}
-const qs=build([[[36,12,'cm'],[45,5,'kg'],[28,40,'seconds']],[[0,10,20,40,50],[1.6,3,2,0.4],[2,0,3]],
+const qs=build([[[36,12,'cm',24],[45,5,'kg',60],[28,40,'seconds',40]],[[0,10,20,40,50],[1.6,3,2,0.4],[2,0,3]],
  [[[0,5,15,20,30],[4,2.4,6,1]],[[10,20,25,35,50],[1.2,4,2,0.6]],[[0,20,30,40,70],[0.6,2.2,1.8,0.4]]],
  [[[0,10,30,40,60],[6,4,10,3],0,45,1],[[0,20,25,30,50],[2,8,6,1.5],2,60,0],[[0,5,15,30,40],[4,6,2,5],2,18,'all']],
  [[[0,10,25,30,50],[3,4,9,1.5],2,0,15],[[0,20,30,40,60],[1,5,6,2],2,0,20],[[0,15,25,30,50,70],[2,5.5,8,3,1],2,0,20]]]);
 const exam={parts:[num('',606)],marks:4,ms:[['M','M1','for working with a correct proportion','e.g. $2$ cm² $=30$ people, or $1$ cm² $=15$ people, or a correct frequency density scale'],['M','M1','for a method to find the frequency for one relevant area','e.g. $3\\times2\\times15\\ (=90)$'],['M','M1','for a complete method',''],['A','A1','$606$','']],
  workedAnswer:'Using big squares: the 25 to 30 bar is $1\\times8=8$ and the 0 to 15 bar is $3\\times2=6$<br>The difference, $2$ squares, is $30$ people, so $1$ square $=15$ people<br>Total area: $6+11.2+8+12+3.2=40.4$ squares<br>$40.4\\times15=\\mathbf{606}$ people'};
-const shadowQs=build([[[42,6,'cm'],[30,20,'kg'],[64,8,'seconds']],[[0,5,15,25,45],[2,3.6,1.6,0.4],[1,0,3]],
+const shadowQs=build([[[42,6,'cm',18],[30,20,'kg',40],[64,8,'seconds',16]],[[0,5,15,25,45],[2,3.6,1.6,0.4],[1,0,3]],
  [[[0,10,15,30,40],[1,6,1.4,2.4]],[[20,30,35,40,60],[2.4,5,3,0.8]],[[0,10,20,50,60],[0.8,3.2,1.1,2]]],
  [[[0,10,20,40,50],[5,8,3,4],0,25,2],[[0,5,10,30,40],[6,10,2,3],1,25,2],[[0,10,15,25,45],[3,8,5,1],0,12,'all']],
  [[[0,10,20,25,40],[2,4,10,3],2,0,30],[[0,15,20,30,50],[2,8,4,1],1,0,10],[[0,10,30,35,60],[3,2.5,10,2],2,0,40]]]);
