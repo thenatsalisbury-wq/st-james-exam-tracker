@@ -80,4 +80,4 @@ const INFO2=[[[['s',0,'6 cm'],['s',1,'10 cm'],['a',1,'70°']],1,'two pairs of eq
 const L3=[{S:'H',P:'J',Q:'K',R:'L',M:'U',N:'V',T:'X'},{S:'A',P:'B',Q:'C',R:'D',M:'E',N:'F',T:'G'},EX];
 const shadowQs=build([INFO2,FACTS,[31,26,40],null,[[2,1,3,0],[1,0,2,3],[3,2,1,0]]],L3);
 const shadowExam={question:stem(L3[0])+`<br>Prove that $${L3[0].Q}${L3[0].M}=${L3[0].R}${L3[0].N}$.`+square(L3[0],{tri:true}),parts:proofParts(L3[0],[1,3,0,2]),marks:4,ms:proofMS(L3[0]),workedAnswer:proofWorked(L3[0])};
-process.stdout.write(JSON.stringify({title:'Congruence proof in a square',format:'sets3',sets:[S1,S2,S3,S4,S5],qs:main,exam,shadow:{qs:shadowQs,exam:shadowExam}}));
+process.stdout.write(JSON.stringify({title:'Congruence proof in a square',format:'sets3',teacherMark:'Proof question: students choose each step here, but the written proof (statements with reasons) is best marked by the teacher.',sets:[S1,S2,S3,S4,S5],qs:main,exam,shadow:{qs:shadowQs,exam:shadowExam}}));
