@@ -1057,20 +1057,26 @@ function renderClasses(){API.classes().then(function(L){CLASSES=L;drawClsBar();
  $('tCls').innerHTML=h;
  $('bAddCls').onclick=function(){var n=$('newCls').value.trim();if(!n){$('clsMsg').textContent='Type a class name';return}call('POST','/api/t/classes',{name:n}).then(function(r){CLS=r.id;saveCls();return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})};
  $('tCls').querySelectorAll('[data-sv]').forEach(function(b){b.onclick=function(){var v=$('tCls').querySelector('[data-cn="'+b.dataset.sv+'"]').value.trim();call('PUT','/api/t/classes/'+b.dataset.sv,{name:v}).then(function(){return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})}});
- if($('bLogins'))$('bLogins').onclick=function(){var ids=[].slice.call($('tCls').querySelectorAll('[data-lsc]:checked')).map(function(x){return +x.dataset.lsc});if(!ids.length){$('lsMsg').textContent='Tick at least one class';return}
-  var C=ids.map(function(id){return CLASSES.filter(function(c){return c.id===id})[0]}),n=C.reduce(function(a,c){return a+c.students},0);
-  if(!confirmBox('Give '+n+' student'+(n===1?'':'s')+' in '+C.map(function(c){return c.name}).join(', ')+' new passwords?\n\nTheir current passwords will stop working straight away, and anyone logged in will be logged out.'))return;
-  var btn=this,msg=$('lsMsg'),rows=[],failed=[];btn.disabled=true;
+ // Reset in small batches (2 students per request) with pauses and retries, so a long run never trips Cloudflare's limits.
+ var runLogins=function(groups,msg,btn,suffix){var rows=[],failed=[],total=groups.reduce(function(a,g){return a+g.users.length},0),done=0;btn.disabled=true;
   var lib=window.XLSX?Promise.resolve():new Promise(function(res){var sc=document.createElement('script');sc.src='/lib/xlsx.full.min.js';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
-  var chain=Promise.resolve();
-  C.forEach(function(c){chain=chain.then(function(){msg.textContent='Resetting '+c.name+'…';return API.listStudents(c.id)}).then(function(S){var us=S.map(function(x){return x.username}).sort(),parts=[];for(var i=0;i<us.length;i+=10)parts.push(us.slice(i,i+10));
-    return parts.reduce(function(p,part){return p.then(function(){return call('POST','/api/t/students/reset',{usernames:part}).then(function(r){r.forEach(function(x){rows.push({cls:c.name,u:x.username,p:x.password})})}).catch(function(){failed=failed.concat(part)})})},Promise.resolve())})});
-  chain.then(function(){return lib}).then(function(){
-   var day=new Date().toISOString().slice(0,10),name='St James Exam Tracker logins '+day;
-   if(window.XLSX){var wb=XLSX.utils.book_new(),sheet=function(R){var ws=XLSX.utils.aoa_to_sheet([['Class','Username','Password']].concat(R.map(function(r){return [r.cls,r.u,r.p]})));ws['!cols']=[{wch:10},{wch:14},{wch:16}];return ws};
-    XLSX.utils.book_append_sheet(wb,sheet(rows),'All students');C.forEach(function(c){XLSX.utils.book_append_sheet(wb,sheet(rows.filter(function(r){return r.cls===c.name})),c.name.replace(/[\\\/?*\[\]:]/g,'-').slice(0,31))});XLSX.writeFile(wb,name+'.xlsx')}
-   else{var csv='\ufeffClass,Username,Password\n'+rows.map(function(r){return [r.cls,r.u,r.p].join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove()}
-   btn.disabled=false;msg.innerHTML='✓ '+rows.length+' new password'+(rows.length===1?'':'s')+' downloaded.'+(failed.length?' <b class="bad">Not changed (please try again): '+failed.join(', ')+'</b>':'')}).catch(function(e){btn.disabled=false;msg.textContent='Something went wrong: '+e.message})};
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var send=function(g,part,tries){return call('POST','/api/t/students/reset',{usernames:part}).then(function(r){r.forEach(function(x){rows.push({cls:g.cls,u:x.username,p:x.password})});done+=part.length;msg.textContent='Resetting '+g.cls+'… '+done+' of '+total;return wait(250)})
+   .catch(function(){if(tries<4)return wait(1500*Math.pow(2,tries)).then(function(){return send(g,part,tries+1)});failed.push({cls:g.cls,users:part});done+=part.length})};
+  var chain=Promise.resolve();groups.forEach(function(g){for(var i=0;i<g.users.length;i+=2)(function(part){chain=chain.then(function(){return send(g,part,0)})})(g.users.slice(i,i+2))});
+  return chain.then(function(){return lib}).then(function(){
+   var day=new Date().toISOString().slice(0,10),name='St James Exam Tracker logins '+day+(suffix||''),nf=failed.reduce(function(a,f){return a+f.users.length},0);
+   if(rows.length){if(window.XLSX){var wb=XLSX.utils.book_new(),sheet=function(R){var ws=XLSX.utils.aoa_to_sheet([['Class','Username','Password']].concat(R.map(function(r){return [r.cls,r.u,r.p]})));ws['!cols']=[{wch:10},{wch:14},{wch:16}];return ws};
+    XLSX.utils.book_append_sheet(wb,sheet(rows),'All students');groups.forEach(function(g){var R=rows.filter(function(r){return r.cls===g.cls});if(R.length)XLSX.utils.book_append_sheet(wb,sheet(R),g.cls.replace(/[\\\/?*\[\]:]/g,'-').slice(0,31))});XLSX.writeFile(wb,name+'.xlsx')}
+    else{var csv='﻿Class,Username,Password\n'+rows.map(function(r){return [r.cls,r.u,r.p].join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove()}}
+   btn.disabled=false;
+   msg.innerHTML=(rows.length?'✓ '+rows.length+' new password'+(rows.length===1?'':'s')+' downloaded'+(suffix?' (separate file)':'')+'.':'')+(nf?' <b class="bad">'+nf+' not changed (they keep their old password): '+failed.map(function(f){return f.users.join(', ')}).join(', ')+'.</b> <button class="btn" id="bLoginsRetry" style="padding:4px 12px">Try again for these '+nf+'</button>':'');
+   if(nf)$('bLoginsRetry').onclick=function(){var G=[];failed.forEach(function(f){var g=G.filter(function(x){return x.cls===f.cls})[0];if(!g)G.push(g={cls:f.cls,users:[]});g.users=g.users.concat(f.users)});runLogins(G,msg,this,' (extra)')}})
+  .catch(function(e){btn.disabled=false;msg.textContent='Something went wrong: '+e.message})};
+ if($('bLogins'))$('bLogins').onclick=function(){var ids=[].slice.call($('tCls').querySelectorAll('[data-lsc]:checked')).map(function(x){return +x.dataset.lsc});if(!ids.length){$('lsMsg').textContent='Tick at least one class';return}
+  var C=ids.map(function(id){return CLASSES.filter(function(c){return c.id===id})[0]}),n=C.reduce(function(a,c){return a+c.students},0),btn=this,msg=$('lsMsg');
+  if(!confirmBox('Give '+n+' student'+(n===1?'':'s')+' in '+C.map(function(c){return c.name}).join(', ')+' new passwords?\n\nTheir current passwords will stop working straight away, and anyone logged in will be logged out.'))return;
+  Promise.all(C.map(function(c){return API.listStudents(c.id).then(function(S){return {cls:c.name,users:S.map(function(x){return x.username}).sort()}})})).then(function(G){return runLogins(G,msg,btn)}).catch(function(e){msg.textContent='Something went wrong: '+e.message})};
  $('tCls').querySelectorAll('[data-dc]').forEach(function(b){b.onclick=function(){var c=CLASSES.filter(function(x){return x.id===+b.dataset.dc})[0];if(confirmBox('Delete the class '+c.name+'?'))call('DELETE','/api/t/classes/'+c.id).then(function(){if(CLS===c.id)CLS=null;return loadClasses()}).then(renderClasses).catch(function(e){$('clsMsg').textContent=e.message})}});
 })}
 
