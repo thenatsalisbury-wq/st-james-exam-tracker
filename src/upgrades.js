@@ -144,9 +144,11 @@ import m3q3 from '../fixups/exam3-q3-measuring-angles.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
+// SRC remembers which Foundation upgrade a Higher copy came from, so crossover questions can be marked (see below).
+const SRC = new WeakMap();
 const reuse = (c, o) => { o = o || {}; const r = Object.assign({}, c, { also: o.also || [] });
   if (o.swap) r.exam = JSON.parse(JSON.stringify(c.exam).split(o.swap[0]).join(o.swap[1]));
-  return r; };
+  SRC.set(r, c); return r; };
 export const UPGRADES = [
   { exam_id: 2, q: '21', content: p2q21 },
   { exam_id: 1, q: '25', content: p1q25 },
@@ -327,6 +329,22 @@ export const UPGRADES = [
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
+// Crossover questions: the same upgrade used on a Foundation paper (exams 1-3) and a Higher paper (exams 4-6).
+// Each one gets content.crossover = the matching question(s) on the other tier, e.g. [{ paper: '1H', q: '7' }].
+(function markCrossovers() {
+  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H' };
+  const groups = new Map();
+  UPGRADES.forEach(u => { const src = SRC.get(u.content) || u.content; if (!groups.has(src)) groups.set(src, []); groups.get(src).push(u); });
+  groups.forEach(list => {
+    const tiers = new Set(list.map(u => u.exam_id <= 3 ? 'F' : 'H'));
+    if (tiers.size < 2) return;
+    list.forEach(u => {
+      const other = list.filter(x => (x.exam_id <= 3) !== (u.exam_id <= 3)).map(x => ({ paper: PAPER[x.exam_id], q: x.q }));
+      u.content = Object.assign({}, u.content, { crossover: other });
+    });
+  });
+})();
+
 export async function syncUpgrades(DB) {
   const have = {};
   (await DB.prepare('SELECT exam_id, q, content FROM fixups').all()).results.forEach(r => { have[r.exam_id + '|' + r.q] = r.content; });
