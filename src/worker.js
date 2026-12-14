@@ -459,7 +459,8 @@ async function api(req, env, url) {
         if (ex && r.exam_id === ex && k) { o.content = k; o.content.retrieval = retrievalQs(k); } return o; });
     const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.fixed_at, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
       .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
-        const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at },
+        const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at,
+          pos: d.i || 0, curTries: (d.cur && d.cur.att ? d.cur.att.length : 0), last: (d.res || []).slice(Math.max(0, (d.i || 0) - 6), d.i || 0).map(x => !x ? '' : x.ok ? (x.tries === 1 ? 'g' : 'a') : 'r'), exNow: !!(d.ex && d.ex.tries && !r.fixed) },
           r.fixed === 1 ? retInfo(r.fixed_at, days[r.exam_id + '|' + r.q], d) : {});
         if (ex) o.data = d; return o; });
     return json({ fixups: fx, progress: pr });
