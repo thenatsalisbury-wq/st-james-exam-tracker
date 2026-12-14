@@ -1,7 +1,7 @@
 import { syncUpgrades } from './upgrades.js';
 // St James Exam Tracker — API (Cloudflare Worker + D1)
 // Built from the exam features of Vertexly Statistics, with classes added.
-const SESSION_DAYS = 30;
+const SESSION_DAYS = 30, STUDENT_HOURS = 8;   // students log out after 8 hours, as they often share school computers
 const ITER = 100000;
 const COOKIE = 'sj_s';
 const WORDS = ['otter','cedar','comet','maple','tiger','river','pixel','lemon','orbit','zebra','flint','coral','storm','amber','raven','delta','falcon','willow','harbor','ember','glacier','meadow','quartz','summit'];
@@ -117,12 +117,13 @@ async function api(req, env, url) {
       return err('Username or password not recognised', 401);
     }
     await DB.prepare('DELETE FROM login_fails WHERE k = ?').bind('u:' + u).run();
-    const token = randHex(32);
+    const token = randHex(32), life = row.role === 'student' ? STUDENT_HOURS * 36e5 : SESSION_DAYS * 864e5;
     await DB.batch([
       DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),
-      DB.prepare('INSERT INTO sessions (token, username, expires_at) VALUES (?, ?, ?)').bind(token, u, Date.now() + SESSION_DAYS * 864e5)
+      DB.prepare('INSERT INTO sessions (token, username, expires_at) VALUES (?, ?, ?)').bind(token, u, Date.now() + life),
+      DB.prepare('UPDATE users SET last_login = ? WHERE username = ?').bind(Date.now(), u)
     ]);
-    return json({ username: u, role: row.role }, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
+    return json({ username: u, role: row.role }, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.round(life / 1000)}` });
   }
   if (p === '/api/logout' && m === 'POST') {
     const t = cookie(req, COOKIE); if (t) await DB.prepare('DELETE FROM sessions WHERE token = ?').bind(t).run();
@@ -268,8 +269,8 @@ async function api(req, env, url) {
   // Students
   if (p === '/api/t/students' && m === 'GET') {
     const c = clsId(url.searchParams.get('cls'));
-    const rows = c ? (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' AND class_id = ? ORDER BY username").bind(c).all()).results
-      : (await DB.prepare("SELECT username, class_id cls FROM users WHERE role = 'student' ORDER BY username").all()).results;
+    const rows = c ? (await DB.prepare("SELECT username, class_id cls, last_login FROM users WHERE role = 'student' AND class_id = ? ORDER BY username").bind(c).all()).results
+      : (await DB.prepare("SELECT username, class_id cls, last_login FROM users WHERE role = 'student' ORDER BY username").all()).results;
     return json(rows);
   }
   if (p === '/api/t/students' && m === 'POST') {
@@ -500,7 +501,7 @@ async function route(req, env) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/papers/')) return new Response('Not found', { status: 404 });
     if (url.pathname.startsWith('/api/')) {
-      try { return await api(req, env, url); } catch (e) { console.error(e); return err('Server error', 500); }
+      try { return await api(req, env, url); } catch (e) { console.error(e); return err('The site is busy. Please try again.', 503); }
     }
     return env.ASSETS.fetch(req);
   }
