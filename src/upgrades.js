@@ -142,6 +142,7 @@ import m2q12a from '../fixups/exam2-q12a-multiplying-fractions.json';
 import m3q2 from '../fixups/exam3-q2-multiples.json';
 import m3q3 from '../fixups/exam3-q3-measuring-angles.json';
 import y10h3exam from '../fixups/exam9-y10-3h-exam-questions.json';
+import y9f3exam from '../fixups/exam8-y9-3f-exam-questions.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -330,9 +331,12 @@ export const UPGRADES = [
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
-// Y10 Mock 1 Paper 3F (exam 7) and Y9 Mock 1 Paper 3F (exam 8) are the same paper as Y11 Mock 1 Paper 3F (exam 3), so they get every 3F upgrade.
+// Y10 Mock 1 Paper 3F (exam 7) is the same paper as Y11 Mock 1 Paper 3F (exam 3), so it gets every 3F upgrade.
 const Y11_3F = UPGRADES.filter(u => u.exam_id === 3);
-[7, 8].forEach(id => Y11_3F.forEach(u => UPGRADES.push({ exam_id: id, q: u.q, content: u.content })));
+Y11_3F.forEach(u => UPGRADES.push({ exam_id: 7, q: u.q, content: u.content }));
+// Y9 Mock 1 Paper 3F (exam 8) is a very similar paper to Y11 Mock 1 Paper 3F: same topics and question numbers, different numbers in the
+// questions. It gets every 3F upgrade, with the exam question answers and mark schemes for its own paper.
+Y11_3F.forEach(u => { const c = Object.assign({}, u.content, { exam: y9f3exam[u.q] }); SRC.set(c, SRC.get(u.content) || u.content); UPGRADES.push({ exam_id: 8, q: u.q, content: c }); });
 // Y10 Mock 1 Paper 3H (exam 9) is a very similar paper to Y11 Mock 1 Paper 3H (exam 6): same topics and question numbers,
 // different numbers in the questions. It gets every 3H upgrade, with the exam question answers and mark schemes for its own paper.
 const Y11_3H = UPGRADES.filter(u => u.exam_id === 6);

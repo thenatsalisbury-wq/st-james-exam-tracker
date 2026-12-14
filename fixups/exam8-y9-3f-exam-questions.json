@@ -1,0 +1,1189 @@
+{
+ "21a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "(a) Display",
+    "unit": "",
+    "answer": 3.827591331,
+    "min": 3.827,
+    "max": 3.828,
+    "show": "3.827591331"
+   },
+   {
+    "type": "num",
+    "label": "(b) 3 s.f.",
+    "unit": "",
+    "answer": 3.83,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "(a) for a correct partial calculation",
+    "eg $1.4^3=2.744$ or $\\sqrt{43.56}=6.6$ or $6.6-3.1=3.5$ or $1.9\\times1.7=3.23$"
+   ],
+   [
+    "A",
+    "A1",
+    "(a) $3.827$ to $3.828$",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) $3.83$",
+    "ft from (a)"
+   ]
+  ],
+  "workedAnswer": "(a) $1.4^3=2.744$<br>Top: $\\sqrt{43.56}-3.1=6.6-3.1=3.5$, bottom: $1.9\\times1.7=3.23$<br>$2.744+3.5\\div3.23$<br>Display: $\\mathbf{3.827591331}$<br>(b) $\\mathbf{3.83}$ (the next digit is $7$, so round up)"
+ },
+ "22a": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "(a) Which inequality is shown?",
+    "options": [
+     "$x\\leqslant 3$",
+     "$x\\lt 3$",
+     "$x\\gt 3$",
+     "$x\\geqslant 3$"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "label": "(b) Which number line shows $-2\\leqslant y\\lt 4$?<div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">A</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">B</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">C</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">D</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"margin-top:4px\">Choose A, B, C or D</div>",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(a) $x\\leqslant 3$",
+    "oe eg $3\\geqslant x$; a letter must be shown"
+   ],
+   [
+    "B",
+    "B2",
+    "(b) fully correct diagram",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) (B1) line from $-2$ to $4$, or filled circle at $-2$, or open circle at $4$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(a) Filled circle at $3$: $3$ <b>is</b> included, so $\\leqslant$<br>The arrow points left, to smaller numbers<br>$\\mathbf{x\\leqslant 3}$<br>(b) $-2$ is included: <b>filled</b> circle<br>$4$ is not included: <b>open</b> circle<svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg>"
+ },
+ "23a": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "",
+    "unit": "",
+    "answer": "5"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$5$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$0.2=\\frac{1}{5}$, so flip it: $\\frac{5}{1}=\\mathbf{5}$<br>(Check: $1\\div0.2=5$)"
+ },
+ "23b": {
+  "parts": [
+   {
+    "type": "alg",
+    "form": "power",
+    "label": "",
+    "unit": "",
+    "answer": "5^210"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$5^{210}$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "A power of a power: multiply the powers<br>$30\\times7=210$, so $\\mathbf{5^{210}}$"
+ },
+ "23c": {
+  "parts": [
+   {
+    "type": "alg",
+    "form": "power",
+    "label": "",
+    "unit": "",
+    "answer": "2^60"
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $2^{30}$ or $90-10-20$",
+    "or $2^{80}\\div2^{20}$ oe"
+   ],
+   [
+    "A",
+    "A1",
+    "$2^{60}$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Bottom: $2^{10}\\times2^{20}=2^{30}$<br>$90-30=60$, so $\\mathbf{2^{60}}$"
+ },
+ "24": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Mean",
+    "answer": 23
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $5$ products $f\\times x$ using midpoints (or values in the intervals)",
+    "eg $8\\times5$, $16\\times15$, $11\\times25$, $8\\times35$, $7\\times45$ or $1150$"
+   ],
+   [
+    "M",
+    "M1",
+    "for $\\Sigma fx\\div50$",
+    "eg $1150\\div50$"
+   ],
+   [
+    "A",
+    "A1",
+    "$23$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Midpoints: $5,\\ 15,\\ 25,\\ 35,\\ 45$<br>$8\\times5=40$, $16\\times15=240$, $11\\times25=275$, $8\\times35=280$, $7\\times45=315$<br>Total $=1150$<br>Mean $\\approx1150\\div50=\\mathbf{\\text{£}23}$"
+ },
+ "25": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Volume",
+    "unit": "cm³",
+    "answer": 200,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for $80\\times4\\ (=320)$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for $320\\div2\\div0.8$",
+    "oe, e.g. $160\\div0.8$"
+   ],
+   [
+    "A",
+    "A1",
+    "$200$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Mass of the metal bar $=4\\times80=320\\text{ g}$<br>Mass of the sphere $=320\\div2=160\\text{ g}$<br>Volume of the sphere $=160\\div0.8=\\mathbf{200\\text{ cm}^3}$"
+ },
+ "26a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "",
+    "unit": "mm³",
+    "answer": 75000,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$75\\,000$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$1\\ \\text{cm}^3=1000\\ \\text{mm}^3$<br>$75\\times1000=\\mathbf{75\\,000}\\ \\text{mm}^3$"
+ },
+ "26b": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$450$ km =",
+    "unit": "m",
+    "answer": 450000,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "$1$ hour =",
+    "unit": "seconds",
+    "answer": 3600,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "$450\\,000\\div3600=$",
+    "unit": "m/s",
+    "answer": 125,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $450\\times1000\\ (=450\\,000)$ or $\\div3600$",
+    "or $\\div60\\div60$"
+   ],
+   [
+    "A",
+    "A1",
+    "$450\\,000\\div3600=125$",
+    "with full working"
+   ]
+  ],
+  "workedAnswer": "$450$ km $=450\\times1000=450\\,000$ m<br>$1$ hour $=60\\times60=3600$ seconds<br>$450\\,000\\div3600=\\mathbf{125}$ m/s ✓"
+ },
+ "27": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Price",
+    "answer": 9500
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $7600\\div0.8$",
+    "or $7600\\div80\\times100$ oe"
+   ],
+   [
+    "A",
+    "A1",
+    "$9500$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Lethna pays $100\\%-20\\%=80\\%$ of the price<br>$80\\%=\\text{£}7600$, so price $=7600\\div0.8=\\mathbf{\\text{£}9500}$"
+ },
+ "28": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "circumference =",
+    "unit": "",
+    "answer": 40.8,
+    "min": 40.8,
+    "max": 40.85,
+    "show": "40.8"
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for one side of the triangle, e.g. $11-6\\,(=5)$ or $15-3\\,(=12)$",
+    "or half lengths, e.g. $2.5$ and $6$"
+   ],
+   [
+    "P",
+    "P1",
+    "for starting to find the diameter, e.g. $5^2+12^2\\,(=169)$",
+    "or the radius: $2.5^2+6^2\\,(=42.25)$"
+   ],
+   [
+    "P",
+    "P1",
+    "for the diameter $\\sqrt{169}\\,(=13)$",
+    "or the radius $6.5$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $\\pi\\times13$",
+    "or $2\\pi\\times6.5$"
+   ],
+   [
+    "A",
+    "A1",
+    "$40.8$",
+    "accept $40.8$ to $40.85$"
+   ]
+  ],
+  "workedAnswer": "$AC=15-3=12$ and $CB=11-6=5$<br>$AB^2=12^2+5^2=169$, so $AB=13$ (the diameter)<br>Circumference $=\\pi\\times13=40.8407...=\\mathbf{40.8}$"
+ },
+ "1": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "Fraction",
+    "unit": "",
+    "answer": "21/100"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$\\frac{21}{100}$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$21\\%=\\mathbf{\\frac{21}{100}}$"
+ },
+ "2": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Which is a multiple of $7$ that is even?",
+    "options": [
+     "$21$",
+     "$14$",
+     "$7$",
+     "$12$"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "eg $14$, $28$, $42$",
+    "any even multiple of $7$"
+   ]
+  ],
+  "workedAnswer": "Multiples of $7$: $7,\\ 14,\\ 21,\\ 28,\\ldots$<br>Even ones: $\\mathbf{14}$, $28$, $42$, …"
+ },
+ "3": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Angle",
+    "unit": "°",
+    "answer": 152,
+    "min": 150,
+    "max": 154,
+    "show": "152"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$150$ to $154$",
+    ""
+   ]
+  ],
+  "workedAnswer": "The angle is obtuse (more than $90°$). Put the centre of the protractor on the corner, line up $0$ with the horizontal line, and read about $\\mathbf{152°}$"
+ },
+ "4": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "",
+    "unit": "",
+    "answer": "2m",
+    "show": "2m"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$2m$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$4+1-3=2$: $\\mathbf{2m}$"
+ },
+ "5": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Choose the order",
+    "options": [
+     "$0.3,\\ 0.03,\\ 0.36,\\ 0.306$",
+     "$0.03,\\ 0.3,\\ 0.36,\\ 0.306$",
+     "$0.03,\\ 0.3,\\ 0.306,\\ 0.36$",
+     "$0.36,\\ 0.306,\\ 0.3,\\ 0.03$"
+    ],
+    "answer": 2
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$0.03,\\ 0.3,\\ 0.306,\\ 0.36$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Same length: $0.300,\\ 0.360,\\ 0.306,\\ 0.030$<br>In order: $\\mathbf{0.03,\\ 0.3,\\ 0.306,\\ 0.36}$"
+ },
+ "6": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Which bar chart shows Amna's hours correctly?<div style=\"display:flex;align-items:center;gap:6px;margin:4px 0\"><b style=\"font-size:17px;width:18px\">A</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 290 160\" width=\"290\" style=\"max-width:100%;display:block\" font-family=\"Arial\" font-size=\"10\"><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"141\" text-anchor=\"end\">0</text><line x1=\"30\" y1=\"125\" x2=\"284\" y2=\"125\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"112\" x2=\"284\" y2=\"112\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"115\" text-anchor=\"end\">2</text><line x1=\"30\" y1=\"99\" x2=\"284\" y2=\"99\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"86\" x2=\"284\" y2=\"86\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"89\" text-anchor=\"end\">4</text><line x1=\"30\" y1=\"73\" x2=\"284\" y2=\"73\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"60\" x2=\"284\" y2=\"60\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"63\" text-anchor=\"end\">6</text><line x1=\"30\" y1=\"47\" x2=\"284\" y2=\"47\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"34\" x2=\"284\" y2=\"34\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"37\" text-anchor=\"end\">8</text><line x1=\"30\" y1=\"21\" x2=\"284\" y2=\"21\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"8\" x2=\"284\" y2=\"8\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"11\" text-anchor=\"end\">10</text><rect x=\"44\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"61\" y=\"151\" text-anchor=\"middle\">Mon</text><rect x=\"92\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"109\" y=\"151\" text-anchor=\"middle\">Tue</text><rect x=\"140\" y=\"73\" width=\"34\" height=\"65\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"157\" y=\"151\" text-anchor=\"middle\">Wed</text><rect x=\"188\" y=\"86\" width=\"34\" height=\"52\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"205\" y=\"151\" text-anchor=\"middle\">Thu</text><rect x=\"236\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"253\" y=\"151\" text-anchor=\"middle\">Fri</text><line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"138\" stroke=\"#111\"/><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#111\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:4px 0\"><b style=\"font-size:17px;width:18px\">B</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 290 160\" width=\"290\" style=\"max-width:100%;display:block\" font-family=\"Arial\" font-size=\"10\"><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"141\" text-anchor=\"end\">0</text><line x1=\"30\" y1=\"125\" x2=\"284\" y2=\"125\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"112\" x2=\"284\" y2=\"112\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"115\" text-anchor=\"end\">2</text><line x1=\"30\" y1=\"99\" x2=\"284\" y2=\"99\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"86\" x2=\"284\" y2=\"86\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"89\" text-anchor=\"end\">4</text><line x1=\"30\" y1=\"73\" x2=\"284\" y2=\"73\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"60\" x2=\"284\" y2=\"60\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"63\" text-anchor=\"end\">6</text><line x1=\"30\" y1=\"47\" x2=\"284\" y2=\"47\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"34\" x2=\"284\" y2=\"34\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"37\" text-anchor=\"end\">8</text><line x1=\"30\" y1=\"21\" x2=\"284\" y2=\"21\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"8\" x2=\"284\" y2=\"8\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"11\" text-anchor=\"end\">10</text><rect x=\"44\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"61\" y=\"151\" text-anchor=\"middle\">Mon</text><rect x=\"92\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"109\" y=\"151\" text-anchor=\"middle\">Tue</text><rect x=\"140\" y=\"73\" width=\"34\" height=\"65\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"157\" y=\"151\" text-anchor=\"middle\">Wed</text><rect x=\"188\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"205\" y=\"151\" text-anchor=\"middle\">Thu</text><rect x=\"236\" y=\"86\" width=\"34\" height=\"52\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"253\" y=\"151\" text-anchor=\"middle\">Fri</text><line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"138\" stroke=\"#111\"/><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#111\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:4px 0\"><b style=\"font-size:17px;width:18px\">C</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 290 160\" width=\"290\" style=\"max-width:100%;display:block\" font-family=\"Arial\" font-size=\"10\"><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"141\" text-anchor=\"end\">0</text><line x1=\"30\" y1=\"125\" x2=\"284\" y2=\"125\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"112\" x2=\"284\" y2=\"112\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"115\" text-anchor=\"end\">2</text><line x1=\"30\" y1=\"99\" x2=\"284\" y2=\"99\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"86\" x2=\"284\" y2=\"86\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"89\" text-anchor=\"end\">4</text><line x1=\"30\" y1=\"73\" x2=\"284\" y2=\"73\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"60\" x2=\"284\" y2=\"60\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"63\" text-anchor=\"end\">6</text><line x1=\"30\" y1=\"47\" x2=\"284\" y2=\"47\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"34\" x2=\"284\" y2=\"34\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"37\" text-anchor=\"end\">8</text><line x1=\"30\" y1=\"21\" x2=\"284\" y2=\"21\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"8\" x2=\"284\" y2=\"8\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"11\" text-anchor=\"end\">10</text><rect x=\"44\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"61\" y=\"151\" text-anchor=\"middle\">Mon</text><rect x=\"92\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"109\" y=\"151\" text-anchor=\"middle\">Tue</text><rect x=\"140\" y=\"73\" width=\"34\" height=\"65\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"157\" y=\"151\" text-anchor=\"middle\">Wed</text><rect x=\"188\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"205\" y=\"151\" text-anchor=\"middle\">Thu</text><rect x=\"236\" y=\"86\" width=\"34\" height=\"52\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"253\" y=\"151\" text-anchor=\"middle\">Fri</text><line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"138\" stroke=\"#111\"/><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#111\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:4px 0\"><b style=\"font-size:17px;width:18px\">D</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 290 160\" width=\"290\" style=\"max-width:100%;display:block\" font-family=\"Arial\" font-size=\"10\"><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"141\" text-anchor=\"end\">0</text><line x1=\"30\" y1=\"125\" x2=\"284\" y2=\"125\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"112\" x2=\"284\" y2=\"112\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"115\" text-anchor=\"end\">2</text><line x1=\"30\" y1=\"99\" x2=\"284\" y2=\"99\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"86\" x2=\"284\" y2=\"86\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"89\" text-anchor=\"end\">4</text><line x1=\"30\" y1=\"73\" x2=\"284\" y2=\"73\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"60\" x2=\"284\" y2=\"60\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"63\" text-anchor=\"end\">6</text><line x1=\"30\" y1=\"47\" x2=\"284\" y2=\"47\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"34\" x2=\"284\" y2=\"34\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"37\" text-anchor=\"end\">8</text><line x1=\"30\" y1=\"21\" x2=\"284\" y2=\"21\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"8\" x2=\"284\" y2=\"8\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"11\" text-anchor=\"end\">10</text><rect x=\"44\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"61\" y=\"151\" text-anchor=\"middle\">Mon</text><rect x=\"92\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"109\" y=\"151\" text-anchor=\"middle\">Tue</text><rect x=\"140\" y=\"86\" width=\"34\" height=\"52\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"157\" y=\"151\" text-anchor=\"middle\">Wed</text><rect x=\"188\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"205\" y=\"151\" text-anchor=\"middle\">Thu</text><rect x=\"236\" y=\"73\" width=\"34\" height=\"65\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"253\" y=\"151\" text-anchor=\"middle\">Fri</text><line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"138\" stroke=\"#111\"/><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#111\"/></svg></div></div><div style=\"margin-top:4px\">Choose A, B, C or D</div>",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B3",
+    "fully correct bar chart: $5$ bars of equal width with equal gaps, correct heights, labelled axes and scale",
+    "B2 for $4$ bars correct, or all correct with no labels<br>B1 for a correct scale and labels"
+   ]
+  ],
+  "workedAnswer": "Heights $9,9,5,8,4$, with equal widths and gaps, the days labelled and a scale up the side:<div style=\"display:flex;justify-content:center\"><svg viewBox=\"0 0 290 160\" width=\"290\" style=\"max-width:100%;display:block\" font-family=\"Arial\" font-size=\"10\"><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"141\" text-anchor=\"end\">0</text><line x1=\"30\" y1=\"125\" x2=\"284\" y2=\"125\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"112\" x2=\"284\" y2=\"112\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"115\" text-anchor=\"end\">2</text><line x1=\"30\" y1=\"99\" x2=\"284\" y2=\"99\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"86\" x2=\"284\" y2=\"86\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"89\" text-anchor=\"end\">4</text><line x1=\"30\" y1=\"73\" x2=\"284\" y2=\"73\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"60\" x2=\"284\" y2=\"60\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"63\" text-anchor=\"end\">6</text><line x1=\"30\" y1=\"47\" x2=\"284\" y2=\"47\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"34\" x2=\"284\" y2=\"34\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"37\" text-anchor=\"end\">8</text><line x1=\"30\" y1=\"21\" x2=\"284\" y2=\"21\" stroke=\"#eceff3\"/><line x1=\"30\" y1=\"8\" x2=\"284\" y2=\"8\" stroke=\"#c9d1dc\"/><text x=\"26\" y=\"11\" text-anchor=\"end\">10</text><rect x=\"44\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"61\" y=\"151\" text-anchor=\"middle\">Mon</text><rect x=\"92\" y=\"21\" width=\"34\" height=\"117\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"109\" y=\"151\" text-anchor=\"middle\">Tue</text><rect x=\"140\" y=\"73\" width=\"34\" height=\"65\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"157\" y=\"151\" text-anchor=\"middle\">Wed</text><rect x=\"188\" y=\"34\" width=\"34\" height=\"104\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"205\" y=\"151\" text-anchor=\"middle\">Thu</text><rect x=\"236\" y=\"86\" width=\"34\" height=\"52\" fill=\"#90caf9\" stroke=\"#1f2a44\"/><text x=\"253\" y=\"151\" text-anchor=\"middle\">Fri</text><line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"138\" stroke=\"#111\"/><line x1=\"30\" y1=\"138\" x2=\"284\" y2=\"138\" stroke=\"#111\"/></svg></div>",
+  "teacherMark": "On paper, check the labels, the scale and the gaps between bars."
+ },
+ "7a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "(a) Dots in Pattern 4",
+    "unit": "",
+    "answer": 13,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "(b) Dots in Pattern 8",
+    "unit": "",
+    "answer": 25,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(a) Pattern 4 drawn correctly ($13$ dots)",
+    ""
+   ],
+   [
+    "M",
+    "M1",
+    "(b) for continuing the pattern or $3n+1$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "(b) $25$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Patterns have $4$, $7$, $10$ dots: $3$ more each time<br>(a) Pattern $4$: $\\mathbf{13}$ dots<br>(b) $13,\\ 16,\\ 19,\\ 22,\\ 25$: Pattern $8$ has $\\mathbf{25}$ dots (or $3\\times8+1=25$)"
+ },
+ "8": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Total",
+    "unit": "cm",
+    "answer": 380,
+    "tol": 0
+   },
+   {
+    "type": "choice",
+    "label": "Is Kirsty correct?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $3\\times60\\ (=180)$ or $2\\times100\\ (=200)$",
+    ""
+   ],
+   [
+    "M",
+    "M1",
+    "for $180+200$",
+    ""
+   ],
+   [
+    "C",
+    "C1",
+    "Yes, with $380$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$3\\times60=180$ cm and $2\\times1$ m $=200$ cm<br>$180+200=380$ cm<br>$380$ is less than $400$, so <b>yes, Kirsty is correct</b>"
+ },
+ "9a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "(a) Lowest",
+    "unit": "°C",
+    "answer": -6,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "(b) Difference",
+    "unit": "°C",
+    "answer": 5,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "(c) Sunday",
+    "unit": "°C",
+    "answer": 4,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(a) $-6$",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) $5$",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(c) $4$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(a) $\\mathbf{-6}$°C<br>(b) From $-4$ up to $1$: $\\mathbf{5}$°C<br>(c) $-2+6=\\mathbf{4}$°C"
+ },
+ "10": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "Fraction",
+    "unit": "",
+    "answer": "3/5",
+    "simplest": true
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $\\frac{180}{300}$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$\\frac{3}{5}$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$\\frac{180}{300}$, divide by $60$: $\\mathbf{\\frac{3}{5}}$"
+ },
+ "11": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "",
+    "unit": "",
+    "answer": 5.9
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for the time 2 hours 45 minutes ($165$ minutes)",
+    ""
+   ],
+   [
+    "M",
+    "M1",
+    "for $7\\times0.50\\ (=3.50)$",
+    "7 extra lots of 15 minutes"
+   ],
+   [
+    "A",
+    "A1",
+    "£5.90",
+    ""
+   ]
+  ],
+  "workedAnswer": "11 45 to 12 00 is 15 minutes, then on to 14 30 is 2 hours 30 minutes<br>Total: <b>2 hours 45 minutes</b><br>The first hour costs £2.40<br>Extra time: 1 hour 45 minutes $=105$ minutes $=7$ lots of 15 minutes<br>$7\\times£0.50=£3.50$<br>Total: $£2.40+£3.50=\\mathbf{£5.90}$"
+ },
+ "12": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Choose a pair",
+    "options": [
+     "$1$ and $23$",
+     "$9$ and $15$",
+     "$5$ and $19$",
+     "$3$ and $21$"
+    ],
+    "answer": 2
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for one prime less than $24$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "eg $5$ and $19$, $7$ and $17$, or $11$ and $13$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$5$ and $19$ are both prime and add to $24$ (so do $7$ and $17$, and $11$ and $13$)<br>$1$ is not prime; $9$, $15$ and $21$ are not prime"
+ },
+ "13a": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Which one is the formula? Look at each answer, then choose one",
+    "options": [
+     "$3n+8=2$",
+     "$P=2(l+w)$",
+     "$2a-5b$",
+     "$3c+c+2c=6c$",
+     "$2y-7\\gt 11$"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$P=2(l+w)$ ticked",
+    "only"
+   ]
+  ],
+  "workedAnswer": "A formula links different quantities, with one of them written on its own: $\\mathbf{P=2(l+w)}$ (the perimeter of a rectangle)<br>$3n+8=2$ is an equation, $2a-5b$ an expression, $3c+c+2c=6c$ an identity, $2y-7>11$ an inequality"
+ },
+ "13b": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "(b) Expression",
+    "unit": "",
+    "answer": "12m",
+    "show": "12m"
+   },
+   {
+    "type": "num",
+    "label": "(c) $x$ =",
+    "unit": "",
+    "answer": 4,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(b) $12m$",
+    "oe"
+   ],
+   [
+    "M",
+    "M1",
+    "(c) for $3x=12$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "(c) $4$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(b) $m$ boxes of $12$: $\\mathbf{12m}$<br>(c) $3x+8=20$, subtract $8$: $3x=12$, divide by $3$: $x=\\mathbf{4}$"
+ },
+ "14": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "(1) What is wrong with the leaves?",
+    "options": [
+     "The value $44$ is missing",
+     "There should be a stem of $6$",
+     "The leaves in the 2 row are not in order",
+     "The leaves in the 5 row are not in order"
+    ],
+    "answer": 3
+   },
+   {
+    "type": "choice",
+    "label": "(2) What else is wrong?",
+    "options": [
+     "The key should say $1\\,|\\,5$ represents $1.5$",
+     "The key should say $15$ cm, not $15$ sticks",
+     "There is no key",
+     "The stems should go up in $5$s"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "leaves in the 5 row not in order",
+    "$6,\\ 3$ should be $3,\\ 6$"
+   ],
+   [
+    "B",
+    "B1",
+    "key is wrong: should be $15$ cm (not sticks)",
+    ""
+   ]
+  ],
+  "workedAnswer": "(1) The 5 row shows $6,\\ 3$ but the leaves should be in order: <b>$3,\\ 6$</b><br>(2) The sticks are measured in cm, so the key should say <b>$1\\,|\\,5$ represents $15$ cm</b>"
+ },
+ "15": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Total cost £",
+    "unit": "",
+    "answer": 216,
+    "tol": 0,
+    "min": 210,
+    "max": 222,
+    "show": "216"
+   },
+   {
+    "type": "choice",
+    "label": "Look at each answer, then choose one",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 4,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for the total $\\$75+\\$140+\\$85\\ (=\\$300)$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for reading a pair from the graph, e.g. $\\$50=£36$",
+    "£35 to £37"
+   ],
+   [
+    "P",
+    "P1",
+    "for $36\\times6$ oe",
+    "£210 to £222"
+   ],
+   [
+    "C",
+    "C1",
+    "No, with £216",
+    "supported by working"
+   ]
+  ],
+  "workedAnswer": "Total: $\\$75+\\$140+\\$85=\\$300$<br>From the graph $\\$50=£36$, and $\\$300$ is $6$ lots of $\\$50$<br>$36\\times6=£216$<br>£216 is more than £200, so <b>No</b> (she is £16 short)"
+ },
+ "16": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Cost",
+    "answer": 5.44
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $3.40\\div5\\ (=0.68)$",
+    "or a complete method"
+   ],
+   [
+    "A",
+    "A1",
+    "$\\text{£}5.44$",
+    ""
+   ]
+  ],
+  "workedAnswer": "One pen: $\\text{£}3.40\\div5=\\text{£}0.68$<br>$8$ pens: $0.68\\times8=\\mathbf{\\text{£}5.44}$"
+ },
+ "17a": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "(a)",
+    "unit": "",
+    "answer": "15w-12",
+    "show": "15w−12",
+    "form": "expanded"
+   },
+   {
+    "type": "alg",
+    "label": "(b)",
+    "unit": "",
+    "answer": "x(x+3)",
+    "show": "x(x+3)",
+    "form": "factorised"
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(a) $15w-12$",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) $x(x+3)$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(a) $3\\times5w-3\\times4=\\mathbf{15w-12}$<br>(b) Both terms have $x$: $\\mathbf{x(x+3)}$"
+ },
+ "18": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Sweets Galore",
+    "unit": "",
+    "answer": 2.46
+   },
+   {
+    "type": "money",
+    "label": "Carol's Chocolate Shop",
+    "unit": "",
+    "answer": 2.45
+   },
+   {
+    "type": "choice",
+    "label": "Cheaper at",
+    "options": [
+     "Sweets Galore",
+     "Carol's Chocolate Shop"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 4,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $3.69\\div3\\ (=1.23)$",
+    "or $3.69\\times\\frac23$"
+   ],
+   [
+    "M",
+    "M1",
+    "for $0.3\\times3.50\\ (=1.05)$",
+    "or $0.7\\times3.50$"
+   ],
+   [
+    "A",
+    "A1",
+    "£2.46 and £2.45",
+    ""
+   ],
+   [
+    "C",
+    "C1",
+    "Carol's Chocolate Shop, with both prices",
+    ""
+   ]
+  ],
+  "workedAnswer": "<b>Sweets Galore:</b> $£3.69\\div3=£1.23$ off, $£3.69-£1.23=£2.46$<br><b>Carol's:</b> $30\\%$ of $£3.50=£1.05$ off, $£3.50-£1.05=£2.45$<br>£2.45 < £2.46, so it is cheaper at <b>Carol's Chocolate Shop</b> (by 1p)"
+ },
+ "19": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$y$ =",
+    "unit": "",
+    "answer": 100,
+    "tol": 0
+   }
+  ],
+  "marks": 4,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for $360-125-75\\ (=160)$",
+    "$w+x$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $x=160\\div4\\ (=40)$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for $180-2\\times40$",
+    "angle $EAD=x$"
+   ],
+   [
+    "A",
+    "A1",
+    "$100$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$w+x=360-125-75=160$<br>$w:x=3:1$ is $4$ parts, so $x=160\\div4=40$<br>$EA=ED$, so angle $EAD=$ angle $EDA=40°$<br>$y=180-40-40=\\mathbf{100}$"
+ },
+ "20a": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Which picture is correct? Look at each one, then choose",
+    "options": [
+     "<svg width=\"176\" height=\"176\" viewBox=\"0 0 176 176\" style=\"display:block;margin:0 auto 6px;max-width:100%\"><clipPath id=\"r80\"><rect x=\"16\" y=\"16\" width=\"144\" height=\"144\"/></clipPath><line x1=\"16\" y1=\"160\" x2=\"16\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"28\" y1=\"160\" x2=\"28\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"52\" y1=\"160\" x2=\"52\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"64\" y1=\"160\" x2=\"64\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"76\" y1=\"160\" x2=\"76\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"160\" x2=\"100\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"112\" y1=\"160\" x2=\"112\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"124\" y1=\"160\" x2=\"124\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"136\" y1=\"160\" x2=\"136\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"160\" x2=\"148\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"148\" x2=\"160\" y2=\"148\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"136\" x2=\"160\" y2=\"136\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"124\" x2=\"160\" y2=\"124\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"112\" x2=\"160\" y2=\"112\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"160\" y2=\"88\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"64\" x2=\"160\" y2=\"64\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"16\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"10\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"112,76 136,76 136,40\" fill=\"rgba(120,140,170,.3)\" stroke=\"#222\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r80)\"/><circle cx=\"112\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/><text x=\"128\" y=\"64\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"12\" font-weight=\"600\" stroke=\"white\" stroke-width=\"3\" paint-order=\"stroke\" fill=\"#222\">A</text><polygon points=\"100,112 100,136 136,136\" fill=\"rgba(30,110,220,.35)\" stroke=\"#1565c0\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r80)\"/><circle cx=\"100\" cy=\"112\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"100\" cy=\"136\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"136\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/></svg>",
+     "<svg width=\"176\" height=\"176\" viewBox=\"0 0 176 176\" style=\"display:block;margin:0 auto 6px;max-width:100%\"><clipPath id=\"r81\"><rect x=\"16\" y=\"16\" width=\"144\" height=\"144\"/></clipPath><line x1=\"16\" y1=\"160\" x2=\"16\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"28\" y1=\"160\" x2=\"28\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"52\" y1=\"160\" x2=\"52\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"64\" y1=\"160\" x2=\"64\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"76\" y1=\"160\" x2=\"76\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"160\" x2=\"100\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"112\" y1=\"160\" x2=\"112\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"124\" y1=\"160\" x2=\"124\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"136\" y1=\"160\" x2=\"136\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"160\" x2=\"148\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"148\" x2=\"160\" y2=\"148\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"136\" x2=\"160\" y2=\"136\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"124\" x2=\"160\" y2=\"124\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"112\" x2=\"160\" y2=\"112\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"160\" y2=\"88\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"64\" x2=\"160\" y2=\"64\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"16\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"10\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"112,76 136,76 136,40\" fill=\"rgba(120,140,170,.3)\" stroke=\"#222\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r81)\"/><circle cx=\"112\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/><text x=\"128\" y=\"64\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"12\" font-weight=\"600\" stroke=\"white\" stroke-width=\"3\" paint-order=\"stroke\" fill=\"#222\">A</text><polygon points=\"76,64 76,40 40,40\" fill=\"rgba(30,110,220,.35)\" stroke=\"#1565c0\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r81)\"/><circle cx=\"76\" cy=\"64\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"76\" cy=\"40\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/></svg>",
+     "<svg width=\"176\" height=\"176\" viewBox=\"0 0 176 176\" style=\"display:block;margin:0 auto 6px;max-width:100%\"><clipPath id=\"r82\"><rect x=\"16\" y=\"16\" width=\"144\" height=\"144\"/></clipPath><line x1=\"16\" y1=\"160\" x2=\"16\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"28\" y1=\"160\" x2=\"28\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"52\" y1=\"160\" x2=\"52\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"64\" y1=\"160\" x2=\"64\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"76\" y1=\"160\" x2=\"76\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"160\" x2=\"100\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"112\" y1=\"160\" x2=\"112\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"124\" y1=\"160\" x2=\"124\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"136\" y1=\"160\" x2=\"136\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"160\" x2=\"148\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"148\" x2=\"160\" y2=\"148\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"136\" x2=\"160\" y2=\"136\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"124\" x2=\"160\" y2=\"124\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"112\" x2=\"160\" y2=\"112\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"160\" y2=\"88\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"64\" x2=\"160\" y2=\"64\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"16\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"10\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"112,76 136,76 136,40\" fill=\"rgba(120,140,170,.3)\" stroke=\"#222\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r82)\"/><circle cx=\"112\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/><text x=\"128\" y=\"64\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"12\" font-weight=\"600\" stroke=\"white\" stroke-width=\"3\" paint-order=\"stroke\" fill=\"#222\">A</text><polygon points=\"64,100 40,100 40,136\" fill=\"rgba(30,110,220,.35)\" stroke=\"#1565c0\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r82)\"/><circle cx=\"64\" cy=\"100\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"100\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"136\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/></svg>",
+     "<svg width=\"176\" height=\"176\" viewBox=\"0 0 176 176\" style=\"display:block;margin:0 auto 6px;max-width:100%\"><clipPath id=\"r83\"><rect x=\"16\" y=\"16\" width=\"144\" height=\"144\"/></clipPath><line x1=\"16\" y1=\"160\" x2=\"16\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"28\" y1=\"160\" x2=\"28\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"52\" y1=\"160\" x2=\"52\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"64\" y1=\"160\" x2=\"64\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"76\" y1=\"160\" x2=\"76\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"160\" x2=\"100\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"112\" y1=\"160\" x2=\"112\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"124\" y1=\"160\" x2=\"124\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"136\" y1=\"160\" x2=\"136\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"160\" x2=\"148\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"148\" x2=\"160\" y2=\"148\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"136\" x2=\"160\" y2=\"136\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"124\" x2=\"160\" y2=\"124\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"112\" x2=\"160\" y2=\"112\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"160\" y2=\"88\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"64\" x2=\"160\" y2=\"64\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"16\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"10\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"112,76 136,76 136,40\" fill=\"rgba(120,140,170,.3)\" stroke=\"#222\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r83)\"/><circle cx=\"112\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/><text x=\"128\" y=\"64\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"12\" font-weight=\"600\" stroke=\"white\" stroke-width=\"3\" paint-order=\"stroke\" fill=\"#222\">A</text><polygon points=\"64,76 40,76 40,40\" fill=\"rgba(30,110,220,.35)\" stroke=\"#1565c0\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r83)\"/><circle cx=\"64\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/></svg>"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "num",
+    "label": "Corner $(4,\\ 4)$ goes to: $x$ =",
+    "unit": "",
+    "answer": -4,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "$y$ =",
+    "unit": "",
+    "answer": 4,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B2",
+    "correct rotation",
+    "corner $(4,\\ 4)$ goes to $(-4,\\ 4)$"
+   ],
+   [
+    "B",
+    "B1",
+    "(B1) for a $90°$ anticlockwise rotation about another point, or $90°$ clockwise about $(0,\\ 0)$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$90°$ anticlockwise about $(0,\\ 0)$: $(x,\\ y)$ becomes $(-y,\\ x)$<br>$(2,\\ 1)$ → $(-1,\\ 2)$<br>$(4,\\ 1)$ → $(-1,\\ 4)$<br>$(4,\\ 4)$ → $(-4,\\ 4)$<br><svg width=\"176\" height=\"176\" viewBox=\"0 0 176 176\" style=\"display:block;margin:0 auto 6px;max-width:100%\"><clipPath id=\"r8w\"><rect x=\"16\" y=\"16\" width=\"144\" height=\"144\"/></clipPath><line x1=\"16\" y1=\"160\" x2=\"16\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"28\" y1=\"160\" x2=\"28\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"52\" y1=\"160\" x2=\"52\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"64\" y1=\"160\" x2=\"64\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"76\" y1=\"160\" x2=\"76\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"160\" x2=\"100\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"112\" y1=\"160\" x2=\"112\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"124\" y1=\"160\" x2=\"124\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"136\" y1=\"160\" x2=\"136\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"160\" x2=\"148\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"148\" x2=\"160\" y2=\"148\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"136\" x2=\"160\" y2=\"136\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"124\" x2=\"160\" y2=\"124\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"112\" x2=\"160\" y2=\"112\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"160\" y2=\"88\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"64\" x2=\"160\" y2=\"64\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"16\" x2=\"160\" y2=\"16\" stroke=\"#d5dbe3\" stroke-width=\"1\"/><line x1=\"16\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"160\" x2=\"88\" y2=\"10\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"112,76 136,76 136,40\" fill=\"rgba(120,140,170,.3)\" stroke=\"#222\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r8w)\"/><circle cx=\"112\" cy=\"76\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"76\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"136\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/><text x=\"128\" y=\"64\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"12\" font-weight=\"600\" stroke=\"white\" stroke-width=\"3\" paint-order=\"stroke\" fill=\"#222\">A</text><polygon points=\"76,64 76,40 40,40\" fill=\"rgba(30,110,220,.35)\" stroke=\"#1565c0\" stroke-width=\"1.6\" stroke-linejoin=\"round\" clip-path=\"url(#r8w)\"/><circle cx=\"76\" cy=\"64\" r=\"3.4\" fill=\"#e53935\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"76\" cy=\"40\" r=\"3.4\" fill=\"#fb8c00\" stroke=\"white\" stroke-width=\"1.2\"/><circle cx=\"40\" cy=\"40\" r=\"3.4\" fill=\"#2e7d32\" stroke=\"white\" stroke-width=\"1.2\"/></svg>"
+ },
+ "20b": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Transformation",
+    "options": [
+     "Reflection",
+     "Rotation",
+     "Translation",
+     "Enlargement"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "num",
+    "label": "Vector: top",
+    "unit": "",
+    "answer": -6,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "Vector: bottom",
+    "unit": "",
+    "answer": -5,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "Translation",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "by $\\begin{pmatrix}-6\\\\-5\\end{pmatrix}$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$B$ is the same way up and the same size as $A$, so it is a <b>translation</b><br>The corner $(2,\\ 1)$ moves to $(-4,\\ -4)$: $6$ left and $5$ down<br><b>Translation by</b> $\\mathbf{\\begin{pmatrix}-6\\\\-5\\end{pmatrix}}$"
+ },
+ "29a": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "First, black",
+    "unit": "",
+    "answer": "5/9"
+   },
+   {
+    "type": "frac",
+    "label": "Second after white, black",
+    "unit": "",
+    "answer": "5/9"
+   },
+   {
+    "type": "frac",
+    "label": "Second after black, white",
+    "unit": "",
+    "answer": "4/9"
+   },
+   {
+    "type": "frac",
+    "label": "Second after black, black",
+    "unit": "",
+    "answer": "5/9"
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$\\frac{5}{9}$ on the first black branch",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "all the second branches right",
+    ""
+   ]
+  ],
+  "workedAnswer": "Each pair adds to $1$, and the button is put back each time:<svg viewBox=\"0 0 340 210\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\"><path d=\"M20 105 L140 50 M20 105 L140 160 M170 50 L290 20 M170 50 L290 80 M170 160 L290 130 M170 160 L290 190\" stroke=\"#333\" fill=\"none\"/><text x=\"152\" y=\"40\" text-anchor=\"middle\" font-size=\"14\">white</text><text x=\"152\" y=\"182\" text-anchor=\"middle\" font-size=\"14\">black</text><text x=\"305\" y=\"24\" text-anchor=\"middle\" font-size=\"14\">white</text><text x=\"305\" y=\"84\" text-anchor=\"middle\" font-size=\"14\">black</text><text x=\"305\" y=\"134\" text-anchor=\"middle\" font-size=\"14\">white</text><text x=\"305\" y=\"194\" text-anchor=\"middle\" font-size=\"14\">black</text><text x=\"70\" y=\"56\" text-anchor=\"middle\" font-size=\"13\">4</text><line x1=\"61\" y1=\"60\" x2=\"79\" y2=\"60\" stroke=\"#000\"/><text x=\"70\" y=\"73\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"70\" y=\"141\" text-anchor=\"middle\" font-size=\"13\">5</text><line x1=\"61\" y1=\"145\" x2=\"79\" y2=\"145\" stroke=\"#000\"/><text x=\"70\" y=\"158\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"225\" y=\"19\" text-anchor=\"middle\" font-size=\"13\">4</text><line x1=\"216\" y1=\"23\" x2=\"234\" y2=\"23\" stroke=\"#000\"/><text x=\"225\" y=\"36\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"225\" y=\"71\" text-anchor=\"middle\" font-size=\"13\">5</text><line x1=\"216\" y1=\"75\" x2=\"234\" y2=\"75\" stroke=\"#000\"/><text x=\"225\" y=\"88\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"225\" y=\"131\" text-anchor=\"middle\" font-size=\"13\">4</text><line x1=\"216\" y1=\"135\" x2=\"234\" y2=\"135\" stroke=\"#000\"/><text x=\"225\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"225\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">5</text><line x1=\"216\" y1=\"187\" x2=\"234\" y2=\"187\" stroke=\"#000\"/><text x=\"225\" y=\"200\" text-anchor=\"middle\" font-size=\"13\">9</text></svg>"
+ },
+ "29b": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "Probability",
+    "unit": "",
+    "answer": "25/81"
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $\\dfrac{5}{9}\\times\\dfrac{5}{9}$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$\\dfrac{25}{81}$",
+    "oe"
+   ]
+  ],
+  "workedAnswer": "The button goes back, so P(black) $=\\dfrac{5}{9}$ both times<br>P(two black) $=\\dfrac{5}{9}\\times\\dfrac{5}{9}=\\mathbf{\\dfrac{25}{81}}$"
+ }
+}
