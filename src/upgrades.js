@@ -329,17 +329,21 @@ export const UPGRADES = [
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
-// Crossover questions: the same upgrade used on a Foundation paper (exams 1-3) and a Higher paper (exams 4-6).
+// Year 10 Mock 1 Paper 3F (exam 7) is the same paper as Y11 Mock 1 Paper 3F (exam 3), so it gets every 3F upgrade.
+UPGRADES.filter(u => u.exam_id === 3).forEach(u => UPGRADES.push({ exam_id: 7, q: u.q, content: u.content }));
+
+// Crossover questions: the same upgrade used on a Foundation paper (exams 1-3, 7) and a Higher paper (exams 4-6).
 // Each one gets content.crossover = the matching question(s) on the other tier, e.g. [{ paper: '1H', q: '7' }].
 (function markCrossovers() {
-  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H' };
+  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F' }, HIGHER = { 4: 1, 5: 1, 6: 1 };
   const groups = new Map();
   UPGRADES.forEach(u => { const src = SRC.get(u.content) || u.content; if (!groups.has(src)) groups.set(src, []); groups.get(src).push(u); });
   groups.forEach(list => {
-    const tiers = new Set(list.map(u => u.exam_id <= 3 ? 'F' : 'H'));
+    const tiers = new Set(list.map(u => HIGHER[u.exam_id] ? 'H' : 'F'));
     if (tiers.size < 2) return;
     list.forEach(u => {
-      const other = list.filter(x => (x.exam_id <= 3) !== (u.exam_id <= 3)).map(x => ({ paper: PAPER[x.exam_id], q: x.q }));
+      const seen = new Set(), other = list.filter(x => !!HIGHER[x.exam_id] !== !!HIGHER[u.exam_id]).map(x => ({ paper: PAPER[x.exam_id], q: x.q }))
+        .filter(o => { const k = o.paper + '|' + o.q; if (seen.has(k)) return false; seen.add(k); return true; });
       u.content = Object.assign({}, u.content, { crossover: other });
     });
   });
