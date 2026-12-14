@@ -329,13 +329,14 @@ export const UPGRADES = [
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
-// Year 10 Mock 1 Paper 3F (exam 7) is the same paper as Y11 Mock 1 Paper 3F (exam 3), so it gets every 3F upgrade.
-UPGRADES.filter(u => u.exam_id === 3).forEach(u => UPGRADES.push({ exam_id: 7, q: u.q, content: u.content }));
+// Y10 Mock 1 Paper 3F (exam 7) and Y9 Mock 1 Paper 3F (exam 8) are the same paper as Y11 Mock 1 Paper 3F (exam 3), so they get every 3F upgrade.
+const Y11_3F = UPGRADES.filter(u => u.exam_id === 3);
+[7, 8].forEach(id => Y11_3F.forEach(u => UPGRADES.push({ exam_id: id, q: u.q, content: u.content })));
 
-// Crossover questions: the same upgrade used on a Foundation paper (exams 1-3, 7) and a Higher paper (exams 4-6).
+// Crossover questions: the same upgrade used on a Foundation paper (exams 1-3, 7, 8) and a Higher paper (exams 4-6).
 // Each one gets content.crossover = the matching question(s) on the other tier, e.g. [{ paper: '1H', q: '7' }].
 (function markCrossovers() {
-  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F' }, HIGHER = { 4: 1, 5: 1, 6: 1 };
+  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F', 8: '3F' }, HIGHER = { 4: 1, 5: 1, 6: 1 };
   const groups = new Map();
   UPGRADES.forEach(u => { const src = SRC.get(u.content) || u.content; if (!groups.has(src)) groups.set(src, []); groups.get(src).push(u); });
   groups.forEach(list => {
