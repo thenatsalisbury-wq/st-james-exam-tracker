@@ -141,6 +141,7 @@ import m2q13a from '../fixups/exam2-q13a-scale-factor.json';
 import m2q12a from '../fixups/exam2-q12a-multiplying-fractions.json';
 import m3q2 from '../fixups/exam3-q2-multiples.json';
 import m3q3 from '../fixups/exam3-q3-measuring-angles.json';
+import y10h3exam from '../fixups/exam9-y10-3h-exam-questions.json';
 
 // Reuse a Foundation upgrade for the identical question on the Higher paper: same content, Higher question numbers.
 // also: linked Higher parts; swap: [from, to] for a name that differs between the two papers' exam question.
@@ -332,11 +333,15 @@ export const UPGRADES = [
 // Y10 Mock 1 Paper 3F (exam 7) and Y9 Mock 1 Paper 3F (exam 8) are the same paper as Y11 Mock 1 Paper 3F (exam 3), so they get every 3F upgrade.
 const Y11_3F = UPGRADES.filter(u => u.exam_id === 3);
 [7, 8].forEach(id => Y11_3F.forEach(u => UPGRADES.push({ exam_id: id, q: u.q, content: u.content })));
+// Y10 Mock 1 Paper 3H (exam 9) is a very similar paper to Y11 Mock 1 Paper 3H (exam 6): same topics and question numbers,
+// different numbers in the questions. It gets every 3H upgrade, with the exam question answers and mark schemes for its own paper.
+const Y11_3H = UPGRADES.filter(u => u.exam_id === 6);
+Y11_3H.forEach(u => { const c = Object.assign({}, u.content, { exam: y10h3exam[u.q] }); SRC.set(c, SRC.get(u.content) || u.content); UPGRADES.push({ exam_id: 9, q: u.q, content: c }); });
 
 // Crossover questions: the same upgrade used on a Foundation paper (exams 1-3, 7, 8) and a Higher paper (exams 4-6).
 // Each one gets content.crossover = the matching question(s) on the other tier, e.g. [{ paper: '1H', q: '7' }].
 (function markCrossovers() {
-  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F', 8: '3F' }, HIGHER = { 4: 1, 5: 1, 6: 1 };
+  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F', 8: '3F', 9: '3H' }, HIGHER = { 4: 1, 5: 1, 6: 1, 9: 1 };
   const groups = new Map();
   UPGRADES.forEach(u => { const src = SRC.get(u.content) || u.content; if (!groups.has(src)) groups.set(src, []); groups.get(src).push(u); });
   groups.forEach(list => {

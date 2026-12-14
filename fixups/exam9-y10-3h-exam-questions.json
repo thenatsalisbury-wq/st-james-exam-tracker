@@ -1,0 +1,1028 @@
+{
+ "1a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "(a) Display",
+    "unit": "",
+    "answer": 3.827591331,
+    "min": 3.827,
+    "max": 3.828,
+    "show": "3.827591331"
+   },
+   {
+    "type": "num",
+    "label": "(b) 3 s.f.",
+    "unit": "",
+    "answer": 3.83,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "(a) for a correct partial calculation",
+    "eg $1.4^3=2.744$ or $\\sqrt{43.56}=6.6$ or $6.6-3.1=3.5$ or $1.9\\times1.7=3.23$"
+   ],
+   [
+    "A",
+    "A1",
+    "(a) $3.827$ to $3.828$",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) $3.83$",
+    "ft from (a)"
+   ]
+  ],
+  "workedAnswer": "(a) $1.4^3=2.744$<br>Top: $\\sqrt{43.56}-3.1=6.6-3.1=3.5$, bottom: $1.9\\times1.7=3.23$<br>$2.744+3.5\\div3.23$<br>Display: $\\mathbf{3.827591331}$<br>(b) $\\mathbf{3.83}$ (the next digit is $7$, so round up)"
+ },
+ "2a": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "(a) Which inequality is shown?",
+    "options": [
+     "$x\\leqslant 3$",
+     "$x\\lt 3$",
+     "$x\\gt 3$",
+     "$x\\geqslant 3$"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "label": "(b) Which number line shows $-2\\leqslant y\\lt 4$?<div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">A</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">B</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">C</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><b style=\"font-size:17px;width:18px\">D</b><div style=\"flex:1;min-width:0\"><svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg></div></div><div style=\"margin-top:4px\">Choose A, B, C or D</div>",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "(a) $x\\leqslant 3$",
+    "oe eg $3\\geqslant x$; a letter must be shown"
+   ],
+   [
+    "B",
+    "B2",
+    "(b) fully correct diagram",
+    ""
+   ],
+   [
+    "B",
+    "B1",
+    "(b) (B1) line from $-2$ to $4$, or filled circle at $-2$, or open circle at $4$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(a) Filled circle at $3$: $3$ <b>is</b> included, so $\\leqslant$<br>The arrow points left, to smaller numbers<br>$\\mathbf{x\\leqslant 3}$<br>(b) $-2$ is included: <b>filled</b> circle<br>$4$ is not included: <b>open</b> circle<svg viewBox=\"0 0 330 82\" width=\"330\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-weight=\"normal\" font-size=\"16\"><line x1=\"14\" y1=\"56\" x2=\"319\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"323,56 314,52 314,60\" fill=\"#111\"/><line x1=\"22\" y1=\"50\" x2=\"22\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22\" y=\"75\" text-anchor=\"middle\">−4</text><line x1=\"53\" y1=\"50\" x2=\"53\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"53\" y=\"75\" text-anchor=\"middle\">−3</text><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"84\" y=\"75\" text-anchor=\"middle\">−2</text><line x1=\"115\" y1=\"50\" x2=\"115\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"115\" y=\"75\" text-anchor=\"middle\">−1</text><line x1=\"146\" y1=\"50\" x2=\"146\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"146\" y=\"75\" text-anchor=\"middle\">0</text><line x1=\"177\" y1=\"50\" x2=\"177\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"177\" y=\"75\" text-anchor=\"middle\">1</text><line x1=\"208\" y1=\"50\" x2=\"208\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"208\" y=\"75\" text-anchor=\"middle\">2</text><line x1=\"239\" y1=\"50\" x2=\"239\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"239\" y=\"75\" text-anchor=\"middle\">3</text><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75\" text-anchor=\"middle\">4</text><line x1=\"301\" y1=\"50\" x2=\"301\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"301\" y=\"75\" text-anchor=\"middle\">5</text><text x=\"321\" y=\"47\" font-style=\"italic\">y</text><line x1=\"90.5\" y1=\"28\" x2=\"263.5\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"28\" r=\"6.5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"270\" cy=\"28\" r=\"6.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></svg>"
+ },
+ "3a": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "",
+    "unit": "",
+    "answer": "5"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$5$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$0.2=\\frac{1}{5}$, so flip it: $\\frac{5}{1}=\\mathbf{5}$<br>(Check: $1\\div0.2=5$)"
+ },
+ "3b": {
+  "parts": [
+   {
+    "type": "alg",
+    "form": "power",
+    "label": "",
+    "unit": "",
+    "answer": "5^210"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$5^{210}$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "A power of a power: multiply the powers<br>$30\\times7=210$, so $\\mathbf{5^{210}}$"
+ },
+ "3c": {
+  "parts": [
+   {
+    "type": "alg",
+    "form": "power",
+    "label": "",
+    "unit": "",
+    "answer": "2^60"
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $2^{30}$ or $90-10-20$",
+    "or $2^{80}\\div2^{20}$ oe"
+   ],
+   [
+    "A",
+    "A1",
+    "$2^{60}$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Bottom: $2^{10}\\times2^{20}=2^{30}$<br>$90-30=60$, so $\\mathbf{2^{60}}$"
+ },
+ "4": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Mean",
+    "answer": 23
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $5$ products $f\\times x$ using midpoints (or values in the intervals)",
+    "eg $8\\times5$, $16\\times15$, $11\\times25$, $8\\times35$, $7\\times45$ or $1150$"
+   ],
+   [
+    "M",
+    "M1",
+    "for $\\Sigma fx\\div50$",
+    "eg $1150\\div50$"
+   ],
+   [
+    "A",
+    "A1",
+    "$23$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Midpoints: $5,\\ 15,\\ 25,\\ 35,\\ 45$<br>$8\\times5=40$, $16\\times15=240$, $11\\times25=275$, $8\\times35=280$, $7\\times45=315$<br>Total $=1150$<br>Mean $\\approx1150\\div50=\\mathbf{\\text{£}23}$"
+ },
+ "5": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Volume",
+    "unit": "cm³",
+    "answer": 200,
+    "tol": 0
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for $80\\times4\\ (=320)$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for $320\\div2\\div0.8$",
+    "oe, e.g. $160\\div0.8$"
+   ],
+   [
+    "A",
+    "A1",
+    "$200$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Mass of the metal bar $=4\\times80=320\\text{ g}$<br>Mass of the sphere $=320\\div2=160\\text{ g}$<br>Volume of the sphere $=160\\div0.8=\\mathbf{200\\text{ cm}^3}$"
+ },
+ "6a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "",
+    "unit": "mm³",
+    "answer": 75000,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$75\\,000$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$1\\ \\text{cm}^3=1000\\ \\text{mm}^3$<br>$75\\times1000=\\mathbf{75\\,000}\\ \\text{mm}^3$"
+ },
+ "6b": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$450$ km =",
+    "unit": "m",
+    "answer": 450000,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "$1$ hour =",
+    "unit": "seconds",
+    "answer": 3600,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "$450\\,000\\div3600=$",
+    "unit": "m/s",
+    "answer": 125,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $450\\times1000\\ (=450\\,000)$ or $\\div3600$",
+    "or $\\div60\\div60$"
+   ],
+   [
+    "A",
+    "A1",
+    "$450\\,000\\div3600=125$",
+    "with full working"
+   ]
+  ],
+  "workedAnswer": "$450$ km $=450\\times1000=450\\,000$ m<br>$1$ hour $=60\\times60=3600$ seconds<br>$450\\,000\\div3600=\\mathbf{125}$ m/s ✓"
+ },
+ "7": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Price",
+    "answer": 9500
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $7600\\div0.8$",
+    "or $7600\\div80\\times100$ oe"
+   ],
+   [
+    "A",
+    "A1",
+    "$9500$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Lethna pays $100\\%-20\\%=80\\%$ of the price<br>$80\\%=\\text{£}7600$, so price $=7600\\div0.8=\\mathbf{\\text{£}9500}$"
+ },
+ "8": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "circumference =",
+    "unit": "",
+    "answer": 40.8,
+    "min": 40.8,
+    "max": 40.85,
+    "show": "40.8"
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for one side of the triangle, e.g. $11-6\\,(=5)$ or $15-3\\,(=12)$",
+    "or half lengths, e.g. $2.5$ and $6$"
+   ],
+   [
+    "P",
+    "P1",
+    "for starting to find the diameter, e.g. $5^2+12^2\\,(=169)$",
+    "or the radius: $2.5^2+6^2\\,(=42.25)$"
+   ],
+   [
+    "P",
+    "P1",
+    "for the diameter $\\sqrt{169}\\,(=13)$",
+    "or the radius $6.5$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $\\pi\\times13$",
+    "or $2\\pi\\times6.5$"
+   ],
+   [
+    "A",
+    "A1",
+    "$40.8$",
+    "accept $40.8$ to $40.85$"
+   ]
+  ],
+  "workedAnswer": "$AC=15-3=12$ and $CB=11-6=5$<br>$AB^2=12^2+5^2=169$, so $AB=13$ (the diameter)<br>Circumference $=\\pi\\times13=40.8407...=\\mathbf{40.8}$"
+ },
+ "9a": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "",
+    "unit": "",
+    "answer": "4/(x-2)",
+    "show": "4/(x-2)"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$\\frac{4}{x-2}$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "$(x-2)^2=(x-2)(x-2)$<br>Cancel one $(x-2)$: $\\mathbf{\\dfrac{4}{x-2}}$"
+ },
+ "9b": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "$F$ =",
+    "unit": "",
+    "answer": "9C/5+32",
+    "show": "9C/5+32"
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for multiplying by $9$ or expanding",
+    "eg $9C=5(F-32)$"
+   ],
+   [
+    "M",
+    "M1",
+    "for $\\frac{9C}{5}=F-32$",
+    "or $9C+160=5F$"
+   ],
+   [
+    "A",
+    "A1",
+    "$F=\\frac{9C}{5}+32$",
+    "oe eg $\\frac{9C+160}{5}$"
+   ]
+  ],
+  "workedAnswer": "$9C=5(F-32)$<br>$\\frac{9C}{5}=F-32$<br>$\\mathbf{F=\\frac{9C}{5}+32}$ (or $\\frac{9C+160}{5}$)"
+ },
+ "10a": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "(a) Choose one",
+    "options": [
+     "Yes: you add the numbers in the table",
+     "No: $40$ is the cumulative frequency, so $40$ cars had a speed less than or equal to $90$ km/h",
+     "Yes: $10+40=50$",
+     "No: it should be $40+60$"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "num",
+    "label": "(b) Interquartile range",
+    "unit": "metres",
+    "answer": 1.7,
+    "min": 1.5,
+    "max": 1.9,
+    "show": "1.7 (accept 1.5 to 1.9)"
+   },
+   {
+    "type": "num",
+    "label": "(c) Number",
+    "unit": "",
+    "answer": 20,
+    "min": 19,
+    "max": 21,
+    "show": "20 (accept 19 to 21)"
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "C",
+    "C1",
+    "(a) No, with a reason",
+    "eg 40 of the cars have a speed less than or equal to 90 km/h; the 40 includes the 10"
+   ],
+   [
+    "M",
+    "M1",
+    "(b) for readings at $15$ and $45$",
+    "eg $7.4-5.7$"
+   ],
+   [
+    "A",
+    "A1",
+    "(b) $1.7$",
+    "accept $1.5$ to $1.9$"
+   ],
+   [
+    "M",
+    "M1",
+    "(c) for $40$ or reading at height $7$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "(c) $20$",
+    "accept $19$ to $21$"
+   ]
+  ],
+  "workedAnswer": "(a) <b>No</b>: the table is cumulative, so $40$ cars had a speed less than or equal to $90$ km/h. The $40$ already includes the $10$.<br>(b) Quarter of $60$ is $15$: about $5.7$ m. Three quarters is $45$: about $7.4$ m<br>IQR $\\approx7.4-5.7=\\mathbf{1.7}$ m<br>(c) At $7$ m the curve is at $40$, so $60-40=\\mathbf{20}$ trees"
+ },
+ "11": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Percentage decrease",
+    "unit": "%",
+    "answer": 76,
+    "tol": 0.0001
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for one correct multiplier",
+    "eg $0.6$ or $1.5$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $0.6^2\\div1.5\\ (=0.24)$",
+    "oe"
+   ],
+   [
+    "A",
+    "A1",
+    "$76$",
+    "cao"
+   ]
+  ],
+  "workedAnswer": "Multipliers: $m\\to0.6$, $p\\to1.5$<br>$W=\\frac{m^2}{p}$ is multiplied by $\\frac{0.6^2}{1.5}=\\frac{0.36}{1.5}=0.24$<br>$0.24$ means $W$ is $24\\%$ of what it was: a decrease of $\\mathbf{76\\%}$"
+ },
+ "12a": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "(a) $h$ when $g=5$",
+    "unit": "",
+    "answer": 60,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "(a) $g$ when $h=10$",
+    "unit": "",
+    "answer": 30,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "(b) $p$ is multiplied by",
+    "unit": "",
+    "answer": 8,
+    "tol": 0
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "(a) for a start, eg $2\\times150\\,(=300)$ or $150\\div\\frac{5}{2}$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "(a) $h=60$, $g=30$",
+    "cao"
+   ],
+   [
+    "M",
+    "M1",
+    "(b) for $p=kr^3$, eg $13.5=k\\times n^3$",
+    "or $k=\\frac{13.5}{n^3}$"
+   ],
+   [
+    "M",
+    "M1",
+    "(b) for substituting two of $r=2n$, $k$, $p=108$",
+    "eg $\\frac{13.5}{n^3}\\times(2n)^3$"
+   ],
+   [
+    "C",
+    "C1",
+    "(b) shown: $13.5\\times8=108$",
+    ""
+   ]
+  ],
+  "workedAnswer": "(a) $2\\times150=300$, so $h=300\\div5=\\mathbf{60}$ and $g=300\\div10=\\mathbf{30}$<br>(b) $p=kr^3$ and $13.5=kn^3$<br>When $r=2n$: $p=k(2n)^3=8kn^3=8\\times13.5=108$<br>$p$ is multiplied by $\\mathbf{8}$, so $p=108$ ✓"
+ },
+ "13": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Smaller solution $x$ =",
+    "unit": "",
+    "answer": -0.6,
+    "min": -0.65,
+    "max": -0.5,
+    "show": "−0.65 to −0.5"
+   },
+   {
+    "type": "num",
+    "label": "Larger solution $x$ =",
+    "unit": "",
+    "answer": 3.6,
+    "min": 3.5,
+    "max": 3.65,
+    "show": "3.5 to 3.65"
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $y=-x+2$",
+    "or $x^2-4x=-x+2$"
+   ],
+   [
+    "M",
+    "M1",
+    "for drawing $y=-x+2$ crossing the graph twice",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$-0.5$ to $-0.65$ and $3.5$ to $3.65$",
+    "not coordinates"
+   ]
+  ],
+  "workedAnswer": "Make the left side match the curve: $x^2-3x-2=0$ becomes $x^2-4x=-x+2$<br>Draw $y=-x+2$:<svg viewBox=\"0 0 368 378\" width=\"368\" style=\"max-width:100%;display:block;margin:6px auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><defs><clipPath id=\"cq9e\"><rect x=\"46\" y=\"14\" width=\"300\" height=\"330\"/></clipPath></defs><line x1=\"46\" y1=\"14\" x2=\"46\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"56\" y1=\"14\" x2=\"56\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"66\" y1=\"14\" x2=\"66\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"76\" y1=\"14\" x2=\"76\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"86\" y1=\"14\" x2=\"86\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"96\" y1=\"14\" x2=\"96\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"106\" y1=\"14\" x2=\"106\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"116\" y1=\"14\" x2=\"116\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"126\" y1=\"14\" x2=\"126\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"136\" y1=\"14\" x2=\"136\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"146\" y1=\"14\" x2=\"146\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"156\" y1=\"14\" x2=\"156\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"166\" y1=\"14\" x2=\"166\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"176\" y1=\"14\" x2=\"176\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"186\" y1=\"14\" x2=\"186\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"196\" y1=\"14\" x2=\"196\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"206\" y1=\"14\" x2=\"206\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"216\" y1=\"14\" x2=\"216\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"226\" y1=\"14\" x2=\"226\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"236\" y1=\"14\" x2=\"236\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"246\" y1=\"14\" x2=\"246\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"256\" y1=\"14\" x2=\"256\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"266\" y1=\"14\" x2=\"266\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"276\" y1=\"14\" x2=\"276\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"286\" y1=\"14\" x2=\"286\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"296\" y1=\"14\" x2=\"296\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"306\" y1=\"14\" x2=\"306\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"316\" y1=\"14\" x2=\"316\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"326\" y1=\"14\" x2=\"326\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"336\" y1=\"14\" x2=\"336\" y2=\"344\" stroke=\"#e1e6ed\"/><line x1=\"346\" y1=\"14\" x2=\"346\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"344\" x2=\"346\" y2=\"344\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"333\" x2=\"346\" y2=\"333\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"322\" x2=\"346\" y2=\"322\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"311\" x2=\"346\" y2=\"311\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"300\" x2=\"346\" y2=\"300\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"289\" x2=\"346\" y2=\"289\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"278\" x2=\"346\" y2=\"278\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"267\" x2=\"346\" y2=\"267\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"256\" x2=\"346\" y2=\"256\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"245\" x2=\"346\" y2=\"245\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"234\" x2=\"346\" y2=\"234\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"223\" x2=\"346\" y2=\"223\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"212\" x2=\"346\" y2=\"212\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"201\" x2=\"346\" y2=\"201\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"190\" x2=\"346\" y2=\"190\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"179\" x2=\"346\" y2=\"179\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"168\" x2=\"346\" y2=\"168\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"157\" x2=\"346\" y2=\"157\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"146\" x2=\"346\" y2=\"146\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"135\" x2=\"346\" y2=\"135\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"124\" x2=\"346\" y2=\"124\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"113\" x2=\"346\" y2=\"113\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"102\" x2=\"346\" y2=\"102\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"91\" x2=\"346\" y2=\"91\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"80\" x2=\"346\" y2=\"80\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"69\" x2=\"346\" y2=\"69\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"58\" x2=\"346\" y2=\"58\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"47\" x2=\"346\" y2=\"47\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"36\" x2=\"346\" y2=\"36\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"25\" x2=\"346\" y2=\"25\" stroke=\"#e1e6ed\"/><line x1=\"46\" y1=\"14\" x2=\"346\" y2=\"14\" stroke=\"#aab4c2\"/><line x1=\"46\" y1=\"179\" x2=\"358\" y2=\"179\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"96\" y1=\"344\" x2=\"96\" y2=\"6\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"362,179 354,175 354,183\" fill=\"#111\"/><polygon points=\"96,2 92,10 100,10\" fill=\"#111\"/><text x=\"46\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">−1</text><text x=\"146\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text><text x=\"196\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">2</text><text x=\"246\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">3</text><text x=\"296\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">4</text><text x=\"346\" y=\"194\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">5</text><text x=\"91\" y=\"348\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">−6</text><text x=\"91\" y=\"293\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">−4</text><text x=\"91\" y=\"238\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">−2</text><text x=\"91\" y=\"128\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">2</text><text x=\"91\" y=\"73\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">4</text><text x=\"91\" y=\"18\" text-anchor=\"end\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">6</text><text x=\"91\" y=\"194\" text-anchor=\"end\" font-style=\"italic\">O</text><text x=\"360\" y=\"172\" font-style=\"italic\">x</text><text x=\"103\" y=\"12\" font-style=\"italic\">y</text><g clip-path=\"url(#cq9e)\"><path d=\"M46 41.5L47.3 45.6L48.5 49.7L49.8 53.7L51 57.7L52.3 61.7L53.5 65.6L54.8 69.5L56 73.4L57.3 77.2L58.5 81L59.8 84.8L61 88.5L62.3 92.2L63.5 95.9L64.8 99.5L66 103.1L67.3 106.7L68.5 110.2L69.8 113.7L71 117.1L72.3 120.5L73.5 123.9L74.8 127.3L76 130.6L77.3 133.9L78.5 137.1L79.8 140.3L81 143.5L82.3 146.7L83.5 149.8L84.8 152.9L86 155.9L87.3 158.9L88.5 161.9L89.8 164.8L91 167.7L92.3 170.6L93.5 173.4L94.8 176.2L96 179L97.3 181.7L98.5 184.4L99.8 187.1L101 189.7L102.3 192.3L103.5 194.9L104.8 197.4L106 199.9L107.3 202.4L108.5 204.8L109.8 207.2L111 209.5L112.3 211.8L113.5 214.1L114.8 216.4L116 218.6L117.3 220.8L118.5 222.9L119.8 225L121 227.1L122.3 229.2L123.5 231.2L124.8 233.2L126 235.1L127.3 237L128.5 238.9L129.8 240.7L131 242.5L132.3 244.3L133.5 246L134.8 247.7L136 249.4L137.3 251L138.5 252.6L139.8 254.2L141 255.7L142.3 257.2L143.5 258.7L144.8 260.1L146 261.5L147.3 262.9L148.5 264.2L149.8 265.5L151 266.7L152.3 267.9L153.5 269.1L154.8 270.3L156 271.4L157.3 272.5L158.5 273.5L159.8 274.5L161 275.5L162.3 276.5L163.5 277.4L164.8 278.3L166 279.1L167.3 279.9L168.5 280.7L169.8 281.4L171 282.1L172.3 282.8L173.5 283.4L174.8 284L176 284.6L177.3 285.1L178.5 285.6L179.8 286.1L181 286.5L182.3 286.9L183.5 287.3L184.8 287.6L186 287.9L187.3 288.2L188.5 288.4L189.8 288.6L191 288.7L192.3 288.8L193.5 288.9L194.8 289L196 289L197.3 289L198.5 288.9L199.8 288.8L201 288.7L202.3 288.6L203.5 288.4L204.8 288.2L206 287.9L207.3 287.6L208.5 287.3L209.8 286.9L211 286.5L212.3 286.1L213.5 285.6L214.8 285.1L216 284.6L217.3 284L218.5 283.4L219.8 282.8L221 282.1L222.3 281.4L223.5 280.7L224.8 279.9L226 279.1L227.3 278.3L228.5 277.4L229.8 276.5L231 275.5L232.3 274.5L233.5 273.5L234.8 272.5L236 271.4L237.3 270.3L238.5 269.1L239.8 267.9L241 266.7L242.3 265.5L243.5 264.2L244.8 262.9L246 261.5L247.3 260.1L248.5 258.7L249.8 257.2L251 255.7L252.3 254.2L253.5 252.6L254.8 251L256 249.4L257.3 247.7L258.5 246L259.8 244.3L261 242.5L262.3 240.7L263.5 238.9L264.8 237L266 235.1L267.3 233.2L268.5 231.2L269.8 229.2L271 227.1L272.3 225L273.5 222.9L274.8 220.8L276 218.6L277.3 216.4L278.5 214.1L279.8 211.8L281 209.5L282.3 207.2L283.5 204.8L284.8 202.4L286 199.9L287.3 197.4L288.5 194.9L289.8 192.3L291 189.7L292.3 187.1L293.5 184.4L294.8 181.7L296 179L297.3 176.2L298.5 173.4L299.8 170.6L301 167.7L302.3 164.8L303.5 161.9L304.8 158.9L306 155.9L307.3 152.9L308.5 149.8L309.8 146.7L311 143.5L312.3 140.3L313.5 137.1L314.8 133.9L316 130.6L317.3 127.3L318.5 123.9L319.8 120.5L321 117.1L322.3 113.7L323.5 110.2L324.8 106.7L326 103.1L327.3 99.5L328.5 95.9L329.8 92.2L331 88.5L332.3 84.8L333.5 81L334.8 77.2L336 73.4L337.3 69.5L338.5 65.6L339.8 61.7L341 57.7L342.3 53.7L343.5 49.7L344.8 45.6L346 41.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><line x1=\"46\" y1=\"96.5\" x2=\"346\" y2=\"261.5\" stroke=\"#1565c0\" stroke-width=\"2\"/></g><circle cx=\"67.9\" cy=\"108.6\" r=\"3.6\" fill=\"#c62828\"/><circle cx=\"274.1\" cy=\"221.9\" r=\"3.6\" fill=\"#c62828\"/></svg>$x\\approx\\mathbf{-0.6}$ and $x\\approx\\mathbf{3.6}$"
+ },
+ "14": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "$x$ =",
+    "unit": "",
+    "answer": "-1"
+   },
+   {
+    "type": "frac",
+    "label": "$y$ =",
+    "unit": "",
+    "answer": "-1/2"
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for $20=2^2\\times5$",
+    "or $\\frac{1}{\\sqrt{20}}=20^{-\\frac{1}{2}}$"
+   ],
+   [
+    "A",
+    "A2",
+    "$x=-1$ and $y=-0.5$",
+    "oe"
+   ],
+   [
+    "A",
+    "A1",
+    "(A1) for $x=-1$ or $y=-0.5$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$20=2^2\\times5$<br>$\\sqrt{20}=2\\times5^{\\frac{1}{2}}$<br>$\\dfrac{1}{\\sqrt{20}}=2^{-1}\\times5^{-\\frac{1}{2}}$<br>$x=\\mathbf{-1}$, $y=\\mathbf{-\\frac{1}{2}}$"
+ },
+ "15": {
+  "parts": [
+   {
+    "type": "alg",
+    "form": "expanded",
+    "label": "$ac$ =",
+    "unit": "",
+    "answer": "16n^2-16",
+    "show": "16n²-16"
+   },
+   {
+    "type": "alg",
+    "form": "expanded",
+    "label": "$b^2$ =",
+    "unit": "",
+    "answer": "16n^2",
+    "show": "16n²"
+   },
+   {
+    "type": "choice",
+    "label": "Conclusion",
+    "options": [
+     "$4\\times12=48$ and $8^2=64$, so it works",
+     "$ac$ and $b^2$ both have $16n^2$, so they are equal",
+     "$b^2-ac=16n^2-(16n^2-16)=16$, so $ac$ is always $16$ less than $b^2$",
+     "$b^2-ac=16n^2$, so $ac$ is less than $b^2$"
+    ],
+    "answer": 2
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "for three consecutive multiples of $4$",
+    "eg $4n-4,\\ 4n,\\ 4n+4$"
+   ],
+   [
+    "M",
+    "M1",
+    "for multiplying the smallest and largest and squaring the middle",
+    "eg $(4n-4)(4n+4)=16n^2-16$ and $(4n)^2=16n^2$"
+   ],
+   [
+    "C",
+    "C1",
+    "for $16n^2-(16n^2-16)=16$ with a conclusion",
+    ""
+   ]
+  ],
+  "workedAnswer": "Let $a=4n-4$, $b=4n$, $c=4n+4$<br>$ac=(4n-4)(4n+4)=16n^2-16$<br>$b^2=(4n)^2=16n^2$<br>$b^2-ac=16n^2-(16n^2-16)=16$<br>So the product of $a$ and $c$ is always $16$ less than the square of $b$ ✓"
+ },
+ "16": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "surface area = ",
+    "unit": "π cm²",
+    "answer": 108,
+    "tol": 0
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for a process to find the volume of the cylinder, e.g. $\\pi\\times8^2\\times9\\,(=576\\pi)$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for starting to find the radius of the hemisphere, e.g. $\\frac23\\pi r^3=576\\pi\\div4$",
+    "allow consistent omission of $\\pi$"
+   ],
+   [
+    "P",
+    "P1",
+    "for isolating $r$, e.g. $r=\\sqrt[3]{216}=6$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for a process to find the total surface area, e.g. $2\\pi\\times6^2+\\pi\\times6^2$",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$108\\pi$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Cylinder: radius $8$, volume $=\\pi\\times8^2\\times9=576\\pi$<br>Hemisphere volume $=576\\pi\\div4=144\\pi$<br>$\\frac23\\pi r^3=144\\pi$ so $r^3=144\\times\\frac32=216$, $r=6$<br>Total surface area $=2\\pi r^2+\\pi r^2=3\\pi\\times6^2=\\mathbf{108\\pi}$ cm²"
+ },
+ "17": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Lower bound of $E$",
+    "unit": "",
+    "answer": 2.54,
+    "min": 2.54,
+    "max": 2.542,
+    "show": "2.54"
+   }
+  ],
+  "marks": 3,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "for any correct bound",
+    "eg $34.5$, $35.5$, $2.25$, $2.35$, $12.55$ or $12.65$"
+   ],
+   [
+    "M",
+    "M1",
+    "for $\\dfrac{\\text{LB of }a-\\text{UB of }c}{\\text{UB of }m}$",
+    "eg $\\frac{34.5-2.35}{12.65}$"
+   ],
+   [
+    "A",
+    "A1",
+    "$2.54$",
+    "from correct working"
+   ]
+  ],
+  "workedAnswer": "Lower bound of $E$: smallest top, biggest bottom<br>$a$: $34.5$ to $35.5$; $c$: $2.25$ to $2.35$; $m$: $12.55$ to $12.65$<br>Smallest top: $34.5-2.35=32.15$<br>Biggest bottom: $12.65$<br>$32.15\\div12.65=2.54150…\\approx\\mathbf{2.54}$"
+ },
+ "18": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "area =",
+    "unit": "cm²",
+    "answer": 17.5,
+    "min": 17.4,
+    "max": 17.5,
+    "show": "17.5"
+   }
+  ],
+  "marks": 4,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for starting to find angle $CAB$, e.g. $\\frac{\\sin A}{7.8}=\\frac{\\sin130}{12.4}$",
+    "or start of the cosine rule for $AB$: $12.4^2=7.8^2+AB^2-2\\times7.8\\times AB\\times\\cos130$"
+   ],
+   [
+    "P",
+    "P1",
+    "for a complete process to find angle $CAB$ $(=28.80...)$",
+    "or $AB=5.85...$; can be implied by $ACB=21.19...$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $\\frac12\\times7.8\\times12.4\\times\\sin(180-130-28.80...)$",
+    "or $\\frac12\\times7.8\\times5.85...\\times\\sin130$"
+   ],
+   [
+    "A",
+    "A1",
+    "$17.5$",
+    "accept $17.4$ to $17.5$"
+   ]
+  ],
+  "workedAnswer": "The 130° angle is <b>not</b> between the two given sides, so first find the angle that is.<br>Sine rule: $\\sin A=\\frac{7.8\\times\\sin 130^\\circ}{12.4}$, so $A=28.807...^\\circ$<br>Angle $ACB=180-130-28.807...=21.192...^\\circ$<br>Area $=\\frac12\\times7.8\\times12.4\\times\\sin 21.192...^\\circ=17.482...=\\mathbf{17.5}$ cm²"
+ },
+ "19": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Step 1: a pair of equal sides",
+    "options": [
+     "$BM=AN$ (given)",
+     "$CM=BN$ (the lines are perpendicular)",
+     "$CB=BA$ (sides of a square are equal)",
+     "$CB=CM$ (sides of a square are equal)"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "label": "Step 2: a pair of equal angles",
+    "options": [
+     "$\\angle CBM=\\angle BAN=90^\\circ$ (angles in a square)",
+     "$\\angle BPC=\\angle CBM=90^\\circ$ (alternate angles)",
+     "$\\angle BMC=90^\\circ$ (angles in a square)",
+     "$\\angle BAN=180^\\circ$ (angles on a straight line)"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "label": "Step 3: another pair of equal angles",
+    "options": [
+     "$\\angle BCM=\\angle ABN$ (vertically opposite angles)",
+     "$\\angle BCM=\\angle ABN$ (corresponding angles)",
+     "$\\angle BCM=\\angle ABN=45^\\circ$ (diagonals of a square)",
+     "$\\angle BCM=\\angle ABN$ (both are $90^\\circ-\\angle CBN$: angles in a square, and angles in triangle $BPC$)"
+    ],
+    "answer": 3
+   },
+   {
+    "type": "choice",
+    "label": "Step 4: the conclusion",
+    "options": [
+     "Triangles $CBM$ and $BAN$ are congruent (SSS), so $BM=AN$",
+     "Triangles $CBM$ and $BAN$ are congruent (ASA), so $BM=AN$",
+     "Triangles $CBM$ and $BAN$ are congruent (RHS), so $BM=AN$",
+     "Triangles $CBM$ and $BAN$ are similar, so $BM=AN$"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 4,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$CB=BA$ (sides of a square are equal)",
+    "the reason must be given"
+   ],
+   [
+    "M",
+    "M1",
+    "$\\angle CBM=\\angle BAN=90^\\circ$ (angles in a square)",
+    ""
+   ],
+   [
+    "M",
+    "M1",
+    "$\\angle BCM=\\angle ABN$ (both are $90^\\circ-\\angle CBN$: angles in a square, and angles in triangle $BPC$)",
+    "two pairs of angles, with reasons"
+   ],
+   [
+    "C",
+    "C1",
+    "Triangles $CBM$ and $BAN$ are congruent (ASA), so $BM=AN$",
+    "dep on M3; ASA or AAS"
+   ]
+  ],
+  "workedAnswer": "1. $CB=BA$ (sides of a square are equal)<br>2. $\\angle CBM=\\angle BAN=90^\\circ$ (angles in a square)<br>3. $\\angle BCM=\\angle ABN$ (both are $90^\\circ-\\angle CBN$: angles in a square, and angles in triangle $BPC$)<br>4. Triangles $CBM$ and $BAN$ are congruent (ASA), so $BM=AN$"
+ },
+ "20": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "$m$ =",
+    "unit": "",
+    "answer": "3/2"
+   },
+   {
+    "type": "frac",
+    "label": "$c$ =",
+    "unit": "",
+    "answer": "-1/2"
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for rearranging $2x+3y=18$ to give $y$ in terms of $x$, e.g. $y=-\\frac23x+6$ or $m=-\\frac23$",
+    ""
+   ],
+   [
+    "P",
+    "P1",
+    "for the gradient of the perpendicular, $-1\\div-\\frac23\\,(=\\frac32)$",
+    "allow $1.5$"
+   ],
+   [
+    "P",
+    "P1",
+    "for starting to find $A$, e.g. $2x+3(2x-2)=18$",
+    "implied by $x=3$ or $y=4$"
+   ],
+   [
+    "P",
+    "P1",
+    "for substituting their $A$ into $y=\\frac32x+c$",
+    "or $y-4=\\frac32(x-3)$"
+   ],
+   [
+    "A",
+    "A1",
+    "$y=\\frac32x-\\frac12$",
+    "oe, e.g. $3x-2y-1=0$"
+   ]
+  ],
+  "workedAnswer": "Gradient of $\\mathbf{M}$: $y=-\\frac{2}{3}x+6$, so $-\\frac{2}{3}$<br>Perpendicular gradient: $-1\\div\\left(-\\frac{2}{3}\\right)=\\frac{3}{2}$<br>Find $A$: $2x+3(2x-2)=18$ gives $x=3$, $y=4$<br>$4=\\frac{3}{2}\\times3+c$ so $c=-\\frac{1}{2}$<br>$\\mathbf{y=\\frac{3}{2}x-\\frac{1}{2}}$"
+ },
+ "21": {
+  "parts": [
+   {
+    "type": "choice",
+    "label": "Choose one",
+    "options": [
+     "Reflection in the line $x=-2$",
+     "Translation by $\\begin{pmatrix}-k\\\\0\\end{pmatrix}$",
+     "Reflection in the line $x=-2+\\frac{1}{2}k$",
+     "Reflection in the line $x=-2+k$"
+    ],
+    "answer": 2
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "B",
+    "B2",
+    "reflection in $x=\\frac{1}{2}k-2$",
+    "oe; no marks if more than one transformation"
+   ],
+   [
+    "B",
+    "B1",
+    "(B1) reflection, or $x=\\frac{1}{2}k-2$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$A$ and $B$ are on $x=-2$. The translation moves them to $x=-2+k$<br>To bring them back while $C$ moves, reflect in the line halfway between: $x=\\frac{-2+(-2+k)}{2}$<br><b>Reflection in the line $x=-2+\\frac{1}{2}k$</b><br>(A translation by $\\begin{pmatrix}-k\\\\0\\end{pmatrix}$ would put $C$ back too, so $C$ would be invariant)"
+ },
+ "22": {
+  "parts": [
+   {
+    "type": "frac",
+    "label": "P(two red) =",
+    "unit": "",
+    "answer": "2/21"
+   }
+  ],
+  "marks": 5,
+  "ms": [
+   [
+    "P",
+    "P1",
+    "for a correct product, e.g. $\\frac{y}{y+5}\\times\\frac{y-1}{y+4}\\,(=\\frac37)$",
+    "or with $x$ = total: $\\frac{x-5}{x}\\times\\frac{x-6}{x-1}$"
+   ],
+   [
+    "P",
+    "P1",
+    "for a simplified three-term quadratic, e.g. $4y^2-34y-60\\,(=0)$ or $2y^2-17y-30\\,(=0)$",
+    "or $2x^2-27x+105\\,(=0)$"
+   ],
+   [
+    "P",
+    "P1",
+    "for a process to solve their quadratic, e.g. $(2y+3)(y-10)\\,(=0)$",
+    "or $(2x-7)(x-15)$"
+   ],
+   [
+    "P",
+    "P1",
+    "for $\\frac{5}{15}\\times\\frac{4}{14}$",
+    "using their positive whole-number solution"
+   ],
+   [
+    "A",
+    "A1",
+    "$\\frac{2}{21}$",
+    "oe"
+   ]
+  ],
+  "workedAnswer": "Let $y$ be the number of yellow sweets.<br>$\\frac{y}{y+5}\\times\\frac{y-1}{y+4}=\\frac{3}{7}$<br>$7y(y-1)=3(y+5)(y+4)$ gives $2y^2-17y-30=0$<br>$(2y+3)(y-10)=0$ so $y=10$ (not negative)<br>There are $15$ sweets: $P(\\text{two red})=\\frac{5}{15}\\times\\frac{4}{14}=\\frac{20}{210}=\\mathbf{\\frac{2}{21}}$"
+ }
+}
