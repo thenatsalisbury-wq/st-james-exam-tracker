@@ -52,10 +52,10 @@ async function imageFor(DB, env, url, id, q) {
 
 // The exams one student can see: any exam they have results for, plus exams set to their class with marks entry open.
 async function studentExams(DB, username, classId) {
-  const rows = (await DB.prepare(`SELECT e.*, r.marks, r.entered_by, ec.self_entry FROM exams e
+  const rows = (await DB.prepare(`SELECT e.*, r.marks, r.entered_by, ec.self_entry, ec.class_id ec_cls FROM exams e
       LEFT JOIN exam_results r ON r.exam_id = e.id AND r.username = ?
       LEFT JOIN exam_classes ec ON ec.exam_id = e.id AND ec.class_id = ?
-      WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
+      WHERE r.username IS NOT NULL OR ec.class_id IS NOT NULL ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
   // upgrades the student can do now (paper switched on and the upgrade set or available), plus any they've already upgraded
   const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, json_array_length(f.content, '$.qs') nq, json_extract(f.content, '$.also') also, json_extract(f.content, '$.teacherMark') tm, json_extract(f.content, '$.crossover') xo, uc.state, uc.ret_days, p.fixed, p.fixed_at, p.data FROM fixups f
@@ -66,7 +66,7 @@ async function studentExams(DB, username, classId) {
     .forEach(r => { const d = r.data ? JSON.parse(r.data) : null;
       (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: r.nq || 0, also: r.also ? JSON.parse(r.also) : [], tm: !!r.tm, xo: !!r.xo, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
         r.fixed === 1 ? retInfo(r.fixed_at, r.ret_days, d) : {}); });
-  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
+  return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, absent: !r.marks && r.ec_cls !== null && r.ec_cls !== undefined && r.self_entry !== 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
 // Name, tier and overall boundaries of each set, plus every paper in it (number, name, max marks, boundaries),
 // so a student's running total can be shown out of the whole set even before they have sat every paper.
@@ -198,7 +198,7 @@ async function api(req, env, url) {
     // Students see question pictures only for exams they have results for, or that are open for them to enter marks.
     const id = +sm[1];
     if (!staff && !(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())
-      && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ? AND self_entry = 1').bind(id, me.class_id || -1).first())) return err('Not found', 404);
+      && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ?').bind(id, me.class_id || -1).first())) return err('Not found', 404);
     if (sm[2] === 'images') return json(await imageList(DB, env, url, id));
     return imageFor(DB, env, url, id, url.searchParams.get('q') || '');
   }
@@ -208,7 +208,8 @@ async function api(req, env, url) {
     let who = me.username;
     if (teacher) who = String(url.searchParams.get('as') || '').toLowerCase();
     else {
-      if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())) return err('Not found', 404);
+      if (!(await DB.prepare('SELECT 1 FROM exam_results WHERE exam_id = ? AND username = ?').bind(id, me.username).first())
+        && !(await DB.prepare('SELECT 1 FROM exam_classes WHERE exam_id = ? AND class_id = ?').bind(id, me.class_id || -1).first())) return err('Not found', 404);
       if (!(await DB.prepare('SELECT 1 FROM exam_classes ec JOIN upgrade_classes uc ON uc.exam_id = ec.exam_id AND uc.class_id = ec.class_id AND uc.q = ? AND uc.state IN (\'set\', \'on\') WHERE ec.exam_id = ? AND ec.class_id = ? AND ec.upgrades = 1').bind(q, id, me.class_id || -1).first())
         && !(await DB.prepare('SELECT 1 FROM fix_progress WHERE username = ? AND exam_id = ? AND q = ? AND fixed = 1').bind(me.username, id, q).first())) return err('Your teacher has switched this upgrade off', 403);
     }

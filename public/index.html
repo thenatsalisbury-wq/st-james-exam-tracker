@@ -500,7 +500,7 @@ function fixOf(e,q){var f=e.fix||{};if(f[q])return {q:q,f:f[q]};for(var k in f)i
 // upgrades switched on for questions the student got full marks on: they can still do them, as optional practice
 function optUpgrades(e){var L=[];fixKeys(e).forEach(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);if(M.mx&&M.mk!==undefined&&M.mk>=M.mx)L.push({e:e,q:q,f:f})});return L}
 function optCount(e){return optUpgrades(e).filter(function(x){return !x.f.fixed}).length}
-function todoUpgrades(){var L=[];EXAMS.forEach(function(e){fixKeys(e).forEach(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);if(f.fixed||!M.mx||M.mk>=M.mx)return;L.push({e:e,q:q,f:f})})});
+function todoUpgrades(){var L=[];upgExams().forEach(function(e){fixKeys(e).forEach(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);if(f.fixed||!M.mx||M.mk>=M.mx)return;L.push({e:e,q:q,f:f})})});
  return L.sort(function(a,b){return (b.f.set-a.f.set)||(b.f.started-a.f.started)})}
 function fixCtas(){var L=todoUpgrades(),set=L.filter(function(x){return x.f.set}),more=L.length-set.length,h='';
  retDueList().forEach(function(x){h+='<div class="card entcta fixcta retcta"><div><div class="settag rettag">Retrieval due</div><strong>🔁 Question '+esc(x.q)+' · '+esc(x.f.title)+'</strong><div class="small">You upgraded this. 3 quick questions to check it has stuck.</div></div><button class="btn" data-ret="'+x.e.id+'" data-fq="'+esc(x.q)+'">Start</button></div>'});
@@ -1003,7 +1003,7 @@ function drawUpgPaper(){clearTimeout(UPGTIMER);var id=UPGV;
    if(mk!==undefined&&mk!==null){cnt.n++;cnt.got+=+mk;if(+mk===0)cnt.zero++}
    if(mk!==undefined&&mk!==null&&+mk<mx)cnt.need++;if(s2.o===3)cnt.up++;if(s2.o===1||s2.o===2)cnt.prog++;
    rows.push({u:st,mk:mk,pr:pr,d:pr&&pr.data,s:s2})});
-  var allN=rows.length;rows=UPGWHO==='all'?rows:rows.filter(function(x){return x.mk!==undefined&&x.mk!==null&&+x.mk<mx});
+  var allN=rows.length;rows=UPGWHO==='all'?rows:rows.filter(function(x){return (x.mk!==undefined&&x.mk!==null&&+x.mk<mx)||((x.mk===undefined||x.mk===null)&&x.pr)});
   rows.sort(function(a,b){return a.s.o-b.s.o||a.u.localeCompare(b.u)});
   var open=UPGOPEN[key]===true;   // closed until the teacher opens it
   h+='<details class="card upgdet'+(u.state==='on'||u.state==='set'?' live':'')+(C.crossover?' xover':'')+'" data-key="'+key+'"'+(open?' open':'')+'><summary><span><span class="livepill">● Live</span><b>Question '+esc([u.q].concat(C.also||[]).sort().join(' + '))+' · '+esc(u.title)+'</b>'+xoTag(C)+(C.teacherMark?'<span class="tmtag" title="Proof question: students choose the steps here; the written proof is best marked by the teacher">✎ Teacher-marked</span>':'')+'<span class="small"> · '+C.sets.length+' sets of 3, then the exam question</span></span><span class="upsum">'+(function(){var pc=cnt.n&&mx?Math.round(100*cnt.got/(cnt.n*mx)):null;return '<span class="'+(pc===null?'':pc>=70?'upc3':pc>=40?'upc2':'upc1')+'" title="Class average on this question in the exam"><b>'+(pc===null?'–':pc+'%')+'</b>class %</span><span class="up1" title="Students who scored 0 on this question"><b>'+cnt.zero+'</b>scored 0</span>'})()+'<span title="Students who dropped at least one mark"><b>'+cnt.need+'</b>need it</span><span class="up2"><b>'+cnt.prog+'</b>in progress</span><span class="up3"><b>'+cnt.up+'</b>upgraded</span></span></summary>';
@@ -1425,7 +1425,8 @@ function calcLabel(){return calcLabelFor(FX.exam)}
 // 2 tries each, no help. Saved with the upgrade's progress as data.ret = {i, res:[{ok,tries,att,t}], done, score, of, at}.
 var RT=null;
 function retLabel(f){if(!f||!f.fixed)return '';if(f.ret)return '🔁 Retrieval '+f.ret.score+'/'+f.ret.of;if(f.retOff)return '';if(f.retReady)return 'due';var d=Math.ceil((new Date(f.retDue)-Date.now())/864e5);return 'in '+d+' day'+(d===1?'':'s')}
-function retDueList(){var L=[];EXAMS.forEach(function(e){fixKeys(e).forEach(function(q){var f=e.fix[q];if(f.fixed&&f.retReady&&!f.ret)L.push({e:e,q:q,f:f})})});return L}
+function upgExams(){return ALLEX.filter(function(x){return x.marks||x.absent})}
+function retDueList(){var L=[];upgExams().forEach(function(e){fixKeys(e).forEach(function(q){var f=e.fix[q];if(f.fixed&&f.retReady&&!f.ret)L.push({e:e,q:q,f:f})})});return L}
 function openRet(examId,q){var e=ALLEX.filter(function(x){return x.id===examId})[0];if(!e)return;FXFROM=ST;
  call('GET','/api/fix/'+examId+'?q='+encodeURIComponent(q)+(DEMO?'&as='+encodeURIComponent(DEMOU):'')).then(function(r){
   var sv=r.progress||{},rt=sv.ret&&!sv.ret.done?sv.ret:{i:0,res:[]};
@@ -1647,14 +1648,16 @@ $('bFixBack').onclick=function(){if(RT)closeRet();else if(FX)closeFix()};
 $('bFixFlag').onclick=function(){if(!FX)return;var pl=state.i<FX.qs.length?'q:'+state.i:'exam';flagOpen(FX.exam.id,FX.q,pl,FX.title,function(){alert('Thanks — flag sent.')})};
 // ---- Upgrade tab: choose an exam, then a topic, then upgrade a question you dropped marks on ----
 var UPGSEL=null,FXFROM='mock';
-function upgCount(e){return fixKeys(e).filter(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);return M.mx&&!f.fixed&&M.mk<M.mx}).length}
+function upgCount(e){return fixKeys(e).filter(function(q){var f=e.fix[q],M=upgMarks(e,q,f.also,e.marks);return M.mx&&!f.fixed&&(e.absent||M.mk<M.mx)}).length}
 function renderUpg(){
- if(!EXAMS.length){$('sUpg').innerHTML='<h2 style="margin:4px 0 12px">Upgrade</h2><div class="card small">Once you have exam results, you can upgrade the questions you dropped marks on here.</div>';return}
- var L=trkSort(EXAMS);
+ var MISS=ALLEX.filter(function(x){return x.absent&&Object.keys(x.fix||{}).length});
+ if(!EXAMS.length&&!MISS.length){$('sUpg').innerHTML='<h2 style="margin:4px 0 12px">Upgrade</h2><div class="card small">Once you have exam results, you can upgrade the questions you dropped marks on here.</div>';return}
+ var L=trkSort(EXAMS.concat(MISS));
  if(!L.some(function(e){return e.id===UPGSEL})){var w=L.slice().reverse().filter(function(e){return upgCount(e)})[0];UPGSEL=(w||L[L.length-1]).id}
  var e=L.filter(function(x){return x.id===UPGSEL})[0];
  var h='<h2 style="margin:4px 0 4px">Upgrade</h2><div class="small" style="margin-bottom:10px">Pick an exam, then a topic. Each upgrade is practice in sets of 3, then the exam question again.</div>';
- h+='<div class="upgpick">'+L.map(function(x){var n=upgCount(x),sc=examScore(x);return '<button data-ue="'+x.id+'" class="'+(x.id===UPGSEL?'on':'')+'"><span>'+esc(x.set?'Paper '+x.paper:x.name)+'</span><small>'+(x.set?esc(x.set.name)+'<br>':'')+sc.got+'/'+sc.max+' marks'+(n?' · <b>'+n+' to upgrade</b>':'')+(optCount(x)?' · '+optCount(x)+' optional':'')+'</small></button>'}).join('')+'</div>';
+ h+='<div class="upgpick">'+L.map(function(x){var n=upgCount(x),sc=x.absent?null:examScore(x);return '<button data-ue="'+x.id+'" class="'+(x.id===UPGSEL?'on':'')+'"><span>'+esc(x.set?'Paper '+x.paper:x.name)+'</span><small>'+(x.set?esc(x.set.name)+'<br>':'')+(sc?sc.got+'/'+sc.max+' marks':'Missed this paper')+(n?' · <b>'+n+' to upgrade</b>':'')+(optCount(x)?' · '+optCount(x)+' optional':'')+'</small></button>'}).join('')+'</div>';
+ if(e.absent){h+=missedHtml(e);$('sUpg').innerHTML=h;return bindUpg()}
  var T=weakTopics(e),fix=e.fix||{};
  var rows=T.map(function(t){var qs=[];e.questions.forEach(function(q,k){if((q.topic||'Other')===t.topic&&+e.marks[k]<+q.max){var fo=fixOf(e,q.q);qs.push({q:q,k:k,f:fo&&fo.f,fq:fo&&fo.q})}});return{t:t,qs:qs,set:qs.some(function(x){return x.f&&x.f.set&&!x.f.fixed}),avail:qs.some(function(x){return x.f&&!x.f.fixed}),done:qs.length&&qs.every(function(x){return x.f&&x.f.fixed})}});
  rows.sort(function(a,b){return (b.set-a.set)||(b.avail-a.avail)||(a.t.pct-b.t.pct)});
@@ -1681,11 +1684,22 @@ function renderUpg(){
    else a='<button class="btn ghost" style="padding:6px 14px" data-fix="'+e.id+'" data-fq="'+esc(x.q)+'">'+(x.f.started?'Carry on':'Practise')+'</button>';
    h+='<div class="upgq"><span class="upgqn">Question '+esc(qn)+' · '+esc(x.f.title)+'</span>'+a+'</div>'});
   h+='</div>'}
- $('sUpg').innerHTML=h;
+ $('sUpg').innerHTML=h;bindUpg();
+}
+function bindUpg(){
  $('sUpg').querySelectorAll('[data-ue]').forEach(function(b){b.onclick=function(){UPGSEL=+b.dataset.ue;renderUpg()}});
  $('sUpg').querySelectorAll('[data-fix]').forEach(function(b){b.onclick=function(){openFix(+b.dataset.fix,b.dataset.fq)}});
  $('sUpg').querySelectorAll('[data-ret]').forEach(function(b){b.onclick=function(){openRet(+b.dataset.ret,b.dataset.fq)}});
 }
+// A paper the student missed but their class sat: every upgrade the teacher has set or made available for it.
+function missedHtml(e){var K=fixKeys(e).sort(function(a,b){return (!!e.fix[b].set-!!e.fix[a].set)||0});
+ var h='<div class="card" style="padding:6px 14px"><div style="padding:8px 0"><strong>'+esc(e.name)+'</strong><div class="small">You missed this paper, but your class sat it. You can still do the upgrades your teacher has set or made available for it.</div></div>';
+ if(!K.length)h+='<div class="small" style="padding:4px 0 12px">No upgrades for this paper yet. Your teacher will add them here.</div>';
+ K.forEach(function(q){var f=e.fix[q],a;
+  if(f.fixed){var rl=retLabel(f);a='<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="fixedtag">✓ Upgraded</span>'+(rl==='due'?'<button class="btn" style="padding:6px 14px" data-ret="'+e.id+'" data-fq="'+esc(q)+'">🔁 Retrieval</button>':rl?'<span class="small rettxt">'+(rl.indexOf('🔁')===0?rl:'🔁 Retrieval '+rl)+'</span>':'')+'</span>'}
+  else a='<span style="display:flex;gap:8px;align-items:center">'+(f.tm?'<span class="tmtag">✎ Teacher-marked</span>':'')+(f.xo?'<span class="xotag" title="This question is on both the Foundation and Higher papers">⇄ Crossover</span>':'')+(f.set?'<span class="settag">Set by your teacher</span>':'')+'<button class="btn" style="padding:6px 14px" data-fix="'+e.id+'" data-fq="'+esc(q)+'">⬆ '+(f.started?'Carry on':'Upgrade')+'</button></span>';
+  h+='<div class="upgq"><span class="upgqn">Question '+esc([q].concat(f.also||[]).join(' + '))+' <span class="small" style="font-weight:400">· '+esc(f.title)+'</span></span>'+a+'</div>'});
+ return h+'</div>'}
 
 mountLogin();
 $('bExitDemo').onclick=exitDemo;$('bLogout').onclick=logout;
