@@ -229,7 +229,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .ppset{flex:1;border:1px solid #888;border-radius:2mm;display:flex;flex-direction:column;min-height:0}
 .ppsh{font-size:9pt;background:#eee;padding:1mm 2.5mm;border-bottom:1px solid #888;border-radius:2mm 2mm 0 0}
 .ppgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);min-height:0}
-.ppq{position:relative;padding:2mm 2.5mm 2mm 8mm;display:flex;flex-direction:column;border-left:1px dashed #bbb;min-height:0;font-size:10pt;line-height:1.35}
+.ppq{position:relative;padding:2mm 2.5mm 2mm 8mm;display:flex;flex-direction:column;border-left:1px dashed #bbb;min-height:0;font-size:10pt;line-height:1.35}.ppq{overflow:hidden}.ppin{flex:1;display:flex;flex-direction:column}.ppchoice svg{max-height:30mm;width:auto!important;height:auto!important;max-width:100%}.ppin div{overflow:visible!important}.ppchoice>span:first-child{flex-basis:100%}
 .ppgrid .ppq:first-child{border-left:none}
 .ppn{position:absolute;left:1.6mm;top:2mm;width:5mm;height:5mm;border-radius:50%;background:#000;color:#fff;font-size:8pt;font-weight:700;display:flex;align-items:center;justify-content:center}
 .ppt svg{width:auto!important;height:auto!important;max-width:100%;max-height:36mm;display:block;margin:0 auto 1mm}
@@ -928,17 +928,32 @@ function printUpgrade(C,e,q,which,answers){var sh=which==='shadow',S=sh?C.shadow
  var line=function(p){var lb=p.label||'',ty=p.type||'num';if(ty==='choice')return '<div class="ppchoice">'+(lb?'<span>'+lb+'</span>':'')+p.options.map(function(o){return '<span><span class="ppbox"></span>'+o+'</span>'}).join(' ')+'</div>';
   return '<div class="ppans">'+(lb?'<span>'+lb+'</span>':'')+(ty==='money'?'<span>£</span>':'')+'<span class="ppline"></span>'+(p.unit&&ty!=='money'?'<span>'+p.unit+'</span>':'')+'</div>'};
  var lines=function(ps){return '<div class="pplines">'+ps.map(line).join('')+'</div>'};
- var cell=function(x,k){return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppt">'+x.question+'</div>'+lines(x.parts)+'</div>'};
- var set=function(si){return '<div class="ppset"><div class="ppsh"><b>Set '+(si+1)+'</b> · '+esc(C.sets[si])+'</div><div class="ppgrid">'+qs.slice(si*3,si*3+3).map(function(x,j){return cell(x,si*3+j)}).join('')+'</div></div>'};
+ var cell=function(x,k){return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppin"><div class="ppt">'+x.question+'</div>'+lines(x.parts)+'</div></div>'};
+ var NS=(C.sets||[]).length||Math.ceil(qs.length/3);
+ var setHtml=function(si,w){return '<div class="ppset" style="flex:'+w+'"><div class="ppsh"><b>Set '+(si+1)+'</b> · '+esc(C.sets[si]||'')+'</div><div class="ppgrid">'+qs.slice(si*3,si*3+3).map(function(x,j){return cell(x,si*3+j)}).join('')+'</div></div>'};
  var head='<div class="pphead"><div><div class="ppk">'+(sh?'Practice questions':'Upgrade')+' · '+esc(e.name)+(sh?'':' · Question '+esc(q))+'</div><div class="pptitle">'+esc(C.title)+'</div></div><div class="ppname">Name <span></span><br>Class <span></span></div></div>';
  var exQ=sh?'<div class="ppt">'+ex.question+'</div>':upgQs(e,q,C.also).map(function(k){return '<img class="ppimg" src="/api/t/exams/'+e.id+'/img?q='+encodeURIComponent(e.questions[k].q)+'" alt="Exam question">'}).join('');
- var exam='<div class="ppset ppexam"><div class="ppsh"><b>'+(sh?'Exam-style question':'Exam question')+'</b> · now try the exam question'+(sh?'':' again')+' ('+ex.marks+' marks)</div><div class="ppq">'+exQ+''+(sh?lines(ex.parts):'')+'</div></div>';
- var h='<div class="pppage">'+head+set(0)+set(1)+set(2)+'</div><div class="pppage">'+set(3)+set(4)+exam+'</div>';
- if(answers){h+='<div class="pppage ppkey">'+head.replace('Name <span></span><br>Class <span></span>','<b>Answers</b>')+'<table><tr><th>Q</th><th>Set</th><th>Answer</th><th>Working</th></tr>'+qs.map(function(x,k){return '<tr><td>'+(k+1)+'</td><td>'+(Math.floor(k/3)+1)+'</td><td><b>'+esc(prAns(x))+'</b></td><td>'+x.workedAnswer+'</td></tr>'}).join('')+
-  '<tr><td>★</td><td>Exam</td><td><b>'+esc(prAns(ex))+'</b></td><td>'+ex.workedAnswer+'</td></tr></table></div>'}
- var P=$('upgPrint');P.innerHTML=h;math(P);
- var imgs=[].slice.call(P.querySelectorAll('img')),go=function(){document.body.classList.add('printupg');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('printupg')},400)},150)};
- Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){setTimeout(go,250)})}
+ var examHtml=function(w){return '<div class="ppset ppexam" style="flex:'+w+'"><div class="ppsh"><b>'+(sh?'Exam-style question':'Exam question')+'</b> · now try the exam question'+(sh?'':' again')+' ('+ex.marks+' marks)</div><div class="ppq"><div class="ppin">'+exQ+(sh?lines(ex.parts):'')+'</div></div></div>'};
+ var key=answers?'<div class="pppage ppkey">'+head.replace('Name <span></span><br>Class <span></span>','<b>Answers</b>')+'<table><tr><th>Q</th><th>Set</th><th>Answer</th><th>Working</th></tr>'+qs.map(function(x,k){return '<tr><td>'+(k+1)+'</td><td>'+(Math.floor(k/3)+1)+'</td><td><b>'+esc(prAns(x))+'</b></td><td>'+x.workedAnswer+'</td></tr>'}).join('')+
+  '<tr><td>★</td><td>Exam</td><td><b>'+esc(prAns(ex))+'</b></td><td>'+ex.workedAnswer+'</td></tr></table></div>':'';
+ // Each set starts as 1 share of a page (3 per page); the exam question 1.25. Sets whose questions still don't fit after shrinking get more room.
+ var W=[];for(var si=0;si<NS;si++)W.push(1);var WE=1.25,P=$('upgPrint');
+ var build=function(){var items=W.map(function(w,si){return {w:w,h:setHtml(si,w)}}).concat([{w:WE,h:examHtml(WE),ex:true}]),pages=[],cur=null,cap=3.3;
+  items.forEach(function(it){if(!cur||cur.w+it.w>cap+0.01){cur={w:0,h:[]};pages.push(cur)}cur.w+=it.w;cur.h.push(it.h)});
+  P.innerHTML=pages.map(function(pg,k){var last=k===pages.length-1,fill=last&&pg.w<cap-0.5&&pg.h.length>1?'<div style="flex:'+(cap-pg.w)+'"></div>':'';if(last&&pg.h.length===1)pg.h[0]=pg.h[0].replace(/style="flex:[0-9.]+"/,'style="flex:1"');return '<div class="pppage">'+(k===0?head:'')+pg.h.join('')+fill+'</div>'}).join('')+key;math(P)};
+ var over=function(b){return b.scrollHeight-b.clientHeight>1||b.scrollWidth-b.clientWidth>1};
+ var fit=function(){var bad={};P.querySelectorAll('.ppq').forEach(function(b){var inn=b.querySelector('.ppin');if(!inn||!over(b))return;
+   var vis=[].slice.call(inn.querySelectorAll('svg')).filter(function(v){return !v.closest('.katex')}),im=[].slice.call(inn.querySelectorAll('.ppimg'));
+   [30,24,18,14].forEach(function(mm){if(over(b)){vis.forEach(function(v){v.style.maxHeight=mm+'mm'});im.forEach(function(x){x.style.maxHeight=(mm*3)+'mm';x.style.width='auto'})}});
+   for(var z=0.95;z>=0.55&&over(b);z-=0.05)inn.style.zoom=z.toFixed(2);
+   if(over(b)){var st=b.closest('.ppset'),k=[].slice.call(P.querySelectorAll('.ppset')).indexOf(st);bad[st.classList.contains('ppexam')?'ex':k]=1}});return bad};
+ var go=function(){document.body.classList.add('printupg');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('printupg')},400)},150)};
+ var layout=function(round){P.style.cssText='display:block;position:absolute;left:-4000px;top:0';
+  var imgs=[].slice.call(P.querySelectorAll('img'));
+  return Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){
+   var bad=fit(),more=false;Object.keys(bad).forEach(function(k){if(k==='ex'){if(WE<3){WE=Math.min(3,WE+1);more=true}}else if(W[+k]<3){W[+k]++;more=true}});
+   if(more&&round<4){build();return layout(round+1)}P.style.cssText='';return 0})};
+ build();layout(0).then(function(){setTimeout(go,100)})}
 window.addEventListener('afterprint',function(){document.body.classList.remove('printupg')});
 
 // Upgrades tab: the papers set to the class (switch upgrades on/off per paper), then a live QLA of each upgrade.
