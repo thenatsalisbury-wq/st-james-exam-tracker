@@ -331,12 +331,10 @@ export const UPGRADES = [
 ];
 
 // Copy any new or changed upgrade into the database. Cheap when nothing has changed (one read).
-// Y10 Mock 1 Paper 3F (exam 7) is the same paper as Y11 Mock 1 Paper 3F (exam 3), so it gets every 3F upgrade.
 const Y11_3F = UPGRADES.filter(u => u.exam_id === 3);
-Y11_3F.forEach(u => UPGRADES.push({ exam_id: 7, q: u.q, content: u.content }));
-// Y9 Mock 1 Paper 3F (exam 8) is a very similar paper to Y11 Mock 1 Paper 3F: same topics and question numbers, different numbers in the
+// Y9 Mock 1 Paper 3F (exam 8) and Y10 Mock 1 Paper 3F (exam 7) are the same June 2026 paper: very similar to Y11 Mock 1 Paper 3F: same topics and question numbers, different numbers in the
 // questions. It gets every 3F upgrade, with the exam question answers and mark schemes for its own paper.
-Y11_3F.forEach(u => { const c = Object.assign({}, u.content, { exam: y9f3exam[u.q] }); SRC.set(c, SRC.get(u.content) || u.content); UPGRADES.push({ exam_id: 8, q: u.q, content: c }); });
+[8, 7].forEach(id => Y11_3F.forEach(u => { const c = Object.assign({}, u.content, { exam: y9f3exam[u.q] }); SRC.set(c, SRC.get(u.content) || u.content); UPGRADES.push({ exam_id: id, q: u.q, content: c }); }));
 // Y10 Mock 1 Paper 3H (exam 9) is a very similar paper to Y11 Mock 1 Paper 3H (exam 6): same topics and question numbers,
 // different numbers in the questions. It gets every 3H upgrade, with the exam question answers and mark schemes for its own paper.
 const Y11_3H = UPGRADES.filter(u => u.exam_id === 6);
