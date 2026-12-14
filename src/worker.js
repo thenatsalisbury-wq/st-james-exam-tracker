@@ -287,6 +287,17 @@ async function api(req, env, url) {
     await DB.batch([DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u), DB.prepare('DELETE FROM login_fails WHERE k = ?').bind('u:' + u)]);
     return json({ password: pw });
   }
+  if (p === '/api/t/students/reset' && m === 'POST') {
+    // New passwords for up to 10 students at a time (the Classes tab sends a class in batches), for printing login sheets.
+    const b = await body(req), list = [...new Set((Array.isArray(b.usernames) ? b.usernames : []).map(u => String(u).toLowerCase()))].slice(0, 10);
+    if (!list.length) return err('No students chosen');
+    const found = (await DB.prepare("SELECT username FROM users WHERE role = 'student' AND username IN (" + list.map(() => '?').join(',') + ')').bind(...list).all()).results.map(r => r.username);
+    const out = [], stmts = [];
+    for (const u of found) { const pw = makePw(), salt = randHex(16); out.push({ username: u, password: pw });
+      stmts.push(DB.prepare('UPDATE users SET pw_hash = ?, salt = ? WHERE username = ?').bind(await hashPw(pw, salt), salt, u), DB.prepare('DELETE FROM sessions WHERE username = ?').bind(u), DB.prepare('DELETE FROM login_fails WHERE k = ?').bind('u:' + u)); }
+    if (stmts.length) await DB.batch(stmts);
+    return json(out);
+  }
   if ((mm = p.match(/^\/api\/t\/students\/([a-z0-9]+)\/class$/)) && m === 'PUT') {
     const c = clsId((await body(req)).cls);
     if (!c || !(await DB.prepare('SELECT 1 FROM classes WHERE id = ?').bind(c).first())) return err('No such class');
