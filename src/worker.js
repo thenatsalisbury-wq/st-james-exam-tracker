@@ -58,13 +58,13 @@ async function studentExams(DB, username, classId) {
       WHERE r.username IS NOT NULL OR ec.self_entry = 1 ORDER BY e.date, e.id`).bind(username, classId || -1).all()).results;
   const sets = await setInfo(DB, [...new Set(rows.map(r => r.set_id).filter(Boolean))]);
   // upgrades the student can do now (paper switched on and the upgrade set or available), plus any they've already upgraded
-  const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, f.content, uc.state, uc.ret_days, p.fixed, p.fixed_at, p.data FROM fixups f
+  const fx = {}; (await DB.prepare(`SELECT f.exam_id, f.q, f.title, json_array_length(f.content, '$.qs') nq, json_extract(f.content, '$.also') also, json_extract(f.content, '$.teacherMark') tm, json_extract(f.content, '$.crossover') xo, uc.state, uc.ret_days, p.fixed, p.fixed_at, p.data FROM fixups f
       LEFT JOIN exam_classes ec ON ec.exam_id = f.exam_id AND ec.class_id = ?
       LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?
       LEFT JOIN fix_progress p ON p.exam_id = f.exam_id AND p.q = f.q AND p.username = ?
       WHERE (ec.upgrades = 1 AND uc.state IN ('set', 'on')) OR p.fixed = 1`).bind(classId || -1, classId || -1, username).all()).results
     .forEach(r => { const d = r.data ? JSON.parse(r.data) : null;
-      (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: (JSON.parse(r.content).qs || []).length, also: JSON.parse(r.content).also || [], tm: !!JSON.parse(r.content).teacherMark, xo: !!JSON.parse(r.content).crossover, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
+      (fx[r.exam_id] = fx[r.exam_id] || {})[r.q] = Object.assign({ title: r.title, n: r.nq || 0, also: r.also ? JSON.parse(r.also) : [], tm: !!r.tm, xo: !!r.xo, fixed: r.fixed === 1, started: !!r.data, set: r.state === 'set' },
         r.fixed === 1 ? retInfo(r.fixed_at, r.ret_days, d) : {}); });
   return rows.map(r => ({ id: r.id, name: r.name, date: r.date, tier: r.tier, boundaries: JSON.parse(r.boundaries), questions: JSON.parse(r.questions), marks: r.marks ? JSON.parse(r.marks) : null, enteredBy: r.entered_by || null, selfEntry: r.self_entry === 1, setId: r.set_id || null, paper: r.paper || 0, set: r.set_id ? sets[r.set_id] || null : null, fix: fx[r.id] || {} }));
 }
@@ -453,10 +453,10 @@ async function api(req, env, url) {
     // including each answer they typed and the time spent, for the live view.
     const c = clsId(url.searchParams.get('cls')), ex = clsId(url.searchParams.get('exam'));
     const days = {};
-    const fx = (await DB.prepare('SELECT f.exam_id, f.q, f.title, f.content, uc.state, uc.ret_days FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?').bind(c || -1).all()).results
-      .map(r => { const k = JSON.parse(r.content); const rd = r.ret_days === null || r.ret_days === undefined ? RET_DEFAULT : r.ret_days; days[r.exam_id + '|' + r.q] = rd;
-        const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: (k.qs || []).length, sets: (k.sets || []).length, state: r.state || 'off', retDays: rd, tm: !!k.teacherMark };
-        if (ex && r.exam_id === ex) { o.content = k; o.content.retrieval = retrievalQs(k); } return o; });
+    const fx = (await DB.prepare("SELECT f.exam_id, f.q, f.title, CASE WHEN f.exam_id = ? THEN f.content END content, json_array_length(f.content, '$.qs') nq, json_array_length(f.content, '$.sets') ns, json_extract(f.content, '$.teacherMark') tm, uc.state, uc.ret_days FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?").bind(ex || -1, c || -1).all()).results
+      .map(r => { const k = r.content ? JSON.parse(r.content) : null; const rd = r.ret_days === null || r.ret_days === undefined ? RET_DEFAULT : r.ret_days; days[r.exam_id + '|' + r.q] = rd;
+        const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: r.nq || 0, sets: r.ns || 0, state: r.state || 'off', retDays: rd, tm: !!r.tm };
+        if (ex && r.exam_id === ex && k) { o.content = k; o.content.retrieval = retrievalQs(k); } return o; });
     const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.fixed_at, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
       .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
         const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at },

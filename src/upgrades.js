@@ -350,7 +350,12 @@ const Y11_3F = UPGRADES.filter(u => u.exam_id === 3);
   });
 })();
 
+// Each running copy of the site does the full check once, then again only if a paper is added or removed
+// (the upgrade list itself only changes when the site is updated, which starts fresh copies).
+let SYNCED = null;
 export async function syncUpgrades(DB) {
+  const sig = await DB.prepare('SELECT COUNT(*) n, COALESCE(MAX(id), 0) mx FROM exams').first(), key = sig.n + ':' + sig.mx;
+  if (SYNCED === key) return 0;
   const have = {};
   (await DB.prepare('SELECT exam_id, q, content FROM fixups').all()).results.forEach(r => { have[r.exam_id + '|' + r.q] = r.content; });
   const exams = new Set((await DB.prepare('SELECT id FROM exams').all()).results.map(r => r.id));
@@ -363,6 +368,7 @@ export async function syncUpgrades(DB) {
       .bind(u.exam_id, u.q, u.content.title, c));
   }
   if (stmts.length) await DB.batch(stmts);
+  SYNCED = key;
   return stmts.length;
 }
 function sameJson(a, b) { try { return canon(JSON.parse(a)) === canon(b); } catch (e) { return false; } }
