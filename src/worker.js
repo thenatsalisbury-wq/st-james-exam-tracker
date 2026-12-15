@@ -455,13 +455,13 @@ async function api(req, env, url) {
     // including each answer they typed and the time spent, for the live view.
     const c = clsId(url.searchParams.get('cls')), ex = clsId(url.searchParams.get('exam'));
     const days = {};
-    const fx = (await DB.prepare("SELECT f.exam_id, f.q, f.title, CASE WHEN f.exam_id = ? THEN f.content END content, json_array_length(f.content, '$.qs') nq, json_array_length(f.content, '$.sets') ns, json_extract(f.content, '$.teacherMark') tm, uc.state, uc.ret_days FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?").bind(ex || -1, c || -1).all()).results
+    const fx = (await DB.prepare("SELECT f.exam_id, f.q, f.title, CASE WHEN f.exam_id = ? THEN f.content END content, json_array_length(f.content, '$.qs') nq, json_array_length(f.content, '$.sets') ns, json_extract(f.content, '$.teacherMark') tm, json_extract(f.content, '$.also') also, uc.state, uc.ret_days FROM fixups f LEFT JOIN upgrade_classes uc ON uc.exam_id = f.exam_id AND uc.q = f.q AND uc.class_id = ?").bind(ex || -1, c || -1).all()).results
       .map(r => { const k = r.content ? JSON.parse(r.content) : null; const rd = r.ret_days === null || r.ret_days === undefined ? RET_DEFAULT : r.ret_days; days[r.exam_id + '|' + r.q] = rd;
-        const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: r.nq || 0, sets: r.ns || 0, state: r.state || 'off', retDays: rd, tm: !!r.tm };
+        const o = { exam_id: r.exam_id, q: r.q, title: r.title, n: r.nq || 0, sets: r.ns || 0, state: r.state || 'off', retDays: rd, tm: !!r.tm, also: r.also ? JSON.parse(r.also) : [] };
         if (ex && r.exam_id === ex && k) { o.content = k; o.content.retrieval = retrievalQs(k); } return o; });
     const pr = (await DB.prepare('SELECT p.username, p.exam_id, p.q, p.fixed, p.fixed_at, p.data, p.updated_at FROM fix_progress p JOIN users u ON u.username = p.username WHERE u.class_id = ?' + (ex ? ' AND p.exam_id = ?' : '')).bind(...(ex ? [c || -1, ex] : [c || -1])).all()).results
       .map(r => { const d = JSON.parse(r.data), res = (d.res || []).filter(Boolean);
-        const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at,
+        const o = Object.assign({ username: r.username, exam_id: r.exam_id, q: r.q, fixed: r.fixed === 1, done: res.length, first: res.filter(x => x.ok && x.tries === 1).length, missed: res.filter(x => !x.ok).length, examTries: (d.ex && d.ex.tries) || 0, updated: r.updated_at, fixedAt: r.fixed_at || null,
           pos: d.i || 0, curTries: (d.cur && d.cur.att ? d.cur.att.length : 0), last: (d.res || []).slice(Math.max(0, (d.i || 0) - 6), d.i || 0).map(x => !x ? '' : x.ok ? (x.tries === 1 ? 'g' : 'a') : 'r'), exNow: !!(d.ex && d.ex.tries && !r.fixed) },
           r.fixed === 1 ? retInfo(r.fixed_at, days[r.exam_id + '|' + r.q], d) : {});
         if (ex) o.data = d; return o; });
