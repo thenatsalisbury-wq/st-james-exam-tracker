@@ -220,7 +220,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 #prVizMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:18px;padding:40px;text-align:center}
 #prVizCtl{position:absolute;bottom:90px;right:20px;display:flex;gap:6px;z-index:13}#prCamSel{max-width:220px}
 #present.viz #prCard{position:absolute;left:2vw;top:50%;transform:translateY(-50%);max-width:46vw;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 4px #fff,0 0 6px #fff;transition:none}
-#present.viz #prCard svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}#present.viz #prCard .katex svg{filter:none}
+#present.viz #prCard svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}#present.viz #prCard .katex svg{filter:none}.katex.knw{white-space:nowrap}
 #present.viz #prLabel,#present.viz #prKeys{display:none}
 #present.viz .pr3card{background:rgba(255,255,255,.88)}
 /* print sheet */
@@ -1414,7 +1414,9 @@ function unmountLogin(){$('loginSlot').innerHTML=''}
 // question opens (picture + answer box). Getting it right marks the exam question as fixed.
 var FX=null,state={};
 var SYMS=[['−','-'],['.','.'],['/','/'],['⌫','BS'],['Clear','CLR']];
-function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false})}
+// keep short equations on one line (KaTeX otherwise lets "x² − 2x − 3 = 0" break after a + − or =); long ones may still wrap so they never run off a phone screen
+function math(el){if(!window.renderMathInElement)return;renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false});
+ if(el&&el.querySelectorAll)el.querySelectorAll('.katex').forEach(function(k){var t=(k.querySelector('annotation')||{}).textContent||'';if(t.length<=40)k.classList.add('knw')})}
 function toNum(t){t=String(t).replace(/[−–]/g,'-').replace(/[£,°\s]+$/g,'').replace(/°/g,'').trim();
  var m=t.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m)return (+m[1])+(m[1][0]==='-'?-1:1)*(+m[2])/(+m[3]);
  t=t.replace(/[£,\s]/g,'');if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(t)){var f=t.split('/');return +f[0]/+f[1]}return t===''?NaN:Number(t)}
