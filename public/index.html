@@ -26,7 +26,17 @@ select{flex:1;min-width:140px}
 .sub{color:#5b6575;font-size:14px;text-align:center}.demo{text-align:center;font-size:13px;color:#5b6575;background:#fff8e1;border-radius:8px;padding:8px;max-width:380px;margin:0 auto}
 .topic{display:flex;justify-content:space-between;align-items:center;gap:12px}.topic h3{margin:0 0 6px;font-size:17px}.topic .mini{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:100%;margin-top:6px}.topic .mini div{height:100%;background:var(--blue)}
 .topic .stat{font-size:13px;color:#5b6575}
-.gradeBig{font-size:56px;font-weight:800;line-height:1;color:var(--ink)}.gradeCard{display:flex;align-items:center;gap:18px}
+.gradeBig{font-size:56px;font-weight:800;line-height:1;color:var(--ink)}.gradeCard{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.gcText{flex:1;min-width:180px}
+.gnext{display:inline-block;margin-top:6px;background:#eef3fb;color:#123a75;border-radius:8px;padding:3px 10px;font-weight:600;font-size:13px}.gnext b{font-size:15px}
+.upgGrade{margin-left:auto;min-width:150px;text-align:center;border-radius:16px;padding:12px 16px;color:#fff;background:linear-gradient(135deg,#e65100,#f57c00 50%,#ffa000);box-shadow:0 6px 18px rgba(230,81,0,.35);position:relative;overflow:hidden}
+.upgGrade .ugLbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.upgGrade .ugBig{font-size:54px;font-weight:900;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.upgGrade .ugSub{font-size:13px;font-weight:700;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.upgGrade .ugNext{margin-top:6px;display:inline-block;background:rgba(255,255,255,.9);color:#8a4b00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+.upgGrade.up{animation:ugPop .9s ease-out}.upgGrade.up::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:ugShine 2.8s ease-in-out infinite}
+.upgGrade.none{background:linear-gradient(135deg,#ffcc80,#ffe0b2);box-shadow:none;color:#8a4b00}.upgGrade.none .ugLbl,.upgGrade.none .ugBig,.upgGrade.none .ugSub{text-shadow:none}
+.gradeCard .upgGrade div{color:#fff}.gradeCard .upgGrade .ugNext{color:#8a4b00}.gradeCard .upgGrade.none div{color:#8a4b00}
+@keyframes ugPop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}@keyframes ugShine{0%{left:-60%}60%,100%{left:130%}}
 .lrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lrow:first-of-type{border-top:0}.lrow .grow{flex:1;min-width:0}
 .mk{display:inline-block;min-width:44px;text-align:center;border-radius:5px;padding:2px 6px;font-size:13px;font-weight:600}.mk3{background:#00b050;color:#fff}.mk2{background:#ffc000;color:#3d2a00}.mk1{background:#ff0000;color:#fff}
 .wbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.wbar div{height:100%}
@@ -456,6 +466,18 @@ function setBar(ss,scores){var h='<div class="setbar">';for(var n=1;n<=ss.count;
 
 var SETSEL=null;
 function myScores(){var s={};EXAMS.forEach(function(e){s[e.id]=examScore(e).got});return s}
+// scores with the marks won back by upgrading added on: the "upgraded grade"
+function upgScores(){var s=myScores();EXAMS.forEach(function(e){if(s[e.id]!==undefined&&s[e.id]!==null)s[e.id]+=wonBack(e)});return s}
+function gNum(g){return g==='U'||g===null||g===undefined?0:+g}
+// next grade for a single paper (no set)
+function nextSingle(e,got){var b=e.boundaries||{},ks=Object.keys(b).filter(function(k){return okB(b[k])}).sort(function(x,y){return x-y});if(!ks.length)return null;
+ for(var i=0;i<ks.length;i++)if(got<+b[ks[i]])return{need:+b[ks[i]]-got,grade:ks[i]};return{top:true}}
+function nextLine(nx){if(!nx)return '';return '<div class="gnext">'+(nx.top?'★ Top grade':'<b>'+nx.need+'</b> mark'+(nx.need===1?'':'s')+' to grade '+esc(nx.grade))+'</div>'}
+// the stand-out "upgraded grade" box
+function upgBox(g0,g1,won,nx1){var up=g1&&gNum(g1)>gNum(g0);
+ return '<div class="upgGrade'+(up?' up':'')+(won?'':' none')+'"><div class="ugLbl">⬆ Upgraded grade</div><div class="ugBig">'+(g1||'–')+'</div>'
+  +'<div class="ugSub">'+(up?'🎉 Up from '+esc(g0)+'!<br>':'')+(won?'+'+won+' mark'+(won===1?'':'s')+' won back':'Upgrade questions to raise it')+'</div>'
+  +(won&&nx1&&!nx1.top?'<div class="ugNext">'+nx1.need+' more to grade '+esc(nx1.grade)+'</div>':nx1&&nx1.top&&won?'<div class="ugNext">★ Top grade</div>':'')+'</div>'}
 function setCardHtml(set){var ss=setScore(set,myScores());
  return '<div class="card topic setcard" data-set="'+set.id+'" style="cursor:pointer"><div style="flex:1"><div class="small" style="font-weight:700;color:var(--blue)">SET OF '+ss.count+' PAPERS</div><h3>'+esc(set.name)+'</h3><div class="stat">'+ss.sat+' of '+ss.count+' papers · running total '+ss.got+' / '+ss.soFar+'</div></div><div style="text-align:center"><div style="font-size:28px;font-weight:800">'+(ss.grade||'–')+'</div><div class="small">'+(ss.projected?'projected':'grade')+'</div></div></div>'}
 function renderMySet(){var any=ALLEX.filter(function(x){return x.setId===SETSEL&&x.set})[0];if(!any){SETSEL=null;return renderMock()}
@@ -522,9 +544,11 @@ function renderDash(){
  var name=DEMO?DEMOU:USER.username;
  var h='<h2 style="margin:4px 0 12px">Hi '+esc(name)+'</h2>'+fixCtas()+ALLEX.filter(function(x){return x.selfEntry&&!x.marks}).map(function(x){return '<div class="card entcta"><div><strong>✎ Enter your marks</strong><div class="small">'+x.name+'</div></div><button class="btn" data-ent="'+x.id+'">Enter my marks</button></div>'}).join('')+'<div class="dgrid"><div>',e=latestExam();
  if(e&&e.set){var ss=setScore(e.set,myScores());
-  h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div>'+wonLine(wonBackSet(e.setId))+'</div></div>';}
+  var won=wonBackSet(e.setId),us=setScore(e.set,upgScores());
+  h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div class="gcText"><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div>'+nextLine(nextGrade(e.set,myScores(),ss))+'</div>'+(ss.grade?upgBox(ss.grade,us.grade,won,nextGrade(e.set,upgScores(),us)):'')+'</div>';}
  else if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
-  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div>'+wonLine(wonBack(e))+'</div></div>';}
+  var won1=wonBack(e),g1=gradeFor(e,sc.got+won1);
+  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div class="gcText"><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div>'+(g?nextLine(nextSingle(e,sc.got)):'')+'</div>'+(g?upgBox(g,g1,won1,nextSingle(e,sc.got+won1)):'')+'</div>';}
  else h+='<div class="card gradeCard"><div class="gradeBig" style="color:#cfd6df">–</div><div><strong>Estimated GCSE grade</strong><div class="small">This will appear after your first exam.</div></div></div>';
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>My exams</strong>'+(EXAMS.length?'<button class="linkbtn" data-go="mock">See all</button>':'')+'</div>';
  if(!EXAMS.length)h+='<div class="small" style="margin-top:8px">Your exam results will show here.</div>';
@@ -896,10 +920,10 @@ function prAccepts(e){return !PR.stylus||e.pointerType!=='touch'}
  window.addEventListener('resize',function(){if(PR.on){prFit();prRedraw()}})})();
 // swipe left / right with a finger to change question; a finger tap reveals
 (function(){var w=$('prWrap'),st=null;if(!w)return;
- w.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;if(PR.pen&&!PR.stylus)return;if(e.target.closest('#prTools'))return;st={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}},true);
+ w.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;if(PR.pen&&!PR.stylus)return;if(e.target.closest('#prTools,#prTop,#prVizCtl,.prnav,button,select,input'))return;st={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}},true);
  w.addEventListener('pointerup',function(e){if(!st||e.pointerId!==st.id)return;var dx=e.clientX-st.x,dy=e.clientY-st.y,dt=Date.now()-st.t;st=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&dt<900){PR.swipeAt=Date.now();prNav(dx<0?1:-1)}
-  else if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600&&!e.target.closest('#prTools,.prnav')){PR.swipeAt=Date.now();prTapAt(e.clientX,e.clientY)}},true);
+  else if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600&&!e.target.closest('#prTools,#prTop,#prVizCtl,.prnav,button,select,input')){PR.swipeAt=Date.now();prTapAt(e.clientX,e.clientY)}},true);
  w.addEventListener('pointercancel',function(){st=null},true);
  w.addEventListener('click',function(e){if(Date.now()-PR.swipeAt<500){e.stopPropagation();e.preventDefault()}},true)})();
 // keyboard and presentation clickers: arrows / Page Down / Space = next, F5 or Esc = show / hide the answer, "." or "b" = blank screen
