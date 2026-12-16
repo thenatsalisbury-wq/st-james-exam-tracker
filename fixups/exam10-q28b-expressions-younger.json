@@ -1,0 +1,381 @@
+{
+ "title": "Writing expressions: older and younger",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Building expressions"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "4 years younger than 10 is ___",
+     "options": [
+      "6",
+      "14",
+      "40"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Younger means take away: 10 − 4 = <b>6</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Someone is $x$ years old.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "4 years younger than $x$ is ___",
+     "options": [
+      "$x - 4$",
+      "$x + 4$",
+      "$4x$"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "x − 4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$\\mathbf{x-4}$",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Someone is $3x$ years old.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5 years younger than $3x$ is ___",
+     "options": [
+      "$3x - 5$",
+      "$3x + 5$",
+      "$5 - 3x$"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3x − 5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$\\mathbf{3x-5}$",
+   "num": 3
+  },
+  {
+   "set": "Building expressions",
+   "pos": 1,
+   "question": "Ben is $2x$ years old. Sam is 3 years younger than Ben.<br>Write an expression for Sam's age.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "2x-3",
+     "show": "2x-3",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$2x-3$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>2x − 3</b>",
+   "num": 4
+  },
+  {
+   "set": "Building expressions",
+   "pos": 2,
+   "question": "Kim has $3n$ sweets. She eats 2 of them.<br>Write an expression for how many she has left.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "3n-2",
+     "show": "3n-2",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$3n-2$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3n − 2</b>",
+   "num": 5
+  },
+  {
+   "set": "Building expressions",
+   "pos": 3,
+   "question": "Tom is $4y$ years old. His dad is 25 years older.<br>Write an expression for his dad's age.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "4y+25",
+     "show": "4y+25",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$4y+25$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4y + 25</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "Answer:",
+    "unit": "",
+    "answer": "2x-4",
+    "show": "2x-4",
+    "form": "simplified"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$2x - 4$",
+    "Ft their answer to part a) which must be an algebraic expression"
+   ]
+  ],
+  "workedAnswer": "Aria is $2x$<br>4 years younger: $\\mathbf{2x - 4}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 years younger than 12 is ___",
+      "options": [
+       "9",
+       "15",
+       "36"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Someone is $x$ years old.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 years younger than $x$ is ___",
+      "options": [
+       "$x - 6$",
+       "$x + 6$",
+       "$6x$"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "x − 6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>x − 6</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Someone is $2x$ years old.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 year younger than $2x$ is ___",
+      "options": [
+       "$2x - 1$",
+       "$2x + 1$",
+       "$1 - 2x$"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2x − 1",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2x − 1</b>",
+    "num": 3
+   },
+   {
+    "set": "Building expressions",
+    "pos": 1,
+    "question": "Ali is $5x$ years old. Zoe is 2 years younger than Ali.<br>Write an expression for Zoe's age.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "5x-2",
+      "show": "5x-2",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$5x-2$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5x − 2</b>",
+    "num": 4
+   },
+   {
+    "set": "Building expressions",
+    "pos": 2,
+    "question": "Raj has $4n$ cards. He gives away 3.<br>Write an expression for how many he has left.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "4n-3",
+      "show": "4n-3",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$4n-3$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4n − 3</b>",
+    "num": 5
+   },
+   {
+    "set": "Building expressions",
+    "pos": 3,
+    "question": "Eve is $2y$ years old. Her mum is 30 years older.<br>Write an expression for her mum's age.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "2y+30",
+      "show": "2y+30",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$2y+30$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2y + 30</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Mia is $3x$ years old. Leo is 5 years younger than Mia.<br>Write an expression in terms of $x$ for Leo's age.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "3x-5",
+     "show": "3x-5",
+     "form": "simplified"
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3x − 5</b>"
+  }
+ }
+}

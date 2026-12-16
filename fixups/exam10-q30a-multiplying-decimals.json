@@ -1,0 +1,379 @@
+{
+ "title": "Multiplying a decimal",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Multiplying decimals"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Ignore the decimal point first: work out 257 × 6",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "257 × 6 = ___",
+     "options": [
+      "1542",
+      "1242",
+      "263"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1542",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "200 × 6 = 1200, 50 × 6 = 300, 7 × 6 = 42<br>1200 + 300 + 42 = <b>1542</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Count the decimal places in the question.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "25.7 has ___ decimal place",
+     "options": [
+      "1",
+      "2",
+      "0"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "25.<b>7</b>: one digit after the point",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "So the answer also has 1 decimal place.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "25.7 × 6 = ___",
+     "options": [
+      "154.2",
+      "1542",
+      "15.42"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "154.2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>154.2</b>",
+   "num": 3
+  },
+  {
+   "set": "Multiplying decimals",
+   "pos": 1,
+   "question": "Work out 3.4 × 2",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 6.8,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6.8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "34 × 2 = 68 → <b>6.8</b>",
+   "num": 4
+  },
+  {
+   "set": "Multiplying decimals",
+   "pos": 2,
+   "question": "Work out 12.5 × 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 37.5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "37.5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "125 × 3 = 375 → <b>37.5</b>",
+   "num": 5
+  },
+  {
+   "set": "Multiplying decimals",
+   "pos": 3,
+   "question": "Work out 4.8 × 7",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 33.6,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "33.6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "48 × 7 = 336 → <b>33.6</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 154.2,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "Written method for 257 × 6 or 25.7 × 6 started correctly",
+    "Allow one error in their numbers"
+   ],
+   [
+    "A",
+    "A1",
+    "154.2",
+    ""
+   ]
+  ],
+  "workedAnswer": "257 × 6 = 1542<br>25.7 has 1 decimal place, so <b>154.2</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Ignore the decimal point first: work out 368 × 4",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "368 × 4 = ___",
+      "options": [
+       "1472",
+       "1272",
+       "372"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1472",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1472</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Count the decimal places in the question.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "36.8 has ___ decimal place",
+      "options": [
+       "1",
+       "2",
+       "0"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "So the answer also has 1 decimal place.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "36.8 × 4 = ___",
+      "options": [
+       "147.2",
+       "1472",
+       "14.72"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "147.2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>147.2</b>",
+    "num": 3
+   },
+   {
+    "set": "Multiplying decimals",
+    "pos": 1,
+    "question": "Work out 2.3 × 3",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 6.9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6.9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6.9</b>",
+    "num": 4
+   },
+   {
+    "set": "Multiplying decimals",
+    "pos": 2,
+    "question": "Work out 14.5 × 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 58,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "58",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "145 × 4 = 580 → <b>58</b>",
+    "num": 5
+   },
+   {
+    "set": "Multiplying decimals",
+    "pos": 3,
+    "question": "Work out 6.7 × 8",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 53.6,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "53.6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>53.6</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out the value of 36.8 × 4",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 147.2,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "<b>147.2</b>"
+  }
+ }
+}

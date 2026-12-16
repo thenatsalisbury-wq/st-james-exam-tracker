@@ -1,0 +1,379 @@
+{
+ "title": "Dividing a decimal",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Dividing decimals"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Ignore the decimal point first: work out 741 ÷ 3",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "741 ÷ 3 = ___",
+     "options": [
+      "247",
+      "237",
+      "744"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "247",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7 ÷ 3 = 2 r 1, 14 ÷ 3 = 4 r 2, 21 ÷ 3 = 7<br><b>247</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "The decimal point stays in the same place.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "74.1 ÷ 3 = ___",
+     "options": [
+      "24.7",
+      "247",
+      "2.47"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "24.7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>24.7</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "69 ÷ 3 = 23",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "6.9 ÷ 3 = ___",
+     "options": [
+      "2.3",
+      "23",
+      "0.23"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2.3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>2.3</b>",
+   "num": 3
+  },
+  {
+   "set": "Dividing decimals",
+   "pos": 1,
+   "question": "Work out 8.4 ÷ 2",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4.2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4.2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "84 ÷ 2 = 42 → <b>4.2</b>",
+   "num": 4
+  },
+  {
+   "set": "Dividing decimals",
+   "pos": 2,
+   "question": "Work out 36.6 ÷ 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 12.2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "12.2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "366 ÷ 3 = 122 → <b>12.2</b>",
+   "num": 5
+  },
+  {
+   "set": "Dividing decimals",
+   "pos": 3,
+   "question": "Work out 45.5 ÷ 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 9.1,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9.1",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "455 ÷ 5 = 91 → <b>9.1</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 24.7,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "Short or long division for 741 ÷ 3 or 74.1 ÷ 3 started correctly",
+    "Allow one error in their numbers"
+   ],
+   [
+    "A",
+    "A1",
+    "24.7",
+    ""
+   ]
+  ],
+  "workedAnswer": "Short division: 7 ÷ 3 = 2 r 1, 14 ÷ 3 = 4 r 2, 21 ÷ 3 = 7<br>Keep the point in place: <b>24.7</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Ignore the decimal point first: work out 852 ÷ 4",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "852 ÷ 4 = ___",
+      "options": [
+       "213",
+       "203",
+       "848"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "213",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>213</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "The decimal point stays in the same place.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "85.2 ÷ 4 = ___",
+      "options": [
+       "21.3",
+       "213",
+       "2.13"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "21.3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>21.3</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "48 ÷ 2 = 24",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4.8 ÷ 2 = ___",
+      "options": [
+       "2.4",
+       "24",
+       "0.24"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2.4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2.4</b>",
+    "num": 3
+   },
+   {
+    "set": "Dividing decimals",
+    "pos": 1,
+    "question": "Work out 9.6 ÷ 3",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 3.2,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3.2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3.2</b>",
+    "num": 4
+   },
+   {
+    "set": "Dividing decimals",
+    "pos": 2,
+    "question": "Work out 48.4 ÷ 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 12.1,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12.1",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12.1</b>",
+    "num": 5
+   },
+   {
+    "set": "Dividing decimals",
+    "pos": 3,
+    "question": "Work out 63.5 ÷ 5",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 12.7,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12.7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12.7</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out the value of 85.2 ÷ 4",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 21.3,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "<b>21.3</b>"
+  }
+ }
+}

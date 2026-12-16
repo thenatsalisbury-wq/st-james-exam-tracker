@@ -1,0 +1,379 @@
+{
+ "title": "Multiplying bigger numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Long multiplication"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Split 24 into 20 and 4. First 307 × 20",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "307 × 20 = ___",
+     "options": [
+      "6140",
+      "327",
+      "614"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6140",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "307 × 2 = 614, so 307 × 20 = <b>6140</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Now 307 × 4",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "307 × 4 = ___",
+     "options": [
+      "1228",
+      "311",
+      "1208"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1228",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "300 × 4 = 1200, 7 × 4 = 28<br><b>1228</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Add the two parts.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "6140 + 1228 = ___",
+     "options": [
+      "7368",
+      "7268",
+      "6368"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7368",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>7368</b>",
+   "num": 3
+  },
+  {
+   "set": "Long multiplication",
+   "pos": 1,
+   "question": "Work out 105 × 12",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 1260,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1260",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "105 × 10 = 1050, 105 × 2 = 210<br><b>1260</b>",
+   "num": 4
+  },
+  {
+   "set": "Long multiplication",
+   "pos": 2,
+   "question": "Work out 46 × 25",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 1150,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1150",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "46 × 20 = 920, 46 × 5 = 230<br><b>1150</b>",
+   "num": 5
+  },
+  {
+   "set": "Long multiplication",
+   "pos": 3,
+   "question": "Each chair costs £13. How much do 214 chairs cost?",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 2782,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "£2782",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "214 × 10 = 2140, 214 × 3 = 642<br><b>£2782</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 7368,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "Written multiplication method such as grid or column started correctly",
+    "Allow one error in their numbers"
+   ],
+   [
+    "A",
+    "A1",
+    "£7368",
+    ""
+   ]
+  ],
+  "workedAnswer": "307 × 20 = 6140<br>307 × 4 = 1228<br>6140 + 1228 = <b>£7368</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Split 23 into 20 and 3. First 406 × 20",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "406 × 20 = ___",
+      "options": [
+       "8120",
+       "426",
+       "812"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8120",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8120</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Now 406 × 3",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "406 × 3 = ___",
+      "options": [
+       "1218",
+       "409",
+       "1208"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1218",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1218</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Add the two parts.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "8120 + 1218 = ___",
+      "options": [
+       "9338",
+       "9238",
+       "8338"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9338",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9338</b>",
+    "num": 3
+   },
+   {
+    "set": "Long multiplication",
+    "pos": 1,
+    "question": "Work out 104 × 12",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 1248,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1248",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1248</b>",
+    "num": 4
+   },
+   {
+    "set": "Long multiplication",
+    "pos": 2,
+    "question": "Work out 35 × 24",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 840,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "840",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>840</b>",
+    "num": 5
+   },
+   {
+    "set": "Long multiplication",
+    "pos": 3,
+    "question": "Each desk costs £15. How much do 123 desks cost?",
+    "parts": [
+     {
+      "type": "money",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 1845,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "£1845",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£1845</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "A school is buying new chairs. Each chair costs £23<br>How much would 406 chairs cost?",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 9338,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "8120 + 1218 = <b>£9338</b>"
+  }
+ }
+}

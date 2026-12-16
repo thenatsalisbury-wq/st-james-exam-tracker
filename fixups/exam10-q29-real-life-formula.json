@@ -1,0 +1,379 @@
+{
+ "title": "Using a formula",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Using a real-life formula"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "$c = 20n + 35$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$20n$ means 20 × ___",
+     "options": [
+      "$n$",
+      "20",
+      "35"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "n",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$20\\times n$",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "The car is hired for 25 days, so $n = 25$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$20n$ = 20 × 25 = ___",
+     "options": [
+      "500",
+      "45",
+      "250"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "500",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 25 = 50, so 20 × 25 = <b>500</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$c = 20n + 35$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$c$ = 500 + 35 = ___",
+     "options": [
+      "535",
+      "465",
+      "85"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "535",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>535</b>",
+   "num": 3
+  },
+  {
+   "set": "Using a real-life formula",
+   "pos": 1,
+   "question": "$c = 10n + 5$<br>Work out $c$ when $n = 4$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$c$ =",
+     "unit": "",
+     "answer": 45,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "45",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "10 × 4 = 40, 40 + 5 = <b>45</b>",
+   "num": 4
+  },
+  {
+   "set": "Using a real-life formula",
+   "pos": 2,
+   "question": "$c = 15n + 20$<br>Work out $c$ when $n = 6$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$c$ =",
+     "unit": "",
+     "answer": 110,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "110",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "15 × 6 = 90, 90 + 20 = <b>110</b>",
+   "num": 5
+  },
+  {
+   "set": "Using a real-life formula",
+   "pos": 3,
+   "question": "The cost, $c$ pounds, of hiring a bike for $n$ days is $c = 30n + 50$<br>How much does it cost to hire the bike for 10 days?",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 350,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "£350",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "30 × 10 = 300, 300 + 50 = <b>£350</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 535,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$20\\times25=500$ or $500+35$ seen",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "£535",
+    ""
+   ]
+  ],
+  "workedAnswer": "$n = 25$<br>$20\\times25 = 500$<br>$500 + 35 = $ <b>£535</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "$c = 30n + 25$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$30n$ means 30 × ___",
+      "options": [
+       "$n$",
+       "30",
+       "25"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "n",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "$30\\times n$",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "$n = 20$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$30n$ = 30 × 20 = ___",
+      "options": [
+       "600",
+       "50",
+       "3020"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "600",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>600</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "$c = 30n + 25$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$c$ = 600 + 25 = ___",
+      "options": [
+       "625",
+       "575",
+       "85"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "625",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>625</b>",
+    "num": 3
+   },
+   {
+    "set": "Using a real-life formula",
+    "pos": 1,
+    "question": "$c = 10n + 8$<br>Work out $c$ when $n = 3$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$c$ =",
+      "unit": "",
+      "answer": 38,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "38",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>38</b>",
+    "num": 4
+   },
+   {
+    "set": "Using a real-life formula",
+    "pos": 2,
+    "question": "$c = 12n + 15$<br>Work out $c$ when $n = 5$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$c$ =",
+      "unit": "",
+      "answer": 75,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "75",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>75</b>",
+    "num": 5
+   },
+   {
+    "set": "Using a real-life formula",
+    "pos": 3,
+    "question": "The cost, $c$ pounds, of hiring a boat for $n$ hours is $c = 40n + 20$<br>How much does it cost to hire the boat for 10 hours?",
+    "parts": [
+     {
+      "type": "money",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 420,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "£420",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£420</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "$c = 30n + 25$ gives the cost in pounds of hiring a van for $n$ days.<br>How much does it cost to hire the van for 20 days?",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 625,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "600 + 25 = <b>£625</b>"
+  }
+ }
+}
