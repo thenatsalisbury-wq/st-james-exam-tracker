@@ -1,0 +1,373 @@
+{
+ "title": "Dividing by a one-digit number",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Dividing by a single digit"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Use your times tables.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "12 ÷ 6 = ___",
+     "options": [
+      "2",
+      "6",
+      "72"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 2 = 12, so 12 ÷ 6 = <b>2</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Use your times tables.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "24 ÷ 6 = ___",
+     "options": [
+      "4",
+      "3",
+      "18"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 4 = 24, so <b>4</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "24 ÷ 6 = 4, and 240 is ten times bigger.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "240 ÷ 6 = ___",
+     "options": [
+      "40",
+      "4",
+      "400"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "40",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>40</b>",
+   "num": 3
+  },
+  {
+   "set": "Dividing by a single digit",
+   "pos": 1,
+   "question": "Work out 84 ÷ 4",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 21,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "21",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "80 ÷ 4 = 20, 4 ÷ 4 = 1<br><b>21</b>",
+   "num": 4
+  },
+  {
+   "set": "Dividing by a single digit",
+   "pos": 2,
+   "question": "Work out 156 ÷ 6",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 26,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "26",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "120 ÷ 6 = 20, 36 ÷ 6 = 6<br><b>26</b>",
+   "num": 5
+  },
+  {
+   "set": "Dividing by a single digit",
+   "pos": 3,
+   "question": "Work out 312 ÷ 8",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 39,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "39",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "240 ÷ 8 = 30, 72 ÷ 8 = 9<br><b>39</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 43,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "43",
+    ""
+   ]
+  ],
+  "workedAnswer": "258 = 240 + 18<br>240 ÷ 6 = 40, 18 ÷ 6 = 3<br><b>43</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Use your times tables.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "15 ÷ 5 = ___",
+      "options": [
+       "3",
+       "5",
+       "75"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Use your times tables.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "28 ÷ 7 = ___",
+      "options": [
+       "4",
+       "3",
+       "21"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "28 ÷ 7 = 4, and 280 is ten times bigger.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "280 ÷ 7 = ___",
+      "options": [
+       "40",
+       "4",
+       "400"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "40",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>40</b>",
+    "num": 3
+   },
+   {
+    "set": "Dividing by a single digit",
+    "pos": 1,
+    "question": "Work out 69 ÷ 3",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 23,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "23",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>23</b>",
+    "num": 4
+   },
+   {
+    "set": "Dividing by a single digit",
+    "pos": 2,
+    "question": "Work out 135 ÷ 5",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 27,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "27",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>27</b>",
+    "num": 5
+   },
+   {
+    "set": "Dividing by a single digit",
+    "pos": 3,
+    "question": "Work out 294 ÷ 7",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 42,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "42",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>42</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Divide 216 by 4",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 54,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "200 ÷ 4 = 50, 16 ÷ 4 = 4: <b>54</b>"
+  }
+ }
+}

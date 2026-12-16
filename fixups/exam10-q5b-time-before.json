@@ -1,0 +1,429 @@
+{
+ "title": "Working out an earlier time",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Times before"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 hour before 5 o'clock is ___ o'clock",
+     "options": [
+      "4",
+      "6",
+      "1"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Go back 1 hour: <b>4 o'clock</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "30 minutes before 4:30 is ___",
+     "options": [
+      "4:00",
+      "5:00",
+      "3:30"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4:00",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4:30 take away 30 minutes: <b>4:00</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Going back 1 hour 50 minutes is the same as going back 2 hours, then forward a little.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 hour 50 minutes = 2 hours take away ___ minutes",
+     "options": [
+      "10",
+      "50",
+      "20"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "50 minutes is 10 minutes short of an hour: <b>10</b>",
+   "num": 3
+  },
+  {
+   "set": "Times before",
+   "pos": 1,
+   "question": "What time is it 2 hours before 9:15?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 7,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 15,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7:15",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "9:15 → 8:15 → <b>7:15</b>",
+   "num": 4
+  },
+  {
+   "set": "Times before",
+   "pos": 2,
+   "question": "What time is it 1 hour 30 minutes before 6:40?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 5,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5:10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Back 1 hour: 5:40<br>Back 30 minutes: <b>5:10</b>",
+   "num": 5
+  },
+  {
+   "set": "Times before",
+   "pos": 3,
+   "question": "What time is it 1 hour 50 minutes before 4:30?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 2,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 40,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2:40",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Back 2 hours: 2:30<br>Forward 10 minutes: <b>2:40</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Hours:",
+    "unit": "",
+    "answer": 1,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "Minutes:",
+    "unit": "",
+    "answer": 0,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "One o'clock",
+    "Accept 1 am or (0)1:00. Ft their answer from part a)"
+   ]
+  ],
+  "workedAnswer": "The clock shows 2:50<br>Back 2 hours: 12:50<br>Forward 10 minutes: <b>1:00</b> (one o'clock)"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 hour before 8 o'clock is ___ o'clock",
+      "options": [
+       "7",
+       "9",
+       "1"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7 o'clock</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "30 minutes before 6:30 is ___",
+      "options": [
+       "6:00",
+       "7:00",
+       "5:30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6:00",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6:00</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 hour 45 minutes = 2 hours take away ___ minutes",
+      "options": [
+       "15",
+       "45",
+       "5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "15",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>15</b>",
+    "num": 3
+   },
+   {
+    "set": "Times before",
+    "pos": 1,
+    "question": "What time is it 3 hours before 10:20?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 20,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7:20",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7:20</b>",
+    "num": 4
+   },
+   {
+    "set": "Times before",
+    "pos": 2,
+    "question": "What time is it 1 hour 30 minutes before 8:50?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 20,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7:20",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7:20</b>",
+    "num": 5
+   },
+   {
+    "set": "Times before",
+    "pos": 3,
+    "question": "What time is it 1 hour 50 minutes before 5:30?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 3,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 40,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3:40",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3:40</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "The clock shows 4:50<br>What time was it 1 hour and 50 minutes earlier?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 3,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 0,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "Back 2 hours: 2:50, forward 10 minutes: <b>3:00</b>"
+  }
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "title": "Rounding to one decimal place",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Rounding to 1 decimal place"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "3.7 rounded to the nearest whole number is ___",
+     "options": [
+      "4",
+      "3",
+      "3.7"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The 7 is 5 or more, so round up: <b>4</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "To round 6.48 to one decimal place, look at the digit after the 4.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The digit after the 4 is ___",
+     "options": [
+      "8",
+      "6",
+      "4"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6.4<b>8</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "8 is 5 or more, so round up.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "6.48 rounded to one decimal place is ___",
+     "options": [
+      "6.5",
+      "6.4",
+      "7"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6.5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The 4 goes up to 5: <b>6.5</b>",
+   "num": 3
+  },
+  {
+   "set": "Rounding to 1 decimal place",
+   "pos": 1,
+   "question": "Round 2.73 to one decimal place.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 2.7,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2.7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Next digit is 3 (less than 5), so keep the 7: <b>2.7</b>",
+   "num": 4
+  },
+  {
+   "set": "Rounding to 1 decimal place",
+   "pos": 2,
+   "question": "Round 4.86 to one decimal place.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4.9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4.9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Next digit is 6 (5 or more), so round up: <b>4.9</b>",
+   "num": 5
+  },
+  {
+   "set": "Rounding to 1 decimal place",
+   "pos": 3,
+   "question": "Round 7.315 to one decimal place.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 7.3,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7.3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Only look at the digit straight after the 3. It is 1, so keep the 3: <b>7.3</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 5.2,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "5.2",
+    ""
+   ]
+  ],
+  "workedAnswer": "5.2<u>4</u>8: the digit after the 2 is 4 (less than 5)<br>So the 2 stays: <b>5.2</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "8.6 rounded to the nearest whole number is ___",
+      "options": [
+       "9",
+       "8",
+       "8.6"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "To round 3.27 to one decimal place, look at the digit after the 2.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The digit after the 2 is ___",
+      "options": [
+       "7",
+       "3",
+       "2"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "7 is 5 or more, so round up.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3.27 rounded to one decimal place is ___",
+      "options": [
+       "3.3",
+       "3.2",
+       "4"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3.3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3.3</b>",
+    "num": 3
+   },
+   {
+    "set": "Rounding to 1 decimal place",
+    "pos": 1,
+    "question": "Round 5.62 to one decimal place.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 5.6,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5.6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5.6</b>",
+    "num": 4
+   },
+   {
+    "set": "Rounding to 1 decimal place",
+    "pos": 2,
+    "question": "Round 1.95 to one decimal place.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 2.0,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2.0",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "1.9 rounds up to <b>2.0</b>",
+    "num": 5
+   },
+   {
+    "set": "Rounding to 1 decimal place",
+    "pos": 3,
+    "question": "Round 8.436 to one decimal place.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 8.4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8.4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8.4</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Round 6.374 to one decimal place.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 6.4,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>6.4</b>"
+  }
+ }
+}

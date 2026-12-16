@@ -1,0 +1,373 @@
+{
+ "title": "Multiplying by a one-digit number",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Multiplying by a single digit"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Split 38 into 30 and 8. First do the tens.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "30 × 7 = ___",
+     "options": [
+      "210",
+      "37",
+      "21"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "210",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 7 = 21, so 30 × 7 = <b>210</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Now do the ones.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "8 × 7 = ___",
+     "options": [
+      "56",
+      "15",
+      "54"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "56",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>56</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Add the two parts together.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "38 × 7 = 210 + 56 = ___",
+     "options": [
+      "266",
+      "256",
+      "2156"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "266",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "210 + 56 = <b>266</b>",
+   "num": 3
+  },
+  {
+   "set": "Multiplying by a single digit",
+   "pos": 1,
+   "question": "Work out 24 × 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 72,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "72",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "20 × 3 = 60, 4 × 3 = 12<br>60 + 12 = <b>72</b>",
+   "num": 4
+  },
+  {
+   "set": "Multiplying by a single digit",
+   "pos": 2,
+   "question": "Work out 46 × 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 230,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "230",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "40 × 5 = 200, 6 × 5 = 30<br>200 + 30 = <b>230</b>",
+   "num": 5
+  },
+  {
+   "set": "Multiplying by a single digit",
+   "pos": 3,
+   "question": "Work out 57 × 8",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 456,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "456",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "50 × 8 = 400, 7 × 8 = 56<br>400 + 56 = <b>456</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 266,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "266",
+    ""
+   ]
+  ],
+  "workedAnswer": "30 × 7 = 210<br>8 × 7 = 56<br>210 + 56 = <b>266</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Split 46 into 40 and 6. First do the tens.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "40 × 3 = ___",
+      "options": [
+       "120",
+       "43",
+       "12"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "120",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>120</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Now do the ones.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 × 3 = ___",
+      "options": [
+       "18",
+       "9",
+       "63"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "18",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>18</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Add the two parts together.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "46 × 3 = 120 + 18 = ___",
+      "options": [
+       "138",
+       "128",
+       "12018"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "138",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>138</b>",
+    "num": 3
+   },
+   {
+    "set": "Multiplying by a single digit",
+    "pos": 1,
+    "question": "Work out 32 × 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 128,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "128",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>128</b>",
+    "num": 4
+   },
+   {
+    "set": "Multiplying by a single digit",
+    "pos": 2,
+    "question": "Work out 53 × 6",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 318,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "318",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>318</b>",
+    "num": 5
+   },
+   {
+    "set": "Multiplying by a single digit",
+    "pos": 3,
+    "question": "Work out 67 × 9",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 603,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "603",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>603</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Multiply 47 by 6",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 282,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "240 + 42 = <b>282</b>"
+  }
+ }
+}

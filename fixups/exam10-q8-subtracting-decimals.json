@@ -1,0 +1,373 @@
+{
+ "title": "Subtracting decimals",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Subtracting decimals"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "10 − 0.4 = ___",
+     "options": [
+      "9.6",
+      "6",
+      "10.4"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9.6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "0.4 less than 10 is <b>9.6</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Give the whole number a decimal point so the columns line up.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "96 is the same as ___",
+     "options": [
+      "96.0",
+      "9.6",
+      "0.96"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "96.0",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>96.0</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "50 − 2.5 = ___",
+     "options": [
+      "47.5",
+      "48.5",
+      "52.5"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "47.5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "50 − 2 = 48, then 48 − 0.5 = <b>47.5</b>",
+   "num": 3
+  },
+  {
+   "set": "Subtracting decimals",
+   "pos": 1,
+   "question": "Work out 20 − 3.6",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 16.4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "16.4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "20.0 − 3.6 = <b>16.4</b>",
+   "num": 4
+  },
+  {
+   "set": "Subtracting decimals",
+   "pos": 2,
+   "question": "Work out 45 − 12.3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 32.7,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "32.7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "45.0 − 12.3 = <b>32.7</b>",
+   "num": 5
+  },
+  {
+   "set": "Subtracting decimals",
+   "pos": 3,
+   "question": "Work out 83 − 27.8",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 55.2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "55.2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "83.0 − 27.8 = <b>55.2</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 53.6,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "53.6",
+    ""
+   ]
+  ],
+  "workedAnswer": "\"Subtract 42.4 from 96\" means 96 − 42.4<br>96.0 − 42.4 = <b>53.6</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "10 − 0.3 = ___",
+      "options": [
+       "9.7",
+       "7",
+       "10.3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9.7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9.7</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Give the whole number a decimal point so the columns line up.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "74 is the same as ___",
+      "options": [
+       "74.0",
+       "7.4",
+       "0.74"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "74.0",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>74.0</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "30 − 1.5 = ___",
+      "options": [
+       "28.5",
+       "29.5",
+       "31.5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "28.5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>28.5</b>",
+    "num": 3
+   },
+   {
+    "set": "Subtracting decimals",
+    "pos": 1,
+    "question": "Work out 15 − 2.4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 12.6,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12.6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12.6</b>",
+    "num": 4
+   },
+   {
+    "set": "Subtracting decimals",
+    "pos": 2,
+    "question": "Work out 64 − 21.7",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 42.3,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "42.3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>42.3</b>",
+    "num": 5
+   },
+   {
+    "set": "Subtracting decimals",
+    "pos": 3,
+    "question": "Work out 92 − 35.6",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 56.4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "56.4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>56.4</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Subtract 31.7 from 85",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 53.3,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "85.0 − 31.7 = <b>53.3</b>"
+  }
+ }
+}
