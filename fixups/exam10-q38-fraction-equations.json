@@ -1,0 +1,379 @@
+{
+ "title": "Solving equations with a fraction",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Solving fraction equations"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Solve $\\dfrac{x - 1.6}{3} = -9$. First undo the ÷ 3.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To undo ÷ 3, multiply by ___",
+     "options": [
+      "3",
+      "9",
+      "1.6"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Multiply both sides by <b>3</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "−9 × 3 = ___",
+     "options": [
+      "−27",
+      "27",
+      "−12"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−27",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Negative × positive is negative: <b>−27</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$x - 1.6 = -27$. Undo − 1.6 by adding 1.6",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$x$ = ___",
+     "options": [
+      "-25.4",
+      "-28.6",
+      "25.4"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−25.4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−27 + 1.6 = <b>−25.4</b>",
+   "num": 3
+  },
+  {
+   "set": "Solving fraction equations",
+   "pos": 1,
+   "question": "Solve $\\dfrac{x + 2}{3} = 4$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=10$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "x + 2 = 12, x = <b>10</b>",
+   "num": 4
+  },
+  {
+   "set": "Solving fraction equations",
+   "pos": 2,
+   "question": "Solve $\\dfrac{x - 5}{2} = 6$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 17,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=17$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "x − 5 = 12, x = <b>17</b>",
+   "num": 5
+  },
+  {
+   "set": "Solving fraction equations",
+   "pos": 3,
+   "question": "Solve $\\dfrac{x + 1}{4} = -3$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": -13,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=-13$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "x + 1 = −12, x = <b>−13</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$x$ =",
+    "unit": "",
+    "answer": -25.4,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$x - 1.6 = -27$ seen",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$x = -25.4$",
+    ""
+   ]
+  ],
+  "workedAnswer": "× 3: $x - 1.6 = -27$<br>+ 1.6: $x = \\mathbf{-25.4}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Solve $\\dfrac{x - 2.5}{2} = -7$. First undo the ÷ 2.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To undo ÷ 2, multiply by ___",
+      "options": [
+       "2",
+       "7",
+       "2.5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "−7 × 2 = ___",
+      "options": [
+       "−14",
+       "14",
+       "−9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−14",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−14</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "$x - 2.5 = -14$. Undo − 2.5 by adding 2.5",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$x$ = ___",
+      "options": [
+       "-11.5",
+       "-16.5",
+       "11.5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−11.5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−11.5</b>",
+    "num": 3
+   },
+   {
+    "set": "Solving fraction equations",
+    "pos": 1,
+    "question": "Solve $\\dfrac{x + 3}{2} = 5$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=7$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 4
+   },
+   {
+    "set": "Solving fraction equations",
+    "pos": 2,
+    "question": "Solve $\\dfrac{x - 4}{3} = 5$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 19,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=19$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>19</b>",
+    "num": 5
+   },
+   {
+    "set": "Solving fraction equations",
+    "pos": 3,
+    "question": "Solve $\\dfrac{x + 2}{5} = -2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": -12,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=-12$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−12</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Solve $\\dfrac{x - 2.5}{2} = -7$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": -11.5,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "x − 2.5 = −14, x = <b>−11.5</b>"
+  }
+ }
+}

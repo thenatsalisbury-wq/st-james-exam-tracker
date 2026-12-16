@@ -1,0 +1,373 @@
+{
+ "title": "Finding the missing power",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Finding the power"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Keep doubling.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 × 2 × 2 = ___",
+     "options": [
+      "8",
+      "6",
+      "16"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>8</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "$2^4 = 2\\times2\\times2\\times2$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$2^4$ = ___",
+     "options": [
+      "16",
+      "8",
+      "32"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "16",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>16</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$2^5$ is one more 2 than $2^4$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "16 × 2 = ___",
+     "options": [
+      "32",
+      "18",
+      "64"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "32",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>32</b>, so $2^5 = 32$",
+   "num": 3
+  },
+  {
+   "set": "Finding the power",
+   "pos": 1,
+   "question": "Fill in the missing power: &nbsp; $2^{☐} = 8$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 3,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 2 × 2 = 8: <b>3</b>",
+   "num": 4
+  },
+  {
+   "set": "Finding the power",
+   "pos": 2,
+   "question": "Fill in the missing power: &nbsp; $3^{☐} = 9$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 3 = 9: <b>2</b>",
+   "num": 5
+  },
+  {
+   "set": "Finding the power",
+   "pos": 3,
+   "question": "Fill in the missing power: &nbsp; $2^{☐} = 64$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 6,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2, 4, 8, 16, 32, 64: <b>6</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Missing number:",
+    "unit": "",
+    "answer": 5,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "5",
+    ""
+   ]
+  ],
+  "workedAnswer": "2, 4, 8, 16, 32<br>That is five 2s: <b>5</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Keep multiplying by 3.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 × 3 × 3 = ___",
+      "options": [
+       "27",
+       "9",
+       "81"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "27",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>27</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "$3^3 = 27$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "27 × 3 = ___",
+      "options": [
+       "81",
+       "30",
+       "54"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "81",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>81</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$3^4$ = ___",
+      "options": [
+       "81",
+       "12",
+       "27"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "81",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>81</b>",
+    "num": 3
+   },
+   {
+    "set": "Finding the power",
+    "pos": 1,
+    "question": "Fill in the missing power: &nbsp; $2^{☐} = 16$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4</b>",
+    "num": 4
+   },
+   {
+    "set": "Finding the power",
+    "pos": 2,
+    "question": "Fill in the missing power: &nbsp; $5^{☐} = 25$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 2,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2</b>",
+    "num": 5
+   },
+   {
+    "set": "Finding the power",
+    "pos": 3,
+    "question": "Fill in the missing power: &nbsp; $2^{☐} = 128$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Fill in the box to make the calculation correct: &nbsp; $3^{☐} = 81$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "3, 9, 27, 81: <b>4</b>"
+  }
+ }
+}

@@ -1,0 +1,429 @@
+{
+ "title": "Working out how long",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "How long between two times"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Lloyd left at 6:31 am.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "From 6:31 am to 6:31 pm is ___ hours",
+     "options": [
+      "12",
+      "6",
+      "24"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "12",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "am to the same time pm is <b>12</b> hours",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "From 6:31 pm to 8:31 pm is ___ hours",
+     "options": [
+      "2",
+      "8",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>2</b> hours",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "From 8:31 pm to 8:56 pm is ___ minutes",
+     "options": [
+      "25",
+      "56",
+      "31"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "25",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "56 − 31 = <b>25</b>",
+   "num": 3
+  },
+  {
+   "set": "How long between two times",
+   "pos": 1,
+   "question": "How long is it from 9:10 am to 11:40 am?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 2,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 30,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2 hours 30 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "9:10 → 11:10 is 2 hours, then 30 minutes<br><b>2 h 30 min</b>",
+   "num": 4
+  },
+  {
+   "set": "How long between two times",
+   "pos": 2,
+   "question": "How long is it from 8:05 am to 1:50 pm?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 5,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 45,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5 hours 45 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "8:05 am → 1:05 pm is 5 hours, then 45 minutes<br><b>5 h 45 min</b>",
+   "num": 5
+  },
+  {
+   "set": "How long between two times",
+   "pos": 3,
+   "question": "How long is it from 7:20 am to 9:35 pm?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 14,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 15,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "14 hours 15 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7:20 am → 7:20 pm is 12 hours<br>7:20 pm → 9:20 pm is 2 hours, then 15 minutes<br><b>14 h 15 min</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Hours:",
+    "unit": "",
+    "answer": 14,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "Minutes:",
+    "unit": "",
+    "answer": 25,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "14 hours 25 minutes",
+    ""
+   ]
+  ],
+  "workedAnswer": "6:31 am → 6:31 pm: 12 hours<br>6:31 pm → 8:31 pm: 2 hours<br>8:31 pm → 8:56 pm: 25 minutes<br><b>14 hours 25 minutes</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Mia left at 7:12 am.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "From 7:12 am to 7:12 pm is ___ hours",
+      "options": [
+       "12",
+       "7",
+       "24"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "From 7:12 pm to 9:12 pm is ___ hours",
+      "options": [
+       "2",
+       "9",
+       "3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "From 9:12 pm to 9:47 pm is ___ minutes",
+      "options": [
+       "35",
+       "47",
+       "12"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "35",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>35</b>",
+    "num": 3
+   },
+   {
+    "set": "How long between two times",
+    "pos": 1,
+    "question": "How long is it from 8:15 am to 10:45 am?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 2,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 30,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2 h 30 min",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2 h 30 min</b>",
+    "num": 4
+   },
+   {
+    "set": "How long between two times",
+    "pos": 2,
+    "question": "How long is it from 9:05 am to 3:40 pm?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 6,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 35,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6 h 35 min",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6 h 35 min</b>",
+    "num": 5
+   },
+   {
+    "set": "How long between two times",
+    "pos": 3,
+    "question": "How long is it from 6:10 am to 8:55 pm?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 14,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 45,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "14 h 45 min",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>14 h 45 min</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Mia left home at 7.12 am and got back at 9.47 pm<br>How long was she out? Give your answer in hours and minutes.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 14,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 35,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>14 hours 35 minutes</b>"
+  }
+ }
+}

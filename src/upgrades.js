@@ -181,6 +181,13 @@ import y7q30a from '../fixups/exam10-q30a-multiplying-decimals.json';
 import y7q30b from '../fixups/exam10-q30b-dividing-decimals.json';
 import y7q31 from '../fixups/exam10-q31-collect-then-solve.json';
 import y7q32 from '../fixups/exam10-q32-long-multiplication.json';
+import y7q33 from '../fixups/exam10-q33-substitute-missing-number.json';
+import y7q34 from '../fixups/exam10-q34-time-difference.json';
+import y7q35 from '../fixups/exam10-q35-placing-brackets.json';
+import y7q36 from '../fixups/exam10-q36-kg-and-grams.json';
+import y7q37 from '../fixups/exam10-q37-finding-the-power.json';
+import y7q38 from '../fixups/exam10-q38-fraction-equations.json';
+import y7q39 from '../fixups/exam10-q39-product-and-sum.json';
 import y10h3exam from '../fixups/exam9-y10-3h-exam-questions.json';
 import y9f3exam from '../fixups/exam8-y9-3f-exam-questions.json';
 
@@ -335,7 +342,14 @@ export const UPGRADES = [
   { exam_id: 10, q: '30a', content: y7q30a },
   { exam_id: 10, q: '30b', content: y7q30b },
   { exam_id: 10, q: '31', content: y7q31 },
-  { exam_id: 10, q: '32', content: y7q32 },                              // quick upgrade (2 sets)
+  { exam_id: 10, q: '32', content: y7q32 },
+  { exam_id: 10, q: '33', content: y7q33 },
+  { exam_id: 10, q: '34', content: y7q34 },
+  { exam_id: 10, q: '35', content: y7q35 },
+  { exam_id: 10, q: '36', content: y7q36 },
+  { exam_id: 10, q: '37', content: y7q37 },
+  { exam_id: 10, q: '38', content: y7q38 },
+  { exam_id: 10, q: '39', content: y7q39 },                              // quick upgrade (2 sets)
   { exam_id: 6, q: '21', content: h3q21 },                              // quick upgrade (2 sets)
   // batch 3
   { exam_id: 6, q: '11', content: h3q11 },                              // percentage change, full

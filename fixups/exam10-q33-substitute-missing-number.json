@@ -1,0 +1,379 @@
+{
+ "title": "Substituting to find a missing number",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Substitute, then find the missing number"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "$x = 4$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$6x$ = ___",
+     "options": [
+      "24",
+      "10",
+      "64"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "24",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 4 = <b>24</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "$x = 4$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$3x + 25$ = ___",
+     "options": [
+      "37",
+      "32",
+      "59"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "37",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 4 = 12, 12 + 25 = <b>37</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "So $6x + ☐ = 3x + 25$ becomes 24 + ☐ = 37",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "24 + ___ = 37",
+     "options": [
+      "13",
+      "61",
+      "11"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "13",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "37 − 24 = <b>13</b>",
+   "num": 3
+  },
+  {
+   "set": "Substitute, then find the missing number",
+   "pos": 1,
+   "question": "Fill in the missing number when $x = 3$: &nbsp; $2x + ☐ = 20$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 14,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "14",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 3 = 6, 20 − 6 = <b>14</b>",
+   "num": 4
+  },
+  {
+   "set": "Substitute, then find the missing number",
+   "pos": 2,
+   "question": "Fill in the missing number when $x = 2$: &nbsp; $5x + ☐ = 2x + 10$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Left: 10 + ☐. Right: 4 + 10 = 14<br>☐ = <b>4</b>",
+   "num": 5
+  },
+  {
+   "set": "Substitute, then find the missing number",
+   "pos": 3,
+   "question": "Fill in the missing number when $x = 5$: &nbsp; $4x + ☐ = x + 30$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 15,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "15",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Left: 20 + ☐. Right: 5 + 30 = 35<br>☐ = <b>15</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Missing number:",
+    "unit": "",
+    "answer": 13,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$24 + ☐ = 12 + 25$ or $24 + ☐ = 37$ or $3x + ☐ = 25$ seen",
+    "Allow any correct equation with correct substitution for $x$"
+   ],
+   [
+    "A",
+    "A1",
+    "13",
+    ""
+   ]
+  ],
+  "workedAnswer": "Left: $6\\times4 = 24$, so 24 + ☐<br>Right: $3\\times4 + 25 = 37$<br>24 + ☐ = 37, so ☐ = <b>13</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "$x = 3$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$5x$ = ___",
+      "options": [
+       "15",
+       "8",
+       "53"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "15",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>15</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "$x = 3$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$2x + 20$ = ___",
+      "options": [
+       "26",
+       "25",
+       "43"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "26",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>26</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "So $5x + ☐ = 2x + 20$ becomes 15 + ☐ = 26",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "15 + ___ = 26",
+      "options": [
+       "11",
+       "41",
+       "9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 3
+   },
+   {
+    "set": "Substitute, then find the missing number",
+    "pos": 1,
+    "question": "Fill in the missing number when $x = 4$: &nbsp; $3x + ☐ = 20$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 8,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 4
+   },
+   {
+    "set": "Substitute, then find the missing number",
+    "pos": 2,
+    "question": "Fill in the missing number when $x = 2$: &nbsp; $4x + ☐ = x + 12$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 6,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 5
+   },
+   {
+    "set": "Substitute, then find the missing number",
+    "pos": 3,
+    "question": "Fill in the missing number when $x = 5$: &nbsp; $3x + ☐ = x + 20$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 10,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "10",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>10</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Fill in the missing number to make the equation correct when $x = 3$<br>$5x + ☐ = 2x + 20$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 11,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "15 + ☐ = 26, so <b>11</b>"
+  }
+ }
+}
