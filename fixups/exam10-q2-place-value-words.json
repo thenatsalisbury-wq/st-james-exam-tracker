@@ -1,0 +1,373 @@
+{
+ "title": "Writing numbers in figures",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Words to figures"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Three hundred and five in figures is ___",
+     "options": [
+      "305",
+      "350",
+      "3005"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "305",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 hundreds, 0 tens, 5 ones: <b>305</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Two thousand and six in figures is ___",
+     "options": [
+      "2006",
+      "206",
+      "20006"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2006",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 thousands, 0 hundreds, 0 tens, 6 ones: <b>2006</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Look at the number 4090",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The 9 is worth 9 ___",
+     "options": [
+      "tens",
+      "hundreds",
+      "ones"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "tens",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 0 <b>9</b> 0: thousands, hundreds, <b>tens</b>, ones",
+   "num": 3
+  },
+  {
+   "set": "Words to figures",
+   "pos": 1,
+   "question": "Write four thousand, two hundred and fifteen in figures.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4215,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4215",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4215</b>",
+   "num": 4
+  },
+  {
+   "set": "Words to figures",
+   "pos": 2,
+   "question": "Write six thousand and forty in figures.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 6040,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6040",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 thousands, 0 hundreds, 4 tens, 0 ones: <b>6040</b>",
+   "num": 5
+  },
+  {
+   "set": "Words to figures",
+   "pos": 3,
+   "question": "Write nine thousand and three in figures.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 9003,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9003",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "No hundreds and no tens, so use zeros: <b>9003</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 7080,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "7080",
+    ""
+   ]
+  ],
+  "workedAnswer": "7 thousands, 0 hundreds, 8 tens, 0 ones<br><b>7080</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Four hundred and seven in figures is ___",
+      "options": [
+       "407",
+       "470",
+       "4007"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "407",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>407</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Five thousand and two in figures is ___",
+      "options": [
+       "5002",
+       "502",
+       "50002"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5002",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5002</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Look at the number 3060",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The 6 is worth 6 ___",
+      "options": [
+       "tens",
+       "hundreds",
+       "ones"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "tens",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>tens</b>",
+    "num": 3
+   },
+   {
+    "set": "Words to figures",
+    "pos": 1,
+    "question": "Write two thousand, five hundred and thirty in figures.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 2530,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2530",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2530</b>",
+    "num": 4
+   },
+   {
+    "set": "Words to figures",
+    "pos": 2,
+    "question": "Write eight thousand and fifty in figures.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 8050,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8050",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8050</b>",
+    "num": 5
+   },
+   {
+    "set": "Words to figures",
+    "pos": 3,
+    "question": "Write three thousand and one in figures.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 3001,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3001",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3001</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Write down the number five thousand and ninety in figures.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 5090,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>5090</b>"
+  }
+ }
+}

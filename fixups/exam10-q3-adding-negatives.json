@@ -1,0 +1,371 @@
+{
+ "title": "Adding to negative numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Adding to a negative number"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Start at −2 and go up 3.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"180.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M180.0 42 Q240.0 6 300.0 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M300.0 42 l-6 -9 l11 1 z\" fill=\"#e65100\"/><text x=\"240.0\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">+3</text></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "You land on ___",
+     "options": [
+      "1",
+      "−5",
+      "5"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−2 → −1 → 0 → <b>1</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Use the number line.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"60.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M60.0 42 Q100.0 6 140.0 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M140.0 42 l-6 -9 l11 1 z\" fill=\"#e65100\"/><text x=\"100.0\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">+2</text></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "−5 + 2 = ___",
+     "options": [
+      "−3",
+      "−7",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Start at −5, go up 2: <b>−3</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Adding a positive number moves you to the ___ on a number line",
+     "options": [
+      "right",
+      "left"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "right",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Adding makes it bigger, so move <b>right</b>",
+   "num": 3
+  },
+  {
+   "set": "Adding to a negative number",
+   "pos": 1,
+   "question": "Work out −6 + 4<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Start at −6, go up 4: <b>−2</b>",
+   "num": 4
+  },
+  {
+   "set": "Adding to a negative number",
+   "pos": 2,
+   "question": "Work out −3 + 8<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Up 3 gets to 0, then 5 more: <b>5</b>",
+   "num": 5
+  },
+  {
+   "set": "Adding to a negative number",
+   "pos": 3,
+   "question": "Work out −10 + 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -7,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Start at −10, go up 3: <b>−7</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": -4,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "−4",
+    "Answer may be seen on number line"
+   ]
+  ],
+  "workedAnswer": "Start at −7, go up 3<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−8</text><line x1=\"68.0\" y1=\"44\" x2=\"68.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"68.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−7</text><line x1=\"116.0\" y1=\"44\" x2=\"116.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"116.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"164.0\" y1=\"44\" x2=\"164.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"164.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"212.0\" y1=\"44\" x2=\"212.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"212.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"308.0\" y1=\"44\" x2=\"308.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"308.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"356.0\" y1=\"44\" x2=\"356.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"356.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"404.0\" y1=\"44\" x2=\"404.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"404.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"452.0\" y1=\"44\" x2=\"452.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"452.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><circle cx=\"68.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M68.0 42 Q140.0 6 212.0 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M212.0 42 l-6 -9 l11 1 z\" fill=\"#e65100\"/><text x=\"140.0\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">+3</text></svg><b>−4</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Start at −3 and go up 4.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"140.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M140.0 42 Q220.0 6 300.0 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M300.0 42 l-6 -9 l11 1 z\" fill=\"#e65100\"/><text x=\"220.0\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">+4</text></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "You land on ___",
+      "options": [
+       "1",
+       "−7",
+       "7"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Use the number line.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"20.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M20.0 42 Q60.0 6 100.0 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M100.0 42 l-6 -9 l11 1 z\" fill=\"#e65100\"/><text x=\"60.0\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">+2</text></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "−6 + 2 = ___",
+      "options": [
+       "−4",
+       "−8",
+       "4"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−4</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Adding a positive number moves you to the ___ on a number line",
+      "options": [
+       "right",
+       "left"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "right",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>right</b>",
+    "num": 3
+   },
+   {
+    "set": "Adding to a negative number",
+    "pos": 1,
+    "question": "Work out −5 + 3<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -2,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−2</b>",
+    "num": 4
+   },
+   {
+    "set": "Adding to a negative number",
+    "pos": 2,
+    "question": "Work out −2 + 7<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 5
+   },
+   {
+    "set": "Adding to a negative number",
+    "pos": 3,
+    "question": "Work out −9 + 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−5</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out −8 + 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -3,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−3</b>"
+  }
+ }
+}

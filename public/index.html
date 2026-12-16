@@ -250,6 +250,8 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .upgacts .btn{padding:6px 12px;font-size:14px}
 
 .chlabel{font-family:Outfit,Arial,sans-serif;font-size:15px;font-weight:600;color:#33465c;margin:10px 0 4px}.chrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.gaplabel{font-size:20px;line-height:2.1}.gapbox{display:inline-block;min-width:70px;padding:0 12px;margin:0 4px;border:2px dashed #90a4ae;border-radius:8px;background:#f5f8fb;text-align:center;line-height:1.6;color:#90a4ae;font-weight:700}.gapbox.filled{border-style:solid;border-color:var(--blue);background:#e8f1fb;color:var(--ink)}.gapbox.ok{border-color:#00b050;background:#e8f5e9}.gapbox.bad{border-color:#e53935;background:#ffebee}
+.gapbank{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.gaptip{width:100%;font-size:13px;color:#5b6575;font-weight:600}.gapchip{font-size:19px!important;min-width:70px}
 .chopt{border:2px solid #cfd6df;background:#fff;border-radius:10px;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer;min-width:56px;color:inherit}
 .chopt.sel{border-color:var(--blue);background:#e8f1fb}.chopt.ok{border-color:#00b050;background:#e8f5e9}.chopt.bad{border-color:#e53935;background:#ffebee}.chopt:disabled{cursor:default}
 .box.wide{width:180px}.unit.pre{margin-right:-2px}
@@ -548,7 +550,7 @@ function renderDash(){
   h+='<div class="card gradeCard setcard" data-set="'+e.setId+'" style="cursor:pointer"><div class="gradeBig">'+(ss.grade||'–')+'</div><div class="gcText"><strong>'+(ss.done?'GCSE grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+esc(e.set.name)+(ss.done?' (all '+ss.count+' papers)':' ('+ss.sat+' of '+ss.count+' papers so far)')+'<br>Running total '+ss.got+' / '+ss.soFar+' marks ('+ss.pct+'%)</div>'+nextLine(nextGrade(e.set,myScores(),ss))+'</div>'+(ss.grade?upgBox(ss.grade,us.grade,won,nextGrade(e.set,upgScores(),us)):'')+'</div>';}
  else if(e){var sc=examScore(e),g=gradeFor(e,sc.got);
   var won1=wonBack(e),g1=gradeFor(e,sc.got+won1);
-  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div class="gcText"><strong>Estimated GCSE grade</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div>'+(g?nextLine(nextSingle(e,sc.got)):'')+'</div>'+(g?upgBox(g,g1,won1,nextSingle(e,sc.got+won1)):'')+'</div>';}
+  h+='<div class="card gradeCard"><div class="gradeBig">'+(g||'–')+'</div><div class="gcText"><strong>'+(/^Y7\b/.test(e.name)?'Trial grade':'Estimated GCSE grade')+'</strong><div class="small">Based on '+e.name+(e.date?' · '+niceIso(e.date):'')+'<br>'+sc.got+' / '+sc.max+' marks ('+sc.pct+'%)'+(g?'':' · grade boundaries not set yet')+'</div>'+(g?nextLine(nextSingle(e,sc.got)):'')+'</div>'+(g?upgBox(g,g1,won1,nextSingle(e,sc.got+won1)):'')+'</div>';}
  else h+='<div class="card gradeCard"><div class="gradeBig" style="color:#cfd6df">–</div><div><strong>Estimated GCSE grade</strong><div class="small">This will appear after your first exam.</div></div></div>';
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>My exams</strong>'+(EXAMS.length?'<button class="linkbtn" data-go="mock">See all</button>':'')+'</div>';
  if(!EXAMS.length)h+='<div class="small" style="margin-top:8px">Your exam results will show here.</div>';
@@ -998,7 +1000,7 @@ function prResetPos(){$('prCard').style.transform='';$('pr3').style.transform=''
 // ── PRINT: the 15 upgrade questions (5 sets of 3) and the exam question on 2 sides of A4 ──
 // which: 'main' (the questions students answer, with the real exam question) or 'shadow'. answers: add a 3rd side with answers.
 function printUpgrade(C,e,q,which,answers){var sh=which==='shadow',S=sh?C.shadow:C,qs=S.qs,ex=sh?C.shadow.exam:C.exam;
- var line=function(p){var lb=p.label||'',ty=p.type||'num';if(ty==='choice')return '<div class="ppchoice">'+(lb?'<span>'+lb+'</span>':'')+p.options.map(function(o){return '<span><span class="ppbox"></span>'+o+'</span>'}).join(' ')+'</div>';
+ var line=function(p){var lb=String(p.label||'').replace('___','<span style="display:inline-block;min-width:60px;border-bottom:1.5px solid #000"></span>'),ty=p.type||'num';if(ty==='choice')return '<div class="ppchoice">'+(lb?'<span>'+lb+'</span>':'')+p.options.map(function(o){return '<span><span class="ppbox"></span>'+o+'</span>'}).join(' ')+'</div>';
   return '<div class="ppans">'+(lb?'<span>'+lb+'</span>':'')+(ty==='money'?'<span>£</span>':'')+'<span class="ppline"></span>'+(p.unit&&ty!=='money'?'<span>'+p.unit+'</span>':'')+'</div>'};
  var lines=function(ps){return '<div class="pplines">'+ps.map(line).join('')+'</div>'};
  var cell=function(x,k){return '<div class="ppq"><div class="ppn">'+(k+1)+'</div><div class="ppin"><div class="ppt">'+x.question+'</div>'+lines(x.parts)+'</div></div>'};
@@ -1633,6 +1635,8 @@ function persist(){if(!FX||DEMO)return;call('PUT','/api/fix/'+FX.exam.id+'?q='+e
 function fixBar(){var d=$('pDots');if(!d||!FX)return;d.innerHTML=FX.qs.map(function(q,k){var r=state.res[k],c=k===state.i?'cur':!r?'':r.ok?(r.tries===1?'ok':'part'):'bad';return (q.pos===1&&k?'<span class="pgap"></span>':'')+'<span class="pd '+c+'" title="Set '+setNo(q)+', question '+q.pos+'"></span>'}).join('')+'<span class="pgap"></span><span class="pd exq '+(state.ex.fixed?'ok':state.i>=FX.qs.length?'cur':'')+'" title="Exam question">★</span>'}
 var SYMX={ratio:[[':',':']],alg:[['x','x'],['²','^2'],['^','^'],['(','('],[')',')']],power:[['^','^']]};
 function partHtml(p,k){var ty=p.type||'num';
+ // gap fill (Year 7): a sentence with a gap ("___") and a small bank of answers to tap; marked like a multiple-choice part
+ if(ty==='choice'&&p.gap)return '<div class="part gappart" data-k="'+k+'"><div class="chlabel gaplabel">'+String(p.label||'').replace('___','<span class="gapbox">?</span>')+'</div><div class="gapbank"><span class="gaptip">Tap the answer that goes in the gap:</span>'+p.options.map(function(o,j){return '<button type="button" class="chopt gapchip" data-v="'+j+'">'+o+'</button>'}).join('')+'</div><input type="hidden" class="box chval" value=""><div class="fb"></div></div>';
  if(ty==='choice')return '<div class="part" data-k="'+k+'">'+(p.label?'<div class="chlabel">'+p.label+'</div>':'')+
   // the answers come one at a time: students look through them with the arrows (or a swipe), then choose one
   '<div class="chcar"><div class="chtop"><span class="chcount">Answer <b>1</b> of '+p.options.length+'</span><span class="chdots">'+p.options.map(function(o,j){return '<i data-j="'+j+'"'+(j?'':' class="cur"')+'></i>'}).join('')+'</span></div>'+
@@ -1646,9 +1650,10 @@ function readParts(parts){var vals=[],res=[],empty=false,unread=false;parts.forE
  return{vals:vals,res:res,empty:empty,unread:unread,all:res.every(function(r){return r===true})}}
 function needMsg(R,parts){var fb=partEl(parts.length-1).querySelector('.fb');fb.className='fb bad';fb.textContent=R.empty?(parts.length>1?'Fill in every answer first':'Enter an answer first'):'We can’t read that answer — check how you’ve written it'}
 function showParts(parts,R,final){parts.forEach(function(p,k){var el=partEl(k),fb=el.querySelector('.fb'),box=el.querySelector('.box'),r=R.res[k]===true;
-  box.classList.toggle('ok',r);box.classList.toggle('bad',!r);el.querySelectorAll('.chopt.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});el.querySelectorAll('.chslide.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});
+  box.classList.toggle('ok',r);box.classList.toggle('bad',!r);el.querySelectorAll('.chopt.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});el.querySelectorAll('.chslide.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});el.querySelectorAll('.gapbox.filled').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});
   if(r){fb.className='fb ok';fb.textContent='✓';lockPart(el)}else{fb.className='fb bad';fb.textContent=final?'✗ Answer: '+ansText(p):'✗';if(final)lockPart(el)}})}
 function bindParts(){document.querySelectorAll('#qArea .part').forEach(function(pe){var inp=pe.querySelector('input'),sb=pe.querySelector('.symbtn'),row=pe.querySelector('.symrow');
+  if(pe.classList.contains('gappart')){var gb=pe.querySelector('.gapbox');pe.querySelectorAll('.gapchip').forEach(function(b){b.onclick=function(){if(b.disabled)return;pe.querySelectorAll('.gapchip').forEach(function(x){x.classList.toggle('sel',x===b);x.classList.remove('ok','bad')});inp.value=b.dataset.v;if(gb){gb.innerHTML=b.innerHTML;gb.classList.add('filled');gb.classList.remove('ok','bad')}}});return}
   if(!sb){var sl=pe.querySelectorAll('.chslide'),n=sl.length,at=0,show=function(j){at=(j+n)%n;sl.forEach(function(x,i){x.classList.toggle('cur',i===at)});pe.querySelectorAll('.chdots i').forEach(function(x,i){x.classList.toggle('cur',i===at);x.classList.toggle('seen',i<=at||x.classList.contains('seen'))});pe.querySelector('.chcount b').textContent=at+1};
    pe.querySelector('.chnav.prev').onclick=function(){show(at-1)};pe.querySelector('.chnav.next').onclick=function(){show(at+1)};
    pe.querySelectorAll('.chdots i').forEach(function(d){d.onclick=function(){show(+d.dataset.j)}});

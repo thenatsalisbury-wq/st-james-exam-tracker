@@ -1,0 +1,369 @@
+{
+ "title": "Making the biggest number",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Biggest number from cards"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The bigger number is ___",
+     "options": [
+      "52",
+      "25"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "52",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "52 has 5 tens, 25 has only 2 tens: <b>52</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Use each card once.<svg viewBox=\"0 0 134 74\" width=\"134\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">3</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">8</text></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The biggest number is ___",
+     "options": [
+      "83",
+      "38",
+      "11"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "83",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Put the biggest digit first: <b>83</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To make the biggest number, put the biggest digit ___",
+     "options": [
+      "first",
+      "last"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "first",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The first digit is worth the most, so it goes <b>first</b>",
+   "num": 3
+  },
+  {
+   "set": "Biggest number from cards",
+   "pos": 1,
+   "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">4</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">1</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">6</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 641,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "641",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Biggest to smallest: <b>641</b>",
+   "num": 4
+  },
+  {
+   "set": "Biggest number from cards",
+   "pos": 2,
+   "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">2</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">9</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">5</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 952,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "952",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>952</b>",
+   "num": 5
+  },
+  {
+   "set": "Biggest number from cards",
+   "pos": 3,
+   "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 258 74\" width=\"258\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">3</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">7</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">1</text><rect x=\"191\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"217\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">8</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 8731,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8731",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>8731</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 752,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "752",
+    ""
+   ]
+  ],
+  "workedAnswer": "Biggest digit first, then the next biggest<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">7</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">5</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">2</text></svg><b>752</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The bigger number is ___",
+      "options": [
+       "71",
+       "17"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "71",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>71</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Use each card once.<svg viewBox=\"0 0 134 74\" width=\"134\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">2</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">6</text></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The biggest number is ___",
+      "options": [
+       "62",
+       "26",
+       "8"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "62",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>62</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To make the biggest number, put the biggest digit ___",
+      "options": [
+       "first",
+       "last"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "first",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>first</b>",
+    "num": 3
+   },
+   {
+    "set": "Biggest number from cards",
+    "pos": 1,
+    "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">5</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">2</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">8</text></svg>",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 852,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "852",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>852</b>",
+    "num": 4
+   },
+   {
+    "set": "Biggest number from cards",
+    "pos": 2,
+    "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">1</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">4</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">3</text></svg>",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 431,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "431",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>431</b>",
+    "num": 5
+   },
+   {
+    "set": "Biggest number from cards",
+    "pos": 3,
+    "question": "Use each card once to make the biggest number.<svg viewBox=\"0 0 258 74\" width=\"258\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">6</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">2</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">9</text><rect x=\"191\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"217\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">4</text></svg>",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 9642,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9642",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9642</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "What is the biggest number you can make using each of the cards once?<svg viewBox=\"0 0 196 74\" width=\"196\" style=\"display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"34\" font-weight=\"bold\"><rect x=\"5\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"31\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">3</text><rect x=\"67\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"93\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">8</text><rect x=\"129\" y=\"6\" width=\"52\" height=\"62\" rx=\"7\" fill=\"#3c4450\"/><text x=\"155\" y=\"50\" text-anchor=\"middle\" fill=\"#fff\">6</text></svg>",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 863,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>863</b>"
+  }
+ }
+}

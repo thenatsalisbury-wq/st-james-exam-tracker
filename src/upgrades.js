@@ -141,6 +141,10 @@ import m2q13a from '../fixups/exam2-q13a-scale-factor.json';
 import m2q12a from '../fixups/exam2-q12a-multiplying-fractions.json';
 import m3q2 from '../fixups/exam3-q2-multiples.json';
 import m3q3 from '../fixups/exam3-q3-measuring-angles.json';
+import y7q1 from '../fixups/exam10-q1-adding-integers.json';
+import y7q2 from '../fixups/exam10-q2-place-value-words.json';
+import y7q3 from '../fixups/exam10-q3-adding-negatives.json';
+import y7q4 from '../fixups/exam10-q4-digit-cards.json';
 import y10h3exam from '../fixups/exam9-y10-3h-exam-questions.json';
 import y9f3exam from '../fixups/exam8-y9-3f-exam-questions.json';
 
@@ -254,7 +258,12 @@ export const UPGRADES = [
   { exam_id: 5, q: '14', content: h2q14 },
   { exam_id: 6, q: '10a', content: h3q10a },                            // with 10b and 10c
   { exam_id: 5, q: '9a', content: h2q9a },                              // with 9b
-  { exam_id: 5, q: '17', content: h2q17 },                              // quick upgrade (2 sets)
+  { exam_id: 5, q: '17', content: h2q17 },
+  // Year 7 Term 1 Assessment (exam 10): quick upgrades, set 1 = gap fills for a bottom set
+  { exam_id: 10, q: '1', content: y7q1 },
+  { exam_id: 10, q: '2', content: y7q2 },
+  { exam_id: 10, q: '3', content: y7q3 },
+  { exam_id: 10, q: '4', content: y7q4 },                              // quick upgrade (2 sets)
   { exam_id: 6, q: '21', content: h3q21 },                              // quick upgrade (2 sets)
   // batch 3
   { exam_id: 6, q: '11', content: h3q11 },                              // percentage change, full
@@ -343,7 +352,7 @@ Y11_3H.forEach(u => { const c = Object.assign({}, u.content, { exam: y10h3exam[u
 // Crossover questions: the same upgrade used on a Foundation paper (exams 1-3, 7, 8) and a Higher paper (exams 4-6).
 // Each one gets content.crossover = the matching question(s) on the other tier, e.g. [{ paper: '1H', q: '7' }].
 (function markCrossovers() {
-  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F', 8: '3F', 9: '3H' }, HIGHER = { 4: 1, 5: 1, 6: 1, 9: 1 };
+  const PAPER = { 1: '1F', 2: '2F', 3: '3F', 4: '1H', 5: '2H', 6: '3H', 7: '3F', 8: '3F', 9: '3H', 10: 'Y7' }, HIGHER = { 4: 1, 5: 1, 6: 1, 9: 1 };
   const groups = new Map();
   UPGRADES.forEach(u => { const src = SRC.get(u.content) || u.content; if (!groups.has(src)) groups.set(src, []); groups.get(src).push(u); });
   groups.forEach(list => {

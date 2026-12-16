@@ -1,0 +1,373 @@
+{
+ "title": "Adding whole numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Column addition"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "20 + 5 = ___",
+     "options": [
+      "25",
+      "205",
+      "15"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "25",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 tens and 5 ones make <b>25</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "46 + 3 = ___",
+     "options": [
+      "49",
+      "76",
+      "43"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "49",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Add the ones: 6 + 3 = 9<br>46 + 3 = <b>49</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Add the tens first.<table style=\"font-size:20px;font-family:Arial;margin:6px auto;border-collapse:collapse\"><tr><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">5</td><td style=\"width:22px;text-align:center\">2</td></tr><tr style=\"border-bottom:2px solid #333\"><td style=\"width:22px;text-align:center\">+</td><td style=\"width:22px;text-align:center\">2</td><td style=\"width:22px;text-align:center\">5</td></tr></table>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5 tens + 2 tens = ___ tens",
+     "options": [
+      "7",
+      "3",
+      "10"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 + 2 = 7, so <b>7</b> tens<br>(and 52 + 25 = 77)",
+   "num": 3
+  },
+  {
+   "set": "Column addition",
+   "pos": 1,
+   "question": "Work out 124 + 35",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 159,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "159",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<table style=\"font-size:20px;font-family:Arial;margin:6px auto;border-collapse:collapse\"><tr><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">1</td><td style=\"width:22px;text-align:center\">2</td><td style=\"width:22px;text-align:center\">4</td></tr><tr style=\"border-bottom:2px solid #333\"><td style=\"width:22px;text-align:center\">+</td><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">3</td><td style=\"width:22px;text-align:center\">5</td></tr></table>Ones 4 + 5 = 9, tens 2 + 3 = 5, hundreds 1<br><b>159</b>",
+   "num": 4
+  },
+  {
+   "set": "Column addition",
+   "pos": 2,
+   "question": "Work out 268 + 14",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 282,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "282",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Ones 8 + 4 = 12: write 2, carry 1<br>Tens 6 + 1 + 1 = 8, hundreds 2<br><b>282</b>",
+   "num": 5
+  },
+  {
+   "set": "Column addition",
+   "pos": 3,
+   "question": "Work out 457 + 68",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 525,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "525",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Ones 7 + 8 = 15: write 5, carry 1<br>Tens 5 + 6 + 1 = 12: write 2, carry 1<br>Hundreds 4 + 1 = 5<br><b>525</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 825,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "825",
+    ""
+   ]
+  ],
+  "workedAnswer": "<table style=\"font-size:20px;font-family:Arial;margin:6px auto;border-collapse:collapse\"><tr><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">7</td><td style=\"width:22px;text-align:center\">8</td><td style=\"width:22px;text-align:center\">2</td></tr><tr style=\"border-bottom:2px solid #333\"><td style=\"width:22px;text-align:center\">+</td><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">4</td><td style=\"width:22px;text-align:center\">3</td></tr></table>Ones 2 + 3 = 5<br>Tens 8 + 4 = 12: write 2, carry 1<br>Hundreds 7 + 1 = 8<br><b>825</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "30 + 6 = ___",
+      "options": [
+       "36",
+       "306",
+       "9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "36",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "3 tens and 6 ones make <b>36</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "53 + 4 = ___",
+      "options": [
+       "57",
+       "93",
+       "54"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "57",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "3 + 4 = 7, so <b>57</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Add the tens first.<table style=\"font-size:20px;font-family:Arial;margin:6px auto;border-collapse:collapse\"><tr><td style=\"width:22px;text-align:center\"> </td><td style=\"width:22px;text-align:center\">4</td><td style=\"width:22px;text-align:center\">1</td></tr><tr style=\"border-bottom:2px solid #333\"><td style=\"width:22px;text-align:center\">+</td><td style=\"width:22px;text-align:center\">3</td><td style=\"width:22px;text-align:center\">6</td></tr></table>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4 tens + 3 tens = ___ tens",
+      "options": [
+       "7",
+       "1",
+       "12"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b> tens (41 + 36 = 77)",
+    "num": 3
+   },
+   {
+    "set": "Column addition",
+    "pos": 1,
+    "question": "Work out 213 + 45",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 258,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "258",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>258</b>",
+    "num": 4
+   },
+   {
+    "set": "Column addition",
+    "pos": 2,
+    "question": "Work out 347 + 25",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 372,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "372",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "7 + 5 = 12: write 2, carry 1<br><b>372</b>",
+    "num": 5
+   },
+   {
+    "set": "Column addition",
+    "pos": 3,
+    "question": "Work out 586 + 37",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 623,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "623",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>623</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out 694 + 52",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 746,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens 9 + 5 = 14: write 4, carry 1<br><b>746</b>"
+  }
+ }
+}
