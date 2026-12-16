@@ -1,0 +1,381 @@
+{
+ "title": "Collecting like terms",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Collecting like terms"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Like terms have the same letter.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5x + 2x = ___",
+     "options": [
+      "7x",
+      "7",
+      "10x"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7x",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 lots of x and 2 lots of x: <b>7x</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "6x − 2x = ___",
+     "options": [
+      "4x",
+      "8x",
+      "4"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4x",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4x</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "y-terms and numbers are not like terms.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "7y + 6 ___",
+     "options": [
+      "can't be simplified",
+      "= 13y",
+      "= 13"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "can't be simplified",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7y and 6 are different kinds of term, so 7y + 6 <b>can't be simplified</b>",
+   "num": 3
+  },
+  {
+   "set": "Collecting like terms",
+   "pos": 1,
+   "question": "Simplify $3x + 2y + 4x$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "7x+2y",
+     "show": "7x+2y",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$7x+2y$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3x + 4x = 7x<br><b>7x + 2y</b>",
+   "num": 4
+  },
+  {
+   "set": "Collecting like terms",
+   "pos": 2,
+   "question": "Simplify $5a + 3 + 2a + 1$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "7a+4",
+     "show": "7a+4",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$7a+4$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5a + 2a = 7a, 3 + 1 = 4<br><b>7a + 4</b>",
+   "num": 5
+  },
+  {
+   "set": "Collecting like terms",
+   "pos": 3,
+   "question": "Simplify $6x + 5y - 2x + y$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "4x+6y",
+     "show": "4x+6y",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$4x+6y$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6x − 2x = 4x, 5y + y = 6y<br><b>4x + 6y</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "Answer:",
+    "unit": "",
+    "answer": "4x+7y+6",
+    "show": "4x+7y+6",
+    "form": "simplified"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$4x + 7y + 6$",
+    "Accept terms written in any order"
+   ]
+  ],
+  "workedAnswer": "x terms: 7x − 3x = 4x<br>y terms: 4y + 3y = 7y<br>Number: 6<br>$\\mathbf{4x + 7y + 6}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Like terms have the same letter.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4x + 3x = ___",
+      "options": [
+       "7x",
+       "7",
+       "12x"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7x",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7x</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "9x − 4x = ___",
+      "options": [
+       "5x",
+       "13x",
+       "5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5x",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5x</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "y-terms and numbers are not like terms.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "5y + 2 ___",
+      "options": [
+       "can't be simplified",
+       "= 7y",
+       "= 7"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "can't be simplified",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>can't be simplified</b>",
+    "num": 3
+   },
+   {
+    "set": "Collecting like terms",
+    "pos": 1,
+    "question": "Simplify $2x + 3y + 5x$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "7x+3y",
+      "show": "7x+3y",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$7x+3y$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7x + 3y</b>",
+    "num": 4
+   },
+   {
+    "set": "Collecting like terms",
+    "pos": 2,
+    "question": "Simplify $4a + 2 + 3a + 5$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "7a+7",
+      "show": "7a+7",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$7a+7$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7a + 7</b>",
+    "num": 5
+   },
+   {
+    "set": "Collecting like terms",
+    "pos": 3,
+    "question": "Simplify $8x + 2y - 3x + 4y$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "5x+6y",
+      "show": "5x+6y",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$5x+6y$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5x + 6y</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Fully simplify $6x + 2y + 5 + 4y - 2x$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "4x+6y+5",
+     "show": "4x+6y+5",
+     "form": "simplified"
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4x + 6y + 5</b>"
+  }
+ }
+}

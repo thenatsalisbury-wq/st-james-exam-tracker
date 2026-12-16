@@ -1,0 +1,381 @@
+{
+ "title": "Simplifying multiplications",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Simplifying products"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "In algebra we leave out the × sign.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "4 × a = ___",
+     "options": [
+      "4a",
+      "a4",
+      "4 + a"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4a",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Number first, then the letter: <b>4a</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Multiply the numbers together.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 × a × 5 = ___ × a",
+     "options": [
+      "10",
+      "7",
+      "25"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 5 = <b>10</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 × a × 5 = ___",
+     "options": [
+      "10a",
+      "7a",
+      "25a"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10a",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>10a</b>",
+   "num": 3
+  },
+  {
+   "set": "Simplifying products",
+   "pos": 1,
+   "question": "Simplify $3 \\times b$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "3b",
+     "show": "3b",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$3b$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3b</b>",
+   "num": 4
+  },
+  {
+   "set": "Simplifying products",
+   "pos": 2,
+   "question": "Simplify $4 \\times y \\times 2$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "8y",
+     "show": "8y",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$8y$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 2 = 8: <b>8y</b>",
+   "num": 5
+  },
+  {
+   "set": "Simplifying products",
+   "pos": 3,
+   "question": "Simplify $5 \\times m \\times 6$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "30m",
+     "show": "30m",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$30m$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 × 6 = 30: <b>30m</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "Answer:",
+    "unit": "",
+    "answer": "21a",
+    "show": "21a",
+    "form": "simplified"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$21a$",
+    ""
+   ]
+  ],
+  "workedAnswer": "7 × 3 = 21, so $\\mathbf{21a}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "In algebra we leave out the × sign.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 × b = ___",
+      "options": [
+       "6b",
+       "b6",
+       "6 + b"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6b",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6b</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Multiply the numbers together.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 × a × 4 = ___ × a",
+      "options": [
+       "12",
+       "7",
+       "34"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 × a × 4 = ___",
+      "options": [
+       "12a",
+       "7a",
+       "34a"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12a",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12a</b>",
+    "num": 3
+   },
+   {
+    "set": "Simplifying products",
+    "pos": 1,
+    "question": "Simplify $5 \\times c$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "5c",
+      "show": "5c",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$5c$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5c</b>",
+    "num": 4
+   },
+   {
+    "set": "Simplifying products",
+    "pos": 2,
+    "question": "Simplify $2 \\times x \\times 3$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "6x",
+      "show": "6x",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$6x$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6x</b>",
+    "num": 5
+   },
+   {
+    "set": "Simplifying products",
+    "pos": 3,
+    "question": "Simplify $4 \\times n \\times 9$",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "36n",
+      "show": "36n",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$36n$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>36n</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Fully simplify $8 \\times b \\times 2$",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "16b",
+     "show": "16b",
+     "form": "simplified"
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>16b</b>"
+  }
+ }
+}

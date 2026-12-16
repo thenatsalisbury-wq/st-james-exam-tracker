@@ -1,0 +1,383 @@
+{
+ "title": "Rounding to the nearest 100",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Rounding to the nearest 100"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "To round to the nearest 100, look at the tens digit.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "In 346, the tens digit is ___",
+     "options": [
+      "4",
+      "3",
+      "6"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3<b>4</b>6",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "4 is less than 5, so round down.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "346 to the nearest 100 is ___",
+     "options": [
+      "300",
+      "400",
+      "350"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "300",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>300</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "In 297 the tens digit is 9, so round up.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "297 to the nearest 100 is ___",
+     "options": [
+      "300",
+      "200",
+      "290"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "300",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>300</b>",
+   "num": 3
+  },
+  {
+   "set": "Rounding to the nearest 100",
+   "pos": 1,
+   "question": "Round 354 to the nearest 100",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 400,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "400",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit is 5, so round up: <b>400</b>",
+   "num": 4
+  },
+  {
+   "set": "Rounding to the nearest 100",
+   "pos": 2,
+   "question": "Round 215 to the nearest 100",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 200,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "200",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit is 1, so round down: <b>200</b>",
+   "num": 5
+  },
+  {
+   "set": "Rounding to the nearest 100",
+   "pos": 3,
+   "question": "Round 650 to the nearest 100",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 700,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "700",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit is 5, so round up: <b>700</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "choice",
+    "gap": true,
+    "label": "___ have the same length to the nearest 100 km",
+    "options": [
+     "Severn and Thames",
+     "Thames and Trent",
+     "Dee and Wye",
+     "Trent and Wye"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "Thames and Trent",
+    "Both required"
+   ]
+  ],
+  "workedAnswer": "Dee 100, Severn 400, Thames 300, Trent 300, Wye 200<br><b>Thames and Trent</b> both round to 300 km"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "To round to the nearest 100, look at the tens digit.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "In 245, the tens digit is ___",
+      "options": [
+       "4",
+       "2",
+       "5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "4 is less than 5, so round down.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "245 to the nearest 100 is ___",
+      "options": [
+       "200",
+       "300",
+       "250"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "200",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>200</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "In 158 the tens digit is 5, so round up.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "158 to the nearest 100 is ___",
+      "options": [
+       "200",
+       "100",
+       "150"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "200",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>200</b>",
+    "num": 3
+   },
+   {
+    "set": "Rounding to the nearest 100",
+    "pos": 1,
+    "question": "Round 255 to the nearest 100",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 300,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "300",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>300</b>",
+    "num": 4
+   },
+   {
+    "set": "Rounding to the nearest 100",
+    "pos": 2,
+    "question": "Round 132 to the nearest 100",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 100,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "100",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>100</b>",
+    "num": 5
+   },
+   {
+    "set": "Rounding to the nearest 100",
+    "pos": 3,
+    "question": "Round 850 to the nearest 100",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 900,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "900",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>900</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Which two of these rivers have the same length when rounded to the nearest 100 km?<table style=\"border-collapse:collapse;margin:8px auto;font-family:Arial;font-size:16px\"><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center;font-weight:bold;background:#eef2f7\">River</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center;font-weight:bold;background:#eef2f7\">Length (km)</td></tr><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">Avon</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">132</td></tr><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">Tees</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">255</td></tr><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">Ouse</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">245</td></tr><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">Tyne</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">368</td></tr><tr><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">Exe</td><td style=\"border:1px solid #999;padding:4px 14px;text-align:center\">82</td></tr></table>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___",
+     "options": [
+      "Tees and Ouse",
+      "Avon and Exe",
+      "Tyne and Tees",
+      "Ouse and Avon"
+     ],
+     "answer": 1
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "Avon 100, Tees 300, Ouse 200, Tyne 400, Exe 100<br><b>Avon and Exe</b> both round to 100 km"
+  }
+ }
+}

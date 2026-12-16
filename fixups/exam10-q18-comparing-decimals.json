@@ -1,0 +1,379 @@
+{
+ "title": "Comparing decimals",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Comparing decimals"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Compare the tenths first.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The bigger number is ___",
+     "options": [
+      "0.95",
+      "0.9"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.95",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "0.9 is the same as 0.90, and 0.95 is bigger: <b>0.95</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Write them with the same number of digits: 0.950 and 0.951",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The bigger number is ___",
+     "options": [
+      "0.951",
+      "0.95"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.951",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>0.951</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "All of the numbers are less than 1.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The one closest to 1 is the ___ number",
+     "options": [
+      "biggest",
+      "smallest"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "biggest",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The biggest one is nearest to 1: <b>biggest</b>",
+   "num": 3
+  },
+  {
+   "set": "Comparing decimals",
+   "pos": 1,
+   "question": "Which is the biggest? &nbsp; 0.7 &nbsp; 0.75 &nbsp; 0.705",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 0.75,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.75",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "0.700, 0.750, 0.705: <b>0.75</b>",
+   "num": 4
+  },
+  {
+   "set": "Comparing decimals",
+   "pos": 2,
+   "question": "Which is the biggest? &nbsp; 0.38 &nbsp; 0.4 &nbsp; 0.309",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 0.4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "0.380, 0.400, 0.309: <b>0.4</b>",
+   "num": 5
+  },
+  {
+   "set": "Comparing decimals",
+   "pos": 3,
+   "question": "Which is closest to 1? &nbsp; 0.89 &nbsp; 0.9 &nbsp; 0.899",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 0.9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "0.890, 0.900, 0.899: biggest is <b>0.9</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "choice",
+    "gap": true,
+    "label": "___ is closest to 1",
+    "options": [
+     "0.95",
+     "0.9502",
+     "0.906",
+     "0.951",
+     "0.9006"
+    ],
+    "answer": 3
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "0.951",
+    "Accept circled answer or otherwise indicated in the list"
+   ]
+  ],
+  "workedAnswer": "Give them all 4 decimal places:<br>0.9500, 0.9502, 0.9060, <b>0.9510</b>, 0.9006<br>The biggest is <b>0.951</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Compare the tenths first.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The bigger number is ___",
+      "options": [
+       "0.85",
+       "0.8"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.85",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>0.85</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Write them with the same number of digits: 0.850 and 0.852",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The bigger number is ___",
+      "options": [
+       "0.852",
+       "0.85"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.852",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>0.852</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "All of the numbers are less than 1.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The one closest to 1 is the ___ number",
+      "options": [
+       "biggest",
+       "smallest"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "biggest",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>biggest</b>",
+    "num": 3
+   },
+   {
+    "set": "Comparing decimals",
+    "pos": 1,
+    "question": "Which is the biggest? &nbsp; 0.6 &nbsp; 0.65 &nbsp; 0.605",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 0.65,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.65",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>0.65</b>",
+    "num": 4
+   },
+   {
+    "set": "Comparing decimals",
+    "pos": 2,
+    "question": "Which is the biggest? &nbsp; 0.27 &nbsp; 0.3 &nbsp; 0.209",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 0.3,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>0.3</b>",
+    "num": 5
+   },
+   {
+    "set": "Comparing decimals",
+    "pos": 3,
+    "question": "Which is closest to 1? &nbsp; 0.79 &nbsp; 0.8 &nbsp; 0.799",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 0.8,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.8",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>0.8</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Which of these numbers is closest to 1?",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ is closest to 1",
+     "options": [
+      "0.98",
+      "0.9803",
+      "0.908",
+      "0.981",
+      "0.9008"
+     ],
+     "answer": 3
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>0.981</b>"
+  }
+ }
+}

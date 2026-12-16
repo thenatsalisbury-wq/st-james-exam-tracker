@@ -1,0 +1,379 @@
+{
+ "title": "Adding amounts of money",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Adding money"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "There are 100p in £1.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "45p = £___",
+     "options": [
+      "0.45",
+      "4.50",
+      "45"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "0.45",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "45p is 45 hundredths of a pound: <b>£0.45</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Two diaries cost £3.60 each.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "£3.60 + £3.60 = £___",
+     "options": [
+      "7.20",
+      "6.20",
+      "7.60"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7.20",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "£3 + £3 = £6, 60p + 60p = £1.20<br><b>£7.20</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "£7.20 + £0.45 = £___",
+     "options": [
+      "7.65",
+      "7.25",
+      "11.70"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7.65",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>£7.65</b>",
+   "num": 3
+  },
+  {
+   "set": "Adding money",
+   "pos": 1,
+   "question": "Work out £2.50 + £1.30",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 3.8,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "£3.80",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>£3.80</b>",
+   "num": 4
+  },
+  {
+   "set": "Adding money",
+   "pos": 2,
+   "question": "Work out £4.20 + 75p. Give your answer in pounds.",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4.95,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "£4.95",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "75p = £0.75<br>£4.20 + £0.75 = <b>£4.95</b>",
+   "num": 5
+  },
+  {
+   "set": "Adding money",
+   "pos": 3,
+   "question": "A pen costs £1.35 and a ruler costs 80p. How much for one pen and one ruler?",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 2.15,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "£2.15",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "£1.35 + £0.80 = <b>£2.15</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "money",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 19.55,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$3.60 + 3.60 + 0.45 + 11.90$ oe",
+    "or 1955 seen"
+   ],
+   [
+    "A",
+    "A1",
+    "£19.55",
+    ""
+   ]
+  ],
+  "workedAnswer": "Two diaries: £3.60 + £3.60 = £7.20<br>Add the pen: £7.20 + £0.45 = £7.65<br>Add the whiteboard: £7.65 + £11.90 = <b>£19.55</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "There are 100p in £1.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "35p = £___",
+      "options": [
+       "0.35",
+       "3.50",
+       "35"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "0.35",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£0.35</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Two notebooks cost £2.40 each.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "£2.40 + £2.40 = £___",
+      "options": [
+       "4.80",
+       "4.40",
+       "4.08"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4.80",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£4.80</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "£4.80 + £0.35 = £___",
+      "options": [
+       "5.15",
+       "4.83",
+       "8.30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5.15",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£5.15</b>",
+    "num": 3
+   },
+   {
+    "set": "Adding money",
+    "pos": 1,
+    "question": "Work out £3.40 + £2.50",
+    "parts": [
+     {
+      "type": "money",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 5.9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "£5.90",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£5.90</b>",
+    "num": 4
+   },
+   {
+    "set": "Adding money",
+    "pos": 2,
+    "question": "Work out £6.10 + 65p. Give your answer in pounds.",
+    "parts": [
+     {
+      "type": "money",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 6.75,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "£6.75",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£6.75</b>",
+    "num": 5
+   },
+   {
+    "set": "Adding money",
+    "pos": 3,
+    "question": "A drink costs £1.45 and a snack costs 90p. How much for both?",
+    "parts": [
+     {
+      "type": "money",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 2.35,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "£2.35",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>£2.35</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "A notebook costs £2.40, a rubber costs 35p and a calculator costs £8.90<br>A student buys two notebooks, a rubber and a calculator.<br>How much do they spend in total? Give your answer in pounds.",
+   "parts": [
+    {
+     "type": "money",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 14.05,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "£4.80 + £0.35 + £8.90 = <b>£14.05</b>"
+  }
+ }
+}

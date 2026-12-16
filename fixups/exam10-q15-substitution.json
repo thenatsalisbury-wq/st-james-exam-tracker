@@ -1,0 +1,373 @@
+{
+ "title": "Substituting numbers into expressions",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Substituting"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$2c$ means ___",
+     "options": [
+      "2 × c",
+      "2 + c",
+      "c − 2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2 × c",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>2 × c</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "If $c = 3$, then $2c$ = ___",
+     "options": [
+      "6",
+      "23",
+      "5"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 3 = <b>6</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "If $c = 3$ and $d = 4$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$2c + d$ = 6 + ___",
+     "options": [
+      "4",
+      "3",
+      "2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$d$ is 4, so 6 + <b>4</b>",
+   "num": 3
+  },
+  {
+   "set": "Substituting",
+   "pos": 1,
+   "question": "Work out the value of $2c$ when $c = 5$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 5 = <b>10</b>",
+   "num": 4
+  },
+  {
+   "set": "Substituting",
+   "pos": 2,
+   "question": "Work out the value of $3a + b$ when $a = 2$ and $b = 1$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 7,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 2 = 6, then 6 + 1 = <b>7</b>",
+   "num": 5
+  },
+  {
+   "set": "Substituting",
+   "pos": 3,
+   "question": "Work out the value of $4x + y$ when $x = 3$ and $y = 5$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 17,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "17",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 3 = 12, then 12 + 5 = <b>17</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 10,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "10",
+    ""
+   ]
+  ],
+  "workedAnswer": "$2c = 2\\times3 = 6$<br>$6 + 4 = \\mathbf{10}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$3a$ means ___",
+      "options": [
+       "3 × a",
+       "3 + a",
+       "a − 3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3 × a",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3 × a</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "If $a = 4$, then $3a$ = ___",
+      "options": [
+       "12",
+       "34",
+       "7"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "If $a = 4$ and $b = 2$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$3a + b$ = 12 + ___",
+      "options": [
+       "2",
+       "4",
+       "3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2</b>",
+    "num": 3
+   },
+   {
+    "set": "Substituting",
+    "pos": 1,
+    "question": "Work out the value of $3c$ when $c = 4$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 12,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 4
+   },
+   {
+    "set": "Substituting",
+    "pos": 2,
+    "question": "Work out the value of $2a + b$ when $a = 5$ and $b = 3$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 13,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "13",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>13</b>",
+    "num": 5
+   },
+   {
+    "set": "Substituting",
+    "pos": 3,
+    "question": "Work out the value of $5x + y$ when $x = 2$ and $y = 6$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 16,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "16",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>16</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "What is the value of $3c + d$ when $c = 2$ and $d = 5$?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 11,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "6 + 5 = <b>11</b>"
+  }
+ }
+}
