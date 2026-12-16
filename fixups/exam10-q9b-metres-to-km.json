@@ -1,0 +1,371 @@
+{
+ "title": "Metres and kilometres",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Metres to kilometres"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 kilometre = ___ metres",
+     "options": [
+      "1000",
+      "100",
+      "10"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1000",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "There are <b>1000</b> m in a kilometre",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To change metres to kilometres, ___ by 1000",
+     "options": [
+      "divide",
+      "multiply"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "divide",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Kilometres are bigger, so you get fewer of them: <b>divide</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "3000 metres = ___ kilometres",
+     "options": [
+      "3",
+      "30",
+      "300"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3000 ÷ 1000 = <b>3</b>",
+   "num": 3
+  },
+  {
+   "set": "Metres to kilometres",
+   "pos": 1,
+   "question": "What is 5000 metres in kilometres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "km",
+     "answer": 5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5 km",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5000 ÷ 1000 = <b>5 km</b>",
+   "num": 4
+  },
+  {
+   "set": "Metres to kilometres",
+   "pos": 2,
+   "question": "What is 2500 metres in kilometres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "km",
+     "answer": 2.5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2.5 km",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2000 m = 2 km and 500 m = 0.5 km<br><b>2.5 km</b>",
+   "num": 5
+  },
+  {
+   "set": "Metres to kilometres",
+   "pos": 3,
+   "question": "What is 6300 metres in kilometres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "km",
+     "answer": 6.3,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6.3 km",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6300 ÷ 1000 = <b>6.3 km</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "km",
+    "answer": 7.4,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "7.4 km",
+    ""
+   ]
+  ],
+  "workedAnswer": "7400 ÷ 1000 = <b>7.4 km</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 kilometre = ___ metres",
+      "options": [
+       "1000",
+       "100",
+       "10"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1000",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1000</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To change metres to kilometres, ___ by 1000",
+      "options": [
+       "divide",
+       "multiply"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "divide",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>divide</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6000 metres = ___ kilometres",
+      "options": [
+       "6",
+       "60",
+       "600"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 3
+   },
+   {
+    "set": "Metres to kilometres",
+    "pos": 1,
+    "question": "What is 4000 metres in kilometres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "km",
+      "answer": 4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4 km",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4 km</b>",
+    "num": 4
+   },
+   {
+    "set": "Metres to kilometres",
+    "pos": 2,
+    "question": "What is 1500 metres in kilometres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "km",
+      "answer": 1.5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1.5 km",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1.5 km</b>",
+    "num": 5
+   },
+   {
+    "set": "Metres to kilometres",
+    "pos": 3,
+    "question": "What is 8200 metres in kilometres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "km",
+      "answer": 8.2,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8.2 km",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8.2 km</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "What is 5600 metres in kilometres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "km",
+     "answer": 5.6,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>5.6 km</b>"
+  }
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "title": "Solving equations: dividing",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Solving y ÷ a = b"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "$\\frac{y}{3}$ means $y \\div 3$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ ÷ 3 = 6",
+     "options": [
+      "18",
+      "2",
+      "9"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "18",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "18 ÷ 3 = 6, so the missing number is <b>18</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To undo ÷ 3, ___ by 3",
+     "options": [
+      "multiply",
+      "divide"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "multiply",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The opposite of dividing is <b>multiplying</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Solve $\\frac{y}{2} = 5$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$y$ = ___",
+     "options": [
+      "10",
+      "7",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 × 2 = <b>10</b>",
+   "num": 3
+  },
+  {
+   "set": "Solving y ÷ a = b",
+   "pos": 1,
+   "question": "Solve $\\frac{y}{4} = 3$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$y$ =",
+     "unit": "",
+     "answer": 12,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$y=12$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 4 = <b>12</b>",
+   "num": 4
+  },
+  {
+   "set": "Solving y ÷ a = b",
+   "pos": 2,
+   "question": "Solve $\\frac{y}{5} = 6$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$y$ =",
+     "unit": "",
+     "answer": 30,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$y=30$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 5 = <b>30</b>",
+   "num": 5
+  },
+  {
+   "set": "Solving y ÷ a = b",
+   "pos": 3,
+   "question": "Solve $\\frac{y}{2} = 9$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$y$ =",
+     "unit": "",
+     "answer": 18,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$y=18$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "9 × 2 = <b>18</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$y$ =",
+    "unit": "",
+    "answer": 18,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$y=18$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Multiply both sides by 3<br>6 × 3 = 18, so $y=\\mathbf{18}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "$\\frac{y}{4}$ means $y \\div 4$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "___ ÷ 4 = 5",
+      "options": [
+       "20",
+       "1",
+       "9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "20",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>20</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To undo ÷ 4, ___ by 4",
+      "options": [
+       "multiply",
+       "divide"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "multiply",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>multiply</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Solve $\\frac{y}{3} = 4$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$y$ = ___",
+      "options": [
+       "12",
+       "7",
+       "1"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 3
+   },
+   {
+    "set": "Solving y ÷ a = b",
+    "pos": 1,
+    "question": "Solve $\\frac{y}{2} = 7$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$y$ =",
+      "unit": "",
+      "answer": 14,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$y=14$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>14</b>",
+    "num": 4
+   },
+   {
+    "set": "Solving y ÷ a = b",
+    "pos": 2,
+    "question": "Solve $\\frac{y}{6} = 5$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$y$ =",
+      "unit": "",
+      "answer": 30,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$y=30$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>30</b>",
+    "num": 5
+   },
+   {
+    "set": "Solving y ÷ a = b",
+    "pos": 3,
+    "question": "Solve $\\frac{y}{3} = 8$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$y$ =",
+      "unit": "",
+      "answer": 24,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$y=24$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>24</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Solve $\\frac{y}{4} = 6$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$y$ =",
+     "unit": "",
+     "answer": 24,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 4 = <b>24</b>"
+  }
+ }
+}

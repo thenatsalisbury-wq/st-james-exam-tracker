@@ -1,0 +1,389 @@
+{
+ "title": "Multiply before you add",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Multiply before you add"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Always do × before +.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 + 3 × 4 = 2 + ___",
+     "options": [
+      "12",
+      "5",
+      "20"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "12",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Do 3 × 4 = 12 first",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Do the × first, then the +.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 + 3 × 4 = ___",
+     "options": [
+      "14",
+      "20",
+      "24"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "14",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 4 = 12, then 2 + 12 = <b>14</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Do the × first, then the +.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 + 2 × 5 = ___",
+     "options": [
+      "11",
+      "15",
+      "8"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "11",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 5 = 10, then 1 + 10 = <b>11</b>",
+   "num": 3
+  },
+  {
+   "set": "Multiply before you add",
+   "pos": 1,
+   "question": "Work out 6 + 2 × 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 12,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "12",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 3 = 6, then 6 + 6 = <b>12</b>",
+   "num": 4
+  },
+  {
+   "set": "Multiply before you add",
+   "pos": 2,
+   "question": "Work out 10 + 4 × 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 30,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "30",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 5 = 20, then 10 + 20 = <b>30</b>",
+   "num": 5
+  },
+  {
+   "set": "Multiply before you add",
+   "pos": 3,
+   "question": "Which calculation makes 14?",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ = 14",
+     "options": [
+      "2 + 3 × 4",
+      "3 + 2 × 4",
+      "4 + 2 × 3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2 + 3 × 4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 + 12 = 14 ✓<br>3 + 8 = 11<br>4 + 6 = 10",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "choice",
+    "gap": true,
+    "label": "___ = 17",
+    "options": [
+     "4 + 3 × 5",
+     "5 + 4 × 3",
+     "3 + 4 × 5"
+    ],
+    "answer": 1
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "5 + 4 × 3 or 5 + 3 × 4",
+    ""
+   ]
+  ],
+  "workedAnswer": "Try each one, doing × first:<br>4 + 15 = 19<br>5 + 12 = <b>17</b> ✓<br>3 + 20 = 23<br>So <b>5 + 4 × 3</b> (or 5 + 3 × 4)"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Always do × before +.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 + 2 × 5 = 3 + ___",
+      "options": [
+       "10",
+       "5",
+       "25"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "10",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>10</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Do the × first, then the +.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 + 2 × 5 = ___",
+      "options": [
+       "13",
+       "25",
+       "30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "13",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>13</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Do the × first, then the +.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4 + 3 × 2 = ___",
+      "options": [
+       "10",
+       "14",
+       "9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "10",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>10</b>",
+    "num": 3
+   },
+   {
+    "set": "Multiply before you add",
+    "pos": 1,
+    "question": "Work out 5 + 3 × 2",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 11,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 4
+   },
+   {
+    "set": "Multiply before you add",
+    "pos": 2,
+    "question": "Work out 7 + 2 × 6",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 19,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "19",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>19</b>",
+    "num": 5
+   },
+   {
+    "set": "Multiply before you add",
+    "pos": 3,
+    "question": "Which calculation makes 13?",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "___ = 13",
+      "options": [
+       "3 + 2 × 5",
+       "2 + 3 × 5",
+       "5 + 2 × 3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3 + 2 × 5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "3 + 10 = <b>13</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Use the cards 2, 6 and 3 once each. Which calculation makes 20?",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ = 20",
+     "options": [
+      "2 + 6 × 3",
+      "6 + 2 × 3",
+      "3 + 6 × 2"
+     ],
+     "answer": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "2 + 18 = <b>20</b>"
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "title": "Ordering negative numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Finding the lowest"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Numbers further left on the number line are lower.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"60.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "−5 is ___ than 2",
+     "options": [
+      "lower",
+      "higher"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "lower",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−5 is to the left of 2, so it is <b>lower</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Use the number line.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The lower number is ___",
+     "options": [
+      "−6",
+      "−2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−6 is further left: <b>−6</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "With negative numbers, a bigger number after the minus sign means lower.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "The lowest of −18, −81 and −8 is ___",
+     "options": [
+      "−81",
+      "−8",
+      "−18"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−81",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−81 is the furthest below zero: <b>−81</b>",
+   "num": 3
+  },
+  {
+   "set": "Finding the lowest",
+   "pos": 1,
+   "question": "Which is the lowest number? &nbsp; 4 &nbsp; −3 &nbsp; 0 &nbsp; −1",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -3,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−3</b>",
+   "num": 4
+  },
+  {
+   "set": "Finding the lowest",
+   "pos": 2,
+   "question": "Which is the lowest number? &nbsp; −7 &nbsp; −2 &nbsp; −10 &nbsp; 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−10</b>",
+   "num": 5
+  },
+  {
+   "set": "Finding the lowest",
+   "pos": 3,
+   "question": "Which is the lowest number? &nbsp; −45 &nbsp; −54 &nbsp; −5 &nbsp; 54",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -54,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−54",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−54 is the furthest below zero: <b>−54</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Lowest:",
+    "unit": "",
+    "answer": -88,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "2nd:",
+    "unit": "",
+    "answer": -81,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "3rd:",
+    "unit": "",
+    "answer": -18,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "4th:",
+    "unit": "",
+    "answer": 0,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "5th:",
+    "unit": "",
+    "answer": 8,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "Highest:",
+    "unit": "",
+    "answer": 80,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "−88, −81, −18, 0, 8, 80",
+    "Numbers may be seen labelled with the correct order"
+   ]
+  ],
+  "workedAnswer": "Negatives first, furthest from zero first: −88, −81, −18<br>Then 0, then the positives: 8, 80<br><b>−88, −81, −18, 0, 8, 80</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Numbers further left on the number line are lower.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"100.0\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "−4 is ___ than 1",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "lower",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>lower</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Use the number line.<svg viewBox=\"0 0 520 82\" width=\"520\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"19\"><line x1=\"10\" y1=\"50\" x2=\"510\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"20.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"60.0\" y1=\"44\" x2=\"60.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"100.0\" y1=\"44\" x2=\"100.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"140.0\" y1=\"44\" x2=\"140.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"180.0\" y1=\"44\" x2=\"180.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"220.0\" y1=\"44\" x2=\"220.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"260.0\" y1=\"44\" x2=\"260.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"340.0\" y1=\"44\" x2=\"340.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"340.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"380.0\" y1=\"44\" x2=\"380.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"420.0\" y1=\"44\" x2=\"420.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"460.0\" y1=\"44\" x2=\"460.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"500.0\" y1=\"44\" x2=\"500.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"500.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The lower number is ___",
+      "options": [
+       "−5",
+       "−3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−5</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "With negative numbers, a bigger number after the minus sign means lower.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "The lowest of −27, −72 and −7 is ___",
+      "options": [
+       "−72",
+       "−7",
+       "−27"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−72",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−72</b>",
+    "num": 3
+   },
+   {
+    "set": "Finding the lowest",
+    "pos": 1,
+    "question": "Which is the lowest number? &nbsp; 3 &nbsp; −2 &nbsp; 0 &nbsp; −1",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -2,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−2</b>",
+    "num": 4
+   },
+   {
+    "set": "Finding the lowest",
+    "pos": 2,
+    "question": "Which is the lowest number? &nbsp; −6 &nbsp; −9 &nbsp; −1 &nbsp; 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−9</b>",
+    "num": 5
+   },
+   {
+    "set": "Finding the lowest",
+    "pos": 3,
+    "question": "Which is the lowest number? &nbsp; −36 &nbsp; −63 &nbsp; −3 &nbsp; 63",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -63,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−63",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−63</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Write these numbers in order, starting with the lowest.<br>6 &nbsp; 0 &nbsp; −66 &nbsp; −16 &nbsp; 60 &nbsp; −61",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Lowest:",
+     "unit": "",
+     "answer": -66,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "2nd:",
+     "unit": "",
+     "answer": -61,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "3rd:",
+     "unit": "",
+     "answer": -16,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "4th:",
+     "unit": "",
+     "answer": 0,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "5th:",
+     "unit": "",
+     "answer": 6,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Highest:",
+     "unit": "",
+     "answer": 60,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−66, −61, −16, 0, 6, 60</b>"
+  }
+ }
+}

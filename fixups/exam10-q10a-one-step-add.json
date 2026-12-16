@@ -1,0 +1,371 @@
+{
+ "title": "Solving equations: adding",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Solving x + a = b"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ + 3 = 8",
+     "options": [
+      "5",
+      "11",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 + 3 = 8, so the missing number is <b>5</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To undo + 3, ___ 3",
+     "options": [
+      "subtract",
+      "add"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "subtract",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "The opposite of adding is <b>subtracting</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Solve $x + 4 = 10$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$x$ = ___",
+     "options": [
+      "6",
+      "14",
+      "4"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "10 − 4 = <b>6</b>",
+   "num": 3
+  },
+  {
+   "set": "Solving x + a = b",
+   "pos": 1,
+   "question": "Solve $x + 2 = 9$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 7,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=7$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "9 − 2 = <b>7</b>",
+   "num": 4
+  },
+  {
+   "set": "Solving x + a = b",
+   "pos": 2,
+   "question": "Solve $x + 6 = 15$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=9$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "15 − 6 = <b>9</b>",
+   "num": 5
+  },
+  {
+   "set": "Solving x + a = b",
+   "pos": 3,
+   "question": "Solve $x - 4 = 7$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 11,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=11$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "To undo − 4, add 4<br>7 + 4 = <b>11</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$x$ =",
+    "unit": "",
+    "answer": 5,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$x=5$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Subtract 3 from both sides<br>8 − 3 = 5, so $x=\\mathbf{5}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "___ + 4 = 9",
+      "options": [
+       "5",
+       "13",
+       "4"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To undo + 4, ___ 4",
+      "options": [
+       "subtract",
+       "add"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "subtract",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>subtract</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Solve $x + 5 = 12$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$x$ = ___",
+      "options": [
+       "7",
+       "17",
+       "5"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 3
+   },
+   {
+    "set": "Solving x + a = b",
+    "pos": 1,
+    "question": "Solve $x + 3 = 11$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 8,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=8$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 4
+   },
+   {
+    "set": "Solving x + a = b",
+    "pos": 2,
+    "question": "Solve $x + 7 = 16$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=9$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 5
+   },
+   {
+    "set": "Solving x + a = b",
+    "pos": 3,
+    "question": "Solve $x - 5 = 6$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 11,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=11$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Solve $x + 6 = 10$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "10 − 6 = <b>4</b>"
+  }
+ }
+}

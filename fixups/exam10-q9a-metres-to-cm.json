@@ -1,0 +1,371 @@
+{
+ "title": "Metres and centimetres",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Metres to centimetres"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 metre = ___ centimetres",
+     "options": [
+      "100",
+      "10",
+      "1000"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "100",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "There are <b>100</b> cm in a metre",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "3 metres = ___ centimetres",
+     "options": [
+      "300",
+      "30",
+      "103"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "300",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 100 = <b>300</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To change metres to centimetres, ___ by 100",
+     "options": [
+      "multiply",
+      "divide"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "multiply",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Centimetres are smaller, so you get more of them: <b>multiply</b>",
+   "num": 3
+  },
+  {
+   "set": "Metres to centimetres",
+   "pos": 1,
+   "question": "What is 5 metres in centimetres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "cm",
+     "answer": 500,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "500 cm",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 × 100 = <b>500 cm</b>",
+   "num": 4
+  },
+  {
+   "set": "Metres to centimetres",
+   "pos": 2,
+   "question": "What is 8 metres in centimetres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "cm",
+     "answer": 800,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "800 cm",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>800 cm</b>",
+   "num": 5
+  },
+  {
+   "set": "Metres to centimetres",
+   "pos": 3,
+   "question": "What is 4.5 metres in centimetres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "cm",
+     "answer": 450,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "450 cm",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4.5 × 100 = <b>450 cm</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "cm",
+    "answer": 200,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "200 cm",
+    ""
+   ]
+  ],
+  "workedAnswer": "2 × 100 = <b>200 cm</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 metre = ___ centimetres",
+      "options": [
+       "100",
+       "10",
+       "1000"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "100",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>100</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 metres = ___ centimetres",
+      "options": [
+       "600",
+       "60",
+       "106"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "600",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>600</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To change metres to centimetres, ___ by 100",
+      "options": [
+       "multiply",
+       "divide"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "multiply",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>multiply</b>",
+    "num": 3
+   },
+   {
+    "set": "Metres to centimetres",
+    "pos": 1,
+    "question": "What is 7 metres in centimetres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "cm",
+      "answer": 700,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "700 cm",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>700 cm</b>",
+    "num": 4
+   },
+   {
+    "set": "Metres to centimetres",
+    "pos": 2,
+    "question": "What is 9 metres in centimetres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "cm",
+      "answer": 900,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "900 cm",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>900 cm</b>",
+    "num": 5
+   },
+   {
+    "set": "Metres to centimetres",
+    "pos": 3,
+    "question": "What is 2.5 metres in centimetres?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "cm",
+      "answer": 250,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "250 cm",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>250 cm</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "What is 4 metres in centimetres?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "cm",
+     "answer": 400,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>400 cm</b>"
+  }
+ }
+}
