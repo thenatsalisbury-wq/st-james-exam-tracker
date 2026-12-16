@@ -250,6 +250,7 @@ body{font-feature-settings:"calt" 0;font-variant-ligatures:no-contextual}
 .upgacts .btn{padding:6px 12px;font-size:14px}
 
 .chlabel{font-family:Outfit,Arial,sans-serif;font-size:15px;font-weight:600;color:#33465c;margin:10px 0 4px}.chrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.attcount{display:block;transform-origin:left center;font-weight:800;color:#8a4b00;font-size:15px}.attcount:empty{display:none}.attcount.pop{animation:attpop .5s}@keyframes attpop{0%{transform:scale(1)}40%{transform:scale(1.35);color:#e65100}100%{transform:scale(1)}}
 .gaplabel{font-size:20px;line-height:2.1}.gapbox{display:inline-block;min-width:70px;padding:0 12px;margin:0 4px;border:2px dashed #90a4ae;border-radius:8px;background:#f5f8fb;text-align:center;line-height:1.6;color:#90a4ae;font-weight:700}.gapbox.filled{border-style:solid;border-color:var(--blue);background:#e8f1fb;color:var(--ink)}.gapbox.ok{border-color:#00b050;background:#e8f5e9}.gapbox.bad{border-color:#e53935;background:#ffebee}
 .gapbank{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.gaptip{width:100%;font-size:13px;color:#5b6575;font-weight:600}.gapchip{font-size:19px!important;min-width:70px}
 .chopt{border:2px solid #cfd6df;background:#fff;border-radius:10px;padding:10px 16px;font-size:17px;font-weight:600;cursor:pointer;min-width:56px;color:inherit}
@@ -1685,23 +1686,26 @@ function render(){
  h+='<div class="qfb" id="qfb"></div>';
  if(R.help&&prev.length)h+='<div class="prevbox" id="prevBox">'+prev.map(function(pq){return '<strong>Question '+pq.pos+' of this set</strong><div class="paper small-paper">'+pq.question+'</div>'+msBlock(pq,'Mark scheme',true)}).join('<hr>')+'</div>';
  h+='<div id="worked" class="msslot"></div>';
- h+='</div><div class="actbar"><div class="in"><span class="small" id="mkSoFar"></span><div>'+(R.help&&prev.length?'<button class="btn ghost" id="bHelp">'+(prev.length>1?'Show questions 1 and 2':'Show question 1')+'</button> ':'')+'<button class="btn" id="bCheck">Check</button></div></div></div>';
+ h+='</div><div class="actbar"><div class="in"><span class="small"><span class="attcount" id="attCount"></span><span id="mkSoFar"></span></span><div>'+(R.help&&prev.length?'<button class="btn ghost" id="bHelp">'+(prev.length>1?'Show questions 1 and 2':'Show question 1')+'</button> ':'')+'<button class="btn" id="bCheck">Check</button></div></div></div>';
  $('qArea').innerHTML=h;math($('qArea'));
- var done=state.res.filter(Boolean),firsts=done.filter(function(r){return r.ok&&r.tries===1}).length;$('mkSoFar').textContent=done.length?'Right first time: '+firsts+' / '+done.length:'';
+ var done=state.res.filter(Boolean),firsts=done.filter(function(r){return r.ok&&r.tries===1}).length;$('mkSoFar').textContent=done.length?'Right first time: '+firsts+' / '+done.length:'';showAtt(false);
  bindParts();
  if($('bHelp'))$('bHelp').onclick=function(){var b=$('prevBox'),open=b.style.display==='block';b.style.display=open?'none':'block';this.textContent=open?(prev.length>1?'Show questions 1 and 2':'Show question 1'):'Hide';if(!open)b.scrollIntoView({behavior:'smooth',block:'nearest'})};
  $('bCheck').onclick=check;
 }
 function qfb(cls,icon,msg){var e=$('qfb');if(!e)return;e.className='qfb '+cls;e.innerHTML='<span class="big">'+icon+'</span><span>'+msg+'</span>'}
+// attempts so far on this question, shown at the bottom so each "Check again" visibly counts
+function showAtt(pop){var e=$('attCount');if(!e)return;var R=RULE[cur().pos],n=state.tries||0;
+ e.textContent=n?'Attempts: '+n+(R.tries===Infinity?'':' of '+R.tries):'';if(pop){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 function check(){
  var q=cur(),R=RULE[q.pos],A=readParts(q.parts);
  if(A.empty||A.unread)return needMsg(A,q.parts);
- state.tries++;state.att.push(A.vals.join(' | '));var r=A.all;
+ state.tries++;state.att.push(A.vals.join(' | '));var r=A.all;showAtt(true);
  if(r){showParts(q.parts,A);record(true);
   qfb('ok','✓',state.tries===1?'Correct first time':'Correct on try '+state.tries);nextBtn();return}
  var left=R.tries-state.tries;
  if(left>0){showParts(q.parts,A);
-  persist();qfb('try','↺',R.tries===Infinity?'Not quite — try again. Use the earlier questions in this set if you’re stuck.':'Not quite — '+left+' '+(left===1?'try':'tries')+' left.'+(R.help?' You can look at the earlier question'+(q.pos>2?'s':'')+' to help.':''));
+  persist();qfb('try','↺',R.tries===Infinity?'Not quite (attempt '+state.tries+') — try again. Use the earlier questions in this set if you’re stuck.':'Not quite — '+left+' '+(left===1?'try':'tries')+' left.'+(R.help?' You can look at the earlier question'+(q.pos>2?'s':'')+' to help.':''));
   $('bCheck').textContent='Check again';return}
  // out of tries (question 1 or 2 of a set): show the answer and mark scheme, then move on
  showParts(q.parts,A,true);record(false);
