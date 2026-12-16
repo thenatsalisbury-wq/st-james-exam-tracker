@@ -1,0 +1,371 @@
+{
+ "title": "Dividing with negative numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Dividing with negatives"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "First ignore the minus sign.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "21 ÷ 7 = ___",
+     "options": [
+      "3",
+      "14",
+      "28"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "A negative number ÷ a positive number gives a ___ answer",
+     "options": [
+      "negative",
+      "positive"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "negative",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Signs different → answer <b>negative</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Put the two together.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "−21 ÷ 7 = ___",
+     "options": [
+      "−3",
+      "3",
+      "−14"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "21 ÷ 7 = 3, and the answer is negative: <b>−3</b>",
+   "num": 3
+  },
+  {
+   "set": "Dividing with negatives",
+   "pos": 1,
+   "question": "Work out −12 ÷ 3",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "12 ÷ 3 = 4, negative: <b>−4</b>",
+   "num": 4
+  },
+  {
+   "set": "Dividing with negatives",
+   "pos": 2,
+   "question": "Work out −30 ÷ 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -6,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−6</b>",
+   "num": 5
+  },
+  {
+   "set": "Dividing with negatives",
+   "pos": 3,
+   "question": "Work out −40 ÷ 8",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−5</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": -3,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "−3",
+    ""
+   ]
+  ],
+  "workedAnswer": "21 ÷ 7 = 3<br>Negative ÷ positive is negative: <b>−3</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "First ignore the minus sign.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "24 ÷ 6 = ___",
+      "options": [
+       "4",
+       "18",
+       "30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "A negative number ÷ a positive number gives a ___ answer",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "negative",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>negative</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Put the two together.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "−24 ÷ 6 = ___",
+      "options": [
+       "−4",
+       "4",
+       "−18"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−4</b>",
+    "num": 3
+   },
+   {
+    "set": "Dividing with negatives",
+    "pos": 1,
+    "question": "Work out −15 ÷ 3",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−5</b>",
+    "num": 4
+   },
+   {
+    "set": "Dividing with negatives",
+    "pos": 2,
+    "question": "Work out −20 ÷ 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−5</b>",
+    "num": 5
+   },
+   {
+    "set": "Dividing with negatives",
+    "pos": 3,
+    "question": "Work out −36 ÷ 9",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": -4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−4</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out −28 ÷ 4",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": -7,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−7</b>"
+  }
+ }
+}

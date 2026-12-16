@@ -1,0 +1,429 @@
+{
+ "title": "Minutes into hours and minutes",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Minutes to hours and minutes"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "1 hour = ___ minutes",
+     "options": [
+      "60",
+      "100",
+      "30"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "60",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>60</b> minutes",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Take one hour (60 minutes) away from 105.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "105 − 60 = ___",
+     "options": [
+      "45",
+      "5",
+      "55"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "45",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>45</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "75 minutes is 60 minutes and 15 more.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "75 minutes = 1 hour ___ minutes",
+     "options": [
+      "15",
+      "75",
+      "25"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "15",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "75 − 60 = <b>15</b>",
+   "num": 3
+  },
+  {
+   "set": "Minutes to hours and minutes",
+   "pos": 1,
+   "question": "Convert 90 minutes into hours and minutes.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 1,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 30,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1 hour 30 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "90 − 60 = 30<br><b>1 hour 30 minutes</b>",
+   "num": 4
+  },
+  {
+   "set": "Minutes to hours and minutes",
+   "pos": 2,
+   "question": "Convert 85 minutes into hours and minutes.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 1,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 25,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "1 hour 25 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "85 − 60 = 25<br><b>1 hour 25 minutes</b>",
+   "num": 5
+  },
+  {
+   "set": "Minutes to hours and minutes",
+   "pos": 3,
+   "question": "Convert 130 minutes into hours and minutes.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 2,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2 hours 10 minutes",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 hours = 120 minutes, 130 − 120 = 10<br><b>2 hours 10 minutes</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Hours:",
+    "unit": "",
+    "answer": 1,
+    "tol": 0
+   },
+   {
+    "type": "num",
+    "label": "Minutes:",
+    "unit": "",
+    "answer": 45,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "1 hour 45 minutes",
+    ""
+   ]
+  ],
+  "workedAnswer": "105 − 60 = 45<br><b>1 hour 45 minutes</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "1 hour = ___ minutes",
+      "options": [
+       "60",
+       "100",
+       "30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "60",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>60</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Take one hour (60 minutes) away from 95.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "95 − 60 = ___",
+      "options": [
+       "35",
+       "45",
+       "25"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "35",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>35</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "80 minutes is 60 minutes and 20 more.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "80 minutes = 1 hour ___ minutes",
+      "options": [
+       "20",
+       "80",
+       "40"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "20",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>20</b>",
+    "num": 3
+   },
+   {
+    "set": "Minutes to hours and minutes",
+    "pos": 1,
+    "question": "Convert 70 minutes into hours and minutes.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 1,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 10,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1 hour 10 minutes",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1 hour 10 minutes</b>",
+    "num": 4
+   },
+   {
+    "set": "Minutes to hours and minutes",
+    "pos": 2,
+    "question": "Convert 100 minutes into hours and minutes.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 1,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 40,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1 hour 40 minutes",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1 hour 40 minutes</b>",
+    "num": 5
+   },
+   {
+    "set": "Minutes to hours and minutes",
+    "pos": 3,
+    "question": "Convert 140 minutes into hours and minutes.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Hours:",
+      "unit": "",
+      "answer": 2,
+      "tol": 0
+     },
+     {
+      "type": "num",
+      "label": "Minutes:",
+      "unit": "",
+      "answer": 20,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2 hours 20 minutes",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2 hours 20 minutes</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Convert 115 minutes into hours and minutes.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Hours:",
+     "unit": "",
+     "answer": 1,
+     "tol": 0
+    },
+    {
+     "type": "num",
+     "label": "Minutes:",
+     "unit": "",
+     "answer": 55,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>1 hour 55 minutes</b>"
+  }
+ }
+}

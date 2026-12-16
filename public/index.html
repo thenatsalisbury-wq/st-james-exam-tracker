@@ -1467,7 +1467,7 @@ function algEq(a,b){var vs={};a.vars.concat(b.vars).forEach(function(v){vs[v]=1}
 // mark one box: true / false, or null when it's empty or can't be read
 function ansMark(p,val){var t=cleanT(val);if(t==='')return null;var ty=p.type||'num';
  if(ty==='choice'){return +val===p.answer}
- if(ty==='money'){var m=t.replace(/\s+/g,'');var pence=/p$/i.test(m)&&!/^£/.test(m);m=m.replace(/^£/,'').replace(/p$/i,'').replace(/,/g,'');if(!/^-?\d+(\.\d+)?$/.test(m))return null;var v=+m;if(pence)v=v/100;
+ if(ty==='money'){var m=t.replace(/\s+/g,'');if(/[a-z]/i.test(m))return null;var pence=false;m=m.replace(/^£/,'').replace(/p$/i,'').replace(/,/g,'');if(!/^-?\d+(\.\d+)?$/.test(m))return null;var v=+m;if(pence)v=v/100;
   if(/\.\d$/.test(m)&&!pence&&p.strict)return false;if(p.min!=null)return v>=p.min-1e-9&&v<=p.max+1e-9;return Math.abs(v-p.answer)<(p.tol||0)+0.005}
  if(ty==='frac'){var f=toFrac(t);if(!f)return null;var a=toFrac(p.answer);if(Math.abs(fracVal(f)-fracVal(a))>1e-9)return false;
   if(p.form==='fraction'&&!(f.slash||f.mixed)&&a.d!==1)return false;
@@ -1648,7 +1648,7 @@ function partHtml(p,k){var ty=p.type||'num';
 function readParts(parts){var vals=[],res=[],empty=false,unread=false;parts.forEach(function(p,k){var el=partEl(k),inp=el.querySelector('input.box'),v=inp.value;vals.push(String(v).slice(0,40));var r=ansMark(p,v);
   if(r===null&&!inp.disabled){if(String(v).trim()==='')empty=true;else unread=true}res.push(r)});
  return{vals:vals,res:res,empty:empty,unread:unread,all:res.every(function(r){return r===true})}}
-function needMsg(R,parts){var fb=partEl(parts.length-1).querySelector('.fb');fb.className='fb bad';fb.textContent=R.empty?(parts.length>1?'Fill in every answer first':'Enter an answer first'):'We can’t read that answer — check how you’ve written it'}
+function needMsg(R,parts){var fb=partEl(parts.length-1).querySelector('.fb');fb.className='fb bad';fb.textContent=R.empty?(parts.length>1?'Fill in every answer first':'Enter an answer first'):(parts.some(function(p){return p.type==='money'})?'The £ is already there. Type the amount in pounds using numbers, like 2.15':'We can’t read that answer — check how you’ve written it')}
 function showParts(parts,R,final){parts.forEach(function(p,k){var el=partEl(k),fb=el.querySelector('.fb'),box=el.querySelector('.box'),r=R.res[k]===true;
   box.classList.toggle('ok',r);box.classList.toggle('bad',!r);el.querySelectorAll('.chopt.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});el.querySelectorAll('.chslide.sel').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});el.querySelectorAll('.gapbox.filled').forEach(function(b){b.classList.toggle('ok',r);b.classList.toggle('bad',!r)});
   if(r){fb.className='fb ok';fb.textContent='✓';lockPart(el)}else{fb.className='fb bad';fb.textContent=final?'✗ Answer: '+ansText(p):'✗';if(final)lockPart(el)}})}

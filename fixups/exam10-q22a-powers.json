@@ -1,0 +1,373 @@
+{
+ "title": "Squares and cubes",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Squares and cubes"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "The small number tells you how many times to multiply.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$2^3$ means ___",
+     "options": [
+      "2 × 2 × 2",
+      "2 × 3",
+      "2 + 2 + 2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2 × 2 × 2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>2 × 2 × 2</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "2 × 2 = 4",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2 × 2 × 2 = ___",
+     "options": [
+      "8",
+      "6",
+      "16"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 2 = <b>8</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$3^2$ means 3 × 3",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$3^2$ = ___",
+     "options": [
+      "9",
+      "6",
+      "5"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>9</b>",
+   "num": 3
+  },
+  {
+   "set": "Squares and cubes",
+   "pos": 1,
+   "question": "Work out the value of $4^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 16,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "16",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 4 = <b>16</b>",
+   "num": 4
+  },
+  {
+   "set": "Squares and cubes",
+   "pos": 2,
+   "question": "Work out the value of $5^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 25,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "25",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 × 5 = <b>25</b>",
+   "num": 5
+  },
+  {
+   "set": "Squares and cubes",
+   "pos": 3,
+   "question": "Work out the value of $3^3$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 27,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "27",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 3 × 3 = 9 × 3 = <b>27</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 8,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "8",
+    ""
+   ]
+  ],
+  "workedAnswer": "$2^3 = 2\\times2\\times2 = \\mathbf{8}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "The small number tells you how many times to multiply.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$4^3$ means ___",
+      "options": [
+       "4 × 4 × 4",
+       "4 × 3",
+       "4 + 4 + 4"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4 × 4 × 4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4 × 4 × 4</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "3 × 3 = 9",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "3 × 3 × 3 = ___",
+      "options": [
+       "27",
+       "9",
+       "18"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "27",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>27</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "$6^2$ means 6 × 6",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$6^2$ = ___",
+      "options": [
+       "36",
+       "12",
+       "8"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "36",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>36</b>",
+    "num": 3
+   },
+   {
+    "set": "Squares and cubes",
+    "pos": 1,
+    "question": "Work out the value of $7^2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 49,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "49",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>49</b>",
+    "num": 4
+   },
+   {
+    "set": "Squares and cubes",
+    "pos": 2,
+    "question": "Work out the value of $10^2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 100,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "100",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>100</b>",
+    "num": 5
+   },
+   {
+    "set": "Squares and cubes",
+    "pos": 3,
+    "question": "Work out the value of $1^3$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 1,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "1",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>1</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out the value of $5^3$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 125,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "5 × 5 × 5 = <b>125</b>"
+  }
+ }
+}

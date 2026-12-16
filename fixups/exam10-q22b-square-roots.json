@@ -1,0 +1,373 @@
+{
+ "title": "Square roots",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Square roots"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "7 × 7 = ___",
+     "options": [
+      "49",
+      "14",
+      "77"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "49",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>49</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "$\\sqrt{49}$ asks: what number times itself makes 49?",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "___ × itself = 49",
+     "options": [
+      "7",
+      "24.5",
+      "49"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7 × 7 = 49, so <b>7</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "5 × 5 = 25",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$\\sqrt{25}$ = ___",
+     "options": [
+      "5",
+      "12.5",
+      "25"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>5</b>",
+   "num": 3
+  },
+  {
+   "set": "Square roots",
+   "pos": 1,
+   "question": "Work out the value of $\\sqrt{16}$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 4 = 16: <b>4</b>",
+   "num": 4
+  },
+  {
+   "set": "Square roots",
+   "pos": 2,
+   "question": "Work out the value of $\\sqrt{81}$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "9 × 9 = 81: <b>9</b>",
+   "num": 5
+  },
+  {
+   "set": "Square roots",
+   "pos": 3,
+   "question": "Work out the value of $\\sqrt{100}$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "10 × 10 = 100: <b>10</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 7,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "7",
+    "Accept −7"
+   ]
+  ],
+  "workedAnswer": "7 × 7 = 49, so $\\sqrt{49} = \\mathbf{7}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 × 6 = ___",
+      "options": [
+       "36",
+       "12",
+       "66"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "36",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>36</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "$\\sqrt{36}$ asks: what number times itself makes 36?",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "___ × itself = 36",
+      "options": [
+       "6",
+       "18",
+       "36"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "8 × 8 = 64",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$\\sqrt{64}$ = ___",
+      "options": [
+       "8",
+       "32",
+       "64"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 3
+   },
+   {
+    "set": "Square roots",
+    "pos": 1,
+    "question": "Work out the value of $\\sqrt{9}$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 3,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3</b>",
+    "num": 4
+   },
+   {
+    "set": "Square roots",
+    "pos": 2,
+    "question": "Work out the value of $\\sqrt{25}$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 5
+   },
+   {
+    "set": "Square roots",
+    "pos": 3,
+    "question": "Work out the value of $\\sqrt{121}$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 11,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out the value of $\\sqrt{64}$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 8,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>8</b>"
+  }
+ }
+}

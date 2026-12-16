@@ -1,0 +1,371 @@
+{
+ "title": "Squaring negative numbers",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Squaring negative numbers"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$(-6)^2$ means ___",
+     "options": [
+      "−6 × −6",
+      "−6 × 2",
+      "−6 + −6"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−6 × −6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>−6 × −6</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "A negative × a negative gives a ___ answer",
+     "options": [
+      "positive",
+      "negative"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "positive",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Signs the same → <b>positive</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "3 × 3 = 9, and negative × negative is positive.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$(-3)^2$ = ___",
+     "options": [
+      "9",
+      "−9",
+      "−6"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>9</b>",
+   "num": 3
+  },
+  {
+   "set": "Squaring negative numbers",
+   "pos": 1,
+   "question": "Work out the value of $(-4)^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 16,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "16",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−4 × −4 = <b>16</b>",
+   "num": 4
+  },
+  {
+   "set": "Squaring negative numbers",
+   "pos": 2,
+   "question": "Work out the value of $(-5)^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 25,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "25",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−5 × −5 = <b>25</b>",
+   "num": 5
+  },
+  {
+   "set": "Squaring negative numbers",
+   "pos": 3,
+   "question": "Work out the value of $(-10)^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 100,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "100",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "−10 × −10 = <b>100</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 36,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "36",
+    ""
+   ]
+  ],
+  "workedAnswer": "$(-6)^2 = -6\\times-6$<br>Negative × negative is positive: <b>36</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$(-7)^2$ means ___",
+      "options": [
+       "−7 × −7",
+       "−7 × 2",
+       "−7 + −7"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−7 × −7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−7 × −7</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "A negative × a negative gives a ___ answer",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "positive",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>positive</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "2 × 2 = 4, and negative × negative is positive.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$(-2)^2$ = ___",
+      "options": [
+       "4",
+       "−4",
+       "−2"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4</b>",
+    "num": 3
+   },
+   {
+    "set": "Squaring negative numbers",
+    "pos": 1,
+    "question": "Work out the value of $(-3)^2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 4
+   },
+   {
+    "set": "Squaring negative numbers",
+    "pos": 2,
+    "question": "Work out the value of $(-8)^2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 64,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "64",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>64</b>",
+    "num": 5
+   },
+   {
+    "set": "Squaring negative numbers",
+    "pos": 3,
+    "question": "Work out the value of $(-9)^2$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 81,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "81",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>81</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Work out the value of $(-7)^2$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 49,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>49</b>"
+  }
+ }
+}

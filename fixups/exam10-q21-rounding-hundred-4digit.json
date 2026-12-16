@@ -1,0 +1,373 @@
+{
+ "title": "Rounding big numbers to the nearest hundred",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Rounding to the nearest hundred"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "To round to the nearest hundred, look at the tens digit.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "In 4372, the tens digit is ___",
+     "options": [
+      "7",
+      "3",
+      "2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "43<b>7</b>2",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "7 is 5 or more, so round up.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "4372 to the nearest hundred is ___",
+     "options": [
+      "4400",
+      "4300",
+      "4000"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4400",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4400</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "When you round 2950 up, 29 hundreds goes up to 30 hundreds.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "2950 to the nearest hundred is ___",
+     "options": [
+      "3000",
+      "2900",
+      "2000"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "3000",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "30 hundreds is <b>3000</b>",
+   "num": 3
+  },
+  {
+   "set": "Rounding to the nearest hundred",
+   "pos": 1,
+   "question": "Round 5618 to the nearest hundred.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 5600,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "5600",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit 1, round down: <b>5600</b>",
+   "num": 4
+  },
+  {
+   "set": "Rounding to the nearest hundred",
+   "pos": 2,
+   "question": "Round 6980 to the nearest hundred.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 7000,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "7000",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit 8, round up: 69 hundreds → 70 hundreds = <b>7000</b>",
+   "num": 5
+  },
+  {
+   "set": "Rounding to the nearest hundred",
+   "pos": 3,
+   "question": "Round 3962 to the nearest hundred.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4000,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4000",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Tens digit 6, round up: 39 hundreds → 40 hundreds = <b>4000</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 10000,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "10 000",
+    ""
+   ]
+  ],
+  "workedAnswer": "Tens digit is 8, so round up<br>99 hundreds goes up to 100 hundreds<br><b>10 000</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "To round to the nearest hundred, look at the tens digit.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "In 2581, the tens digit is ___",
+      "options": [
+       "8",
+       "5",
+       "1"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "8 is 5 or more, so round up.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "2581 to the nearest hundred is ___",
+      "options": [
+       "2600",
+       "2500",
+       "3000"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2600",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2600</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "When you round 4970 up, 49 hundreds goes up to 50 hundreds.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4970 to the nearest hundred is ___",
+      "options": [
+       "5000",
+       "4900",
+       "4000"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5000",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5000</b>",
+    "num": 3
+   },
+   {
+    "set": "Rounding to the nearest hundred",
+    "pos": 1,
+    "question": "Round 7214 to the nearest hundred.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 7200,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7200",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7200</b>",
+    "num": 4
+   },
+   {
+    "set": "Rounding to the nearest hundred",
+    "pos": 2,
+    "question": "Round 1960 to the nearest hundred.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 2000,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "2000",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>2000</b>",
+    "num": 5
+   },
+   {
+    "set": "Rounding to the nearest hundred",
+    "pos": 3,
+    "question": "Round 5975 to the nearest hundred.",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 6000,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6000",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6000</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Round 7962 to the nearest hundred.",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 8000,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>8000</b>"
+  }
+ }
+}
