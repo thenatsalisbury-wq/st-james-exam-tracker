@@ -1,0 +1,373 @@
+{
+ "title": "Using a formula with a square",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Using a formula"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$b^2$ means $b$ × ___",
+     "options": [
+      "$b$",
+      "2",
+      "5"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "b",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$b^2 = b\\times b$",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "If $b = 3$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$b^2$ = ___",
+     "options": [
+      "9",
+      "6",
+      "32"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 3 = <b>9</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$a = b^2 + 5$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$a$ = 9 + 5 = ___",
+     "options": [
+      "14",
+      "4",
+      "95"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "14",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>14</b>",
+   "num": 3
+  },
+  {
+   "set": "Using a formula",
+   "pos": 1,
+   "question": "$a = b^2 + 1$<br>Work out the value of $a$ when $b = 4$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$a$ =",
+     "unit": "",
+     "answer": 17,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "17",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4² = 16, 16 + 1 = <b>17</b>",
+   "num": 4
+  },
+  {
+   "set": "Using a formula",
+   "pos": 2,
+   "question": "$p = q^2 - 2$<br>Work out the value of $p$ when $q = 5$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$p$ =",
+     "unit": "",
+     "answer": 23,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "23",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5² = 25, 25 − 2 = <b>23</b>",
+   "num": 5
+  },
+  {
+   "set": "Using a formula",
+   "pos": 3,
+   "question": "$y = x^2 + 10$<br>Work out the value of $y$ when $x = 6$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$y$ =",
+     "unit": "",
+     "answer": 46,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "46",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6² = 36, 36 + 10 = <b>46</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$a$ =",
+    "unit": "",
+    "answer": 14,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$a = 14$",
+    ""
+   ]
+  ],
+  "workedAnswer": "$b^2 = 3\\times3 = 9$<br>$a = 9 + 5 = \\mathbf{14}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$c^2$ means $c$ × ___",
+      "options": [
+       "$c$",
+       "2",
+       "3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "c",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "$c\\times c$",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "If $c = 4$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$c^2$ = ___",
+      "options": [
+       "16",
+       "8",
+       "42"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "16",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>16</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "$d = c^2 + 3$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$d$ = 16 + 3 = ___",
+      "options": [
+       "19",
+       "13",
+       "163"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "19",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>19</b>",
+    "num": 3
+   },
+   {
+    "set": "Using a formula",
+    "pos": 1,
+    "question": "$a = b^2 + 2$<br>Work out the value of $a$ when $b = 3$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$a$ =",
+      "unit": "",
+      "answer": 11,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 4
+   },
+   {
+    "set": "Using a formula",
+    "pos": 2,
+    "question": "$p = q^2 - 5$<br>Work out the value of $p$ when $q = 4$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$p$ =",
+      "unit": "",
+      "answer": 11,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 5
+   },
+   {
+    "set": "Using a formula",
+    "pos": 3,
+    "question": "$y = x^2 + 20$<br>Work out the value of $y$ when $x = 5$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$y$ =",
+      "unit": "",
+      "answer": 45,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "45",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>45</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "$a = b^2 + 3$<br>Work out the value of $a$ when $b = 4$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$a$ =",
+     "unit": "",
+     "answer": 19,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "16 + 3 = <b>19</b>"
+  }
+ }
+}

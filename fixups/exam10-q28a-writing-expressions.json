@@ -1,0 +1,381 @@
+{
+ "title": "Writing expressions",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Writing expressions"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Twice 5 is ___",
+     "options": [
+      "10",
+      "7",
+      "25"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × 5 = <b>10</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Joseph is $x$ years old.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Twice Joseph's age is ___",
+     "options": [
+      "$2x$",
+      "$x + 2$",
+      "$x^2$"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "2x",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2 × $x$ = $\\mathbf{2x}$",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Joseph is $x$ years old.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "3 years older than Joseph is ___",
+     "options": [
+      "$x + 3$",
+      "$3x$",
+      "$x - 3$"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "x + 3",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "$\\mathbf{x+3}$",
+   "num": 3
+  },
+  {
+   "set": "Writing expressions",
+   "pos": 1,
+   "question": "Sam has $n$ sweets. Tom has 3 times as many sweets as Sam.<br>Write an expression for the number of sweets Tom has.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "3n",
+     "show": "3n",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$3n$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3n</b>",
+   "num": 4
+  },
+  {
+   "set": "Writing expressions",
+   "pos": 2,
+   "question": "Joe is $x$ years old. Ella is 5 years older than Joe.<br>Write an expression for Ella's age.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "x+5",
+     "show": "x+5",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x+5$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>x + 5</b>",
+   "num": 5
+  },
+  {
+   "set": "Writing expressions",
+   "pos": 3,
+   "question": "A box holds $y$ pens. Write an expression for the number of pens in 4 boxes.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "4y",
+     "show": "4y",
+     "form": "simplified"
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$4y$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>4y</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "alg",
+    "label": "Answer:",
+    "unit": "",
+    "answer": "2x",
+    "show": "2x",
+    "form": "simplified"
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "$2x$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Twice $x$ is $2\\times x = \\mathbf{2x}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Three times 4 is ___",
+      "options": [
+       "12",
+       "7",
+       "64"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Mia is $x$ years old.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Three times Mia's age is ___",
+      "options": [
+       "$3x$",
+       "$x + 3$",
+       "$x^3$"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "3x",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>3x</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Mia is $x$ years old.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "2 years younger than Mia is ___",
+      "options": [
+       "$x - 2$",
+       "$2x$",
+       "$x + 2$"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "x − 2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>x − 2</b>",
+    "num": 3
+   },
+   {
+    "set": "Writing expressions",
+    "pos": 1,
+    "question": "Kim has $n$ stickers. Raj has 4 times as many.<br>Write an expression for the number of stickers Raj has.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "4n",
+      "show": "4n",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$4n$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>4n</b>",
+    "num": 4
+   },
+   {
+    "set": "Writing expressions",
+    "pos": 2,
+    "question": "Lily is $x$ years old. Her brother is 3 years older.<br>Write an expression for her brother's age.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "x+3",
+      "show": "x+3",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x+3$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>x + 3</b>",
+    "num": 5
+   },
+   {
+    "set": "Writing expressions",
+    "pos": 3,
+    "question": "A bag holds $y$ apples. Write an expression for the number of apples in 6 bags.",
+    "parts": [
+     {
+      "type": "alg",
+      "label": "Answer:",
+      "unit": "",
+      "answer": "6y",
+      "show": "6y",
+      "form": "simplified"
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$6y$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6y</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Joseph is $x$ years old. Mia is three times as old as Joseph.<br>Write an expression in terms of $x$ for Mia's age.",
+   "parts": [
+    {
+     "type": "alg",
+     "label": "Answer:",
+     "unit": "",
+     "answer": "3x",
+     "show": "3x",
+     "form": "simplified"
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>3x</b>"
+  }
+ }
+}

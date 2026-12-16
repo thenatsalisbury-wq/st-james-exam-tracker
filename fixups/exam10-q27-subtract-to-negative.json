@@ -1,0 +1,371 @@
+{
+ "title": "Missing numbers with negatives",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Subtracting a negative"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Use the number line.<svg viewBox=\"0 0 400 82\" width=\"400\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"21\"><line x1=\"6\" y1=\"50\" x2=\"394\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"16.0\" y1=\"44\" x2=\"16.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"16.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"46.7\" y1=\"44\" x2=\"46.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"46.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"77.3\" y1=\"44\" x2=\"77.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"77.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"108.0\" y1=\"44\" x2=\"108.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"108.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"138.7\" y1=\"44\" x2=\"138.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"138.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"169.3\" y1=\"44\" x2=\"169.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"169.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"200.0\" y1=\"44\" x2=\"200.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"200.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"230.7\" y1=\"44\" x2=\"230.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"230.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"261.3\" y1=\"44\" x2=\"261.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"261.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"292.0\" y1=\"44\" x2=\"292.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"292.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"322.7\" y1=\"44\" x2=\"322.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"322.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"353.3\" y1=\"44\" x2=\"353.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"353.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"384.0\" y1=\"44\" x2=\"384.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"384.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"353.3\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M353.3 42 Q261.3 6 169.3 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M169.3 42 l6 -9 l-11 1 z\" fill=\"#e65100\"/><text x=\"261.3\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">−6</text></svg>",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5 − 6 = ___",
+     "options": [
+      "−1",
+      "1",
+      "11"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−1",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Go down 6 from 5: <b>−1</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Subtracting a positive number makes the answer smaller.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To get an answer bigger than 5, you subtract a ___ number",
+     "options": [
+      "negative",
+      "positive"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "negative",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "Subtracting a <b>negative</b> is the same as adding",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "5 − (−4) is the same as 5 + 4",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5 − (−4) = ___",
+     "options": [
+      "9",
+      "1",
+      "−9"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5 + 4 = <b>9</b>",
+   "num": 3
+  },
+  {
+   "set": "Subtracting a negative",
+   "pos": 1,
+   "question": "Fill in the missing number: &nbsp; 3 − ☐ = 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": -2,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−2",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 − (−2) = 3 + 2 = 5, so <b>−2</b>",
+   "num": 4
+  },
+  {
+   "set": "Subtracting a negative",
+   "pos": 2,
+   "question": "Fill in the missing number: &nbsp; 4 − ☐ = 10",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": -6,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "−6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 − (−6) = 10, so <b>−6</b>",
+   "num": 5
+  },
+  {
+   "set": "Subtracting a negative",
+   "pos": 3,
+   "question": "Fill in the missing number: &nbsp; 7 − ☐ = −1",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": 8,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7 − 8 = −1, so <b>8</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Missing number:",
+    "unit": "",
+    "answer": -4,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "−4",
+    ""
+   ]
+  ],
+  "workedAnswer": "9 is bigger than 5, so you must subtract a negative<br>5 − (−4) = 5 + 4 = 9<br><b>−4</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Use the number line.<svg viewBox=\"0 0 400 82\" width=\"400\" style=\"max-width:100%;display:block;margin:8px auto\" font-family=\"Arial\" font-size=\"21\"><line x1=\"6\" y1=\"50\" x2=\"394\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"16.0\" y1=\"44\" x2=\"16.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"16.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−6</text><line x1=\"46.7\" y1=\"44\" x2=\"46.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"46.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−5</text><line x1=\"77.3\" y1=\"44\" x2=\"77.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"77.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−4</text><line x1=\"108.0\" y1=\"44\" x2=\"108.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"108.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−3</text><line x1=\"138.7\" y1=\"44\" x2=\"138.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"138.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−2</text><line x1=\"169.3\" y1=\"44\" x2=\"169.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"169.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">−1</text><line x1=\"200.0\" y1=\"44\" x2=\"200.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"2.5\"/><text x=\"200.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"bold\">0</text><line x1=\"230.7\" y1=\"44\" x2=\"230.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"230.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">1</text><line x1=\"261.3\" y1=\"44\" x2=\"261.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"261.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">2</text><line x1=\"292.0\" y1=\"44\" x2=\"292.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"292.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">3</text><line x1=\"322.7\" y1=\"44\" x2=\"322.7\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"322.7\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">4</text><line x1=\"353.3\" y1=\"44\" x2=\"353.3\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"353.3\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">5</text><line x1=\"384.0\" y1=\"44\" x2=\"384.0\" y2=\"56\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"384.0\" y=\"76\" text-anchor=\"middle\" fill=\"#333\">6</text><circle cx=\"322.7\" cy=\"50\" r=\"7\" fill=\"#1e88e5\"/><path d=\"M322.7 42 Q230.7 6 138.7 42\" fill=\"none\" stroke=\"#e65100\" stroke-width=\"2.5\"/><path d=\"M138.7 42 l6 -9 l-11 1 z\" fill=\"#e65100\"/><text x=\"230.7\" y=\"16\" text-anchor=\"middle\" fill=\"#e65100\" font-weight=\"bold\">−6</text></svg>",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4 − 6 = ___",
+      "options": [
+       "−2",
+       "2",
+       "10"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−2",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−2</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Subtracting a positive number makes the answer smaller.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To get an answer bigger than 4, you subtract a ___ number",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "negative",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>negative</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "6 − (−3) is the same as 6 + 3",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 − (−3) = ___",
+      "options": [
+       "9",
+       "3",
+       "−9"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 3
+   },
+   {
+    "set": "Subtracting a negative",
+    "pos": 1,
+    "question": "Fill in the missing number: &nbsp; 2 − ☐ = 6",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": -4,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−4",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−4</b>",
+    "num": 4
+   },
+   {
+    "set": "Subtracting a negative",
+    "pos": 2,
+    "question": "Fill in the missing number: &nbsp; 5 − ☐ = 8",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": -3,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "−3",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>−3</b>",
+    "num": 5
+   },
+   {
+    "set": "Subtracting a negative",
+    "pos": 3,
+    "question": "Fill in the missing number: &nbsp; 3 − ☐ = −2",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Missing number:",
+      "unit": "",
+      "answer": 5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Fill in the missing number: &nbsp; 6 − ☐ = 9",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Missing number:",
+     "unit": "",
+     "answer": -3,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "6 − (−3) = 9: <b>−3</b>"
+  }
+ }
+}

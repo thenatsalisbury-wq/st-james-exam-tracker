@@ -1,0 +1,377 @@
+{
+ "title": "Dividing with a remainder",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Rounding up after dividing"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Use your 4 times table.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "4 × 7 = ___",
+     "options": [
+      "28",
+      "11",
+      "32"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "28",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>28</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "7 packs gives 28 yoghurts. Marco wants 30.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Is 7 packs enough? ___",
+     "options": [
+      "No, he needs another pack",
+      "Yes, 7 is enough"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "No",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "28 is less than 30, so 7 packs is <b>not enough</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "30 ÷ 4 = 7 remainder 2. The 2 leftover yoghurts still need a pack.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "Marco needs ___ packs",
+     "options": [
+      "8",
+      "7",
+      "2"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "8",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "7 full packs plus 1 more: <b>8</b>",
+   "num": 3
+  },
+  {
+   "set": "Rounding up after dividing",
+   "pos": 1,
+   "question": "22 people need a lift. Each car takes 4 people. How many cars are needed?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 6,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "22 ÷ 4 = 5 remainder 2<br>The 2 people still need a car: <b>6</b>",
+   "num": 4
+  },
+  {
+   "set": "Rounding up after dividing",
+   "pos": 2,
+   "question": "Eggs go in boxes of 6. How many boxes are needed for 50 eggs?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "50 ÷ 6 = 8 remainder 2<br><b>9</b> boxes",
+   "num": 5
+  },
+  {
+   "set": "Rounding up after dividing",
+   "pos": 3,
+   "question": "Cakes go in boxes of 5. How many boxes are needed for 17 cakes?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "4",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "17 ÷ 5 = 3 remainder 2<br><b>4</b> boxes",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "packs",
+    "answer": 8,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "Division method shown resulting in 7.5 or 7 remainder 2",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "8",
+    ""
+   ]
+  ],
+  "workedAnswer": "30 ÷ 4 = 7 remainder 2<br>7 packs is only 28 yoghurts, so he needs one more pack<br><b>8 packs</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Use your 6 times table.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 × 7 = ___",
+      "options": [
+       "42",
+       "13",
+       "48"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "42",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>42</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "7 packs gives 42 pencils. Amy wants 45.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Is 7 packs enough? ___",
+      "options": [
+       "No, she needs another pack",
+       "Yes, 7 is enough"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "No",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>No</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "45 ÷ 6 = 7 remainder 3. The 3 leftover pencils still need a pack.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "Amy needs ___ packs",
+      "options": [
+       "8",
+       "7",
+       "3"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "8",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 3
+   },
+   {
+    "set": "Rounding up after dividing",
+    "pos": 1,
+    "question": "26 people need a lift. Each car takes 4 people. How many cars are needed?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 4
+   },
+   {
+    "set": "Rounding up after dividing",
+    "pos": 2,
+    "question": "Eggs go in boxes of 6. How many boxes are needed for 40 eggs?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 7,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "7",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>7</b>",
+    "num": 5
+   },
+   {
+    "set": "Rounding up after dividing",
+    "pos": 3,
+    "question": "Cakes go in boxes of 3. How many boxes are needed for 13 cakes?",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "5",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Amy wants to buy 45 pencils. Pencils are sold in packs of 6<br>How many packs does she need to buy?",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "packs",
+     "answer": 8,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "45 ÷ 6 = 7 remainder 3, so <b>8 packs</b>"
+  }
+ }
+}

@@ -169,6 +169,12 @@ import y7q21 from '../fixups/exam10-q21-rounding-hundred-4digit.json';
 import y7q22a from '../fixups/exam10-q22a-powers.json';
 import y7q22b from '../fixups/exam10-q22b-square-roots.json';
 import y7q22c from '../fixups/exam10-q22c-squaring-negatives.json';
+import y7q23 from '../fixups/exam10-q23-remainders-round-up.json';
+import y7q24 from '../fixups/exam10-q24-formula-with-square.json';
+import y7q25 from '../fixups/exam10-q25-order-of-operations.json';
+import y7q26 from '../fixups/exam10-q26-two-step-equations.json';
+import y7q27 from '../fixups/exam10-q27-subtract-to-negative.json';
+import y7q28a from '../fixups/exam10-q28a-writing-expressions.json';
 import y10h3exam from '../fixups/exam9-y10-3h-exam-questions.json';
 import y9f3exam from '../fixups/exam8-y9-3f-exam-questions.json';
 
@@ -311,7 +317,13 @@ export const UPGRADES = [
   { exam_id: 10, q: '21', content: y7q21 },
   { exam_id: 10, q: '22a', content: y7q22a },
   { exam_id: 10, q: '22b', content: y7q22b },
-  { exam_id: 10, q: '22c', content: y7q22c },                              // quick upgrade (2 sets)
+  { exam_id: 10, q: '22c', content: y7q22c },
+  { exam_id: 10, q: '23', content: y7q23 },
+  { exam_id: 10, q: '24', content: y7q24 },
+  { exam_id: 10, q: '25', content: y7q25 },
+  { exam_id: 10, q: '26', content: y7q26 },
+  { exam_id: 10, q: '27', content: y7q27 },
+  { exam_id: 10, q: '28a', content: y7q28a },                              // quick upgrade (2 sets)
   { exam_id: 6, q: '21', content: h3q21 },                              // quick upgrade (2 sets)
   // batch 3
   { exam_id: 6, q: '11', content: h3q11 },                              // percentage change, full

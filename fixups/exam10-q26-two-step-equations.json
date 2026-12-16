@@ -1,0 +1,377 @@
+{
+ "title": "Solving two-step equations",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Two-step equations"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "Solve $4x - 5 = 39$. First undo the − 5.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "To undo − 5, ___ 5",
+     "options": [
+      "add",
+      "subtract"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "add",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>add</b> 5 to both sides",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "$4x - 5 = 39$",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$4x$ = ___",
+     "options": [
+      "44",
+      "34",
+      "195"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "44",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "39 + 5 = <b>44</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "$4x$ means 4 × $x$. To undo × 4, divide by 4.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "$4x = 44$, so $x$ = ___",
+     "options": [
+      "11",
+      "40",
+      "176"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "11",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "44 ÷ 4 = <b>11</b>",
+   "num": 3
+  },
+  {
+   "set": "Two-step equations",
+   "pos": 1,
+   "question": "Solve $2x + 3 = 11$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 4,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=4$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "2x = 8, x = <b>4</b>",
+   "num": 4
+  },
+  {
+   "set": "Two-step equations",
+   "pos": 2,
+   "question": "Solve $3x - 2 = 13$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 5,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=5$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3x = 15, x = <b>5</b>",
+   "num": 5
+  },
+  {
+   "set": "Two-step equations",
+   "pos": 3,
+   "question": "Solve $5x + 4 = 49$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 9,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "$x=9$",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "5x = 45, x = <b>9</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "$x$ =",
+    "unit": "",
+    "answer": 11,
+    "tol": 0
+   }
+  ],
+  "marks": 2,
+  "ms": [
+   [
+    "M",
+    "M1",
+    "$4x = 44$ or $4x = 39 + 5$ seen",
+    ""
+   ],
+   [
+    "A",
+    "A1",
+    "$x = 11$",
+    ""
+   ]
+  ],
+  "workedAnswer": "Add 5: $4x = 44$<br>Divide by 4: $x = \\mathbf{11}$"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "Solve $6x - 5 = 31$. First undo the − 5.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "To undo − 5, ___ 5",
+      "options": [
+       "add",
+       "subtract"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "add",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>add</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "$6x - 5 = 31$",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$6x$ = ___",
+      "options": [
+       "36",
+       "26",
+       "155"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "36",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>36</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "To undo × 6, divide by 6.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "$6x = 36$, so $x$ = ___",
+      "options": [
+       "6",
+       "30",
+       "216"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 3
+   },
+   {
+    "set": "Two-step equations",
+    "pos": 1,
+    "question": "Solve $2x + 5 = 17$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 6,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=6$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 4
+   },
+   {
+    "set": "Two-step equations",
+    "pos": 2,
+    "question": "Solve $3x - 4 = 11$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 5,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=5$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>5</b>",
+    "num": 5
+   },
+   {
+    "set": "Two-step equations",
+    "pos": 3,
+    "question": "Solve $4x + 3 = 35$",
+    "parts": [
+     {
+      "type": "num",
+      "label": "$x$ =",
+      "unit": "",
+      "answer": 8,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "$x=8$",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>8</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Solve $6x - 5 = 31$",
+   "parts": [
+    {
+     "type": "num",
+     "label": "$x$ =",
+     "unit": "",
+     "answer": 6,
+     "tol": 0
+    }
+   ],
+   "marks": 2,
+   "workedAnswer": "6x = 36, x = <b>6</b>"
+  }
+ }
+}

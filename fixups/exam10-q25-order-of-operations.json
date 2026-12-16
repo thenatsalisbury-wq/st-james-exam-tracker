@@ -1,0 +1,373 @@
+{
+ "title": "Order of operations",
+ "format": "sets3",
+ "sets": [
+  "Fill the gap",
+  "Order of operations"
+ ],
+ "qs": [
+  {
+   "set": "Fill the gap",
+   "pos": 1,
+   "question": "In 16 − 5 × 2 + 3, do the × first.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "5 × 2 = ___",
+     "options": [
+      "10",
+      "7",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>10</b>",
+   "num": 1
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 2,
+   "question": "Now it is 16 − 10 + 3. Work from left to right.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "16 − 10 = ___",
+     "options": [
+      "6",
+      "26",
+      "3"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "6",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>6</b>",
+   "num": 2
+  },
+  {
+   "set": "Fill the gap",
+   "pos": 3,
+   "question": "Fill the gap.",
+   "parts": [
+    {
+     "type": "choice",
+     "gap": true,
+     "label": "6 + 3 = ___",
+     "options": [
+      "9",
+      "3",
+      "18"
+     ],
+     "answer": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "9",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>9</b>",
+   "num": 3
+  },
+  {
+   "set": "Order of operations",
+   "pos": 1,
+   "question": "Calculate 20 − 3 × 4 + 2",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 10,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "10",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "3 × 4 = 12<br>20 − 12 + 2 = <b>10</b>",
+   "num": 4
+  },
+  {
+   "set": "Order of operations",
+   "pos": 2,
+   "question": "Calculate 12 + 6 × 2 − 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 19,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "19",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "6 × 2 = 12<br>12 + 12 − 5 = <b>19</b>",
+   "num": 5
+  },
+  {
+   "set": "Order of operations",
+   "pos": 3,
+   "question": "Calculate 30 − 4 × 5 + 6",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 16,
+     "tol": 0
+    }
+   ],
+   "ms": [
+    [
+     "B",
+     "B1",
+     "16",
+     ""
+    ]
+   ],
+   "marks": 1,
+   "workedAnswer": "4 × 5 = 20<br>30 − 20 + 6 = <b>16</b>",
+   "num": 6
+  }
+ ],
+ "exam": {
+  "parts": [
+   {
+    "type": "num",
+    "label": "Answer:",
+    "unit": "",
+    "answer": 9,
+    "tol": 0
+   }
+  ],
+  "marks": 1,
+  "ms": [
+   [
+    "B",
+    "B1",
+    "9",
+    ""
+   ]
+  ],
+  "workedAnswer": "× first: 5 × 2 = 10<br>16 − 10 + 3 = 6 + 3 = <b>9</b>"
+ },
+ "shadow": {
+  "qs": [
+   {
+    "set": "Fill the gap",
+    "pos": 1,
+    "question": "In 18 − 4 × 3 + 5, do the × first.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "4 × 3 = ___",
+      "options": [
+       "12",
+       "7",
+       "1"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "12",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>12</b>",
+    "num": 1
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 2,
+    "question": "Now it is 18 − 12 + 5. Work from left to right.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "18 − 12 = ___",
+      "options": [
+       "6",
+       "30",
+       "1"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "6",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>6</b>",
+    "num": 2
+   },
+   {
+    "set": "Fill the gap",
+    "pos": 3,
+    "question": "Fill the gap.",
+    "parts": [
+     {
+      "type": "choice",
+      "gap": true,
+      "label": "6 + 5 = ___",
+      "options": [
+       "11",
+       "1",
+       "30"
+      ],
+      "answer": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "11",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>11</b>",
+    "num": 3
+   },
+   {
+    "set": "Order of operations",
+    "pos": 1,
+    "question": "Calculate 15 − 2 × 5 + 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 4
+   },
+   {
+    "set": "Order of operations",
+    "pos": 2,
+    "question": "Calculate 10 + 3 × 3 − 4",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 15,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "15",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>15</b>",
+    "num": 5
+   },
+   {
+    "set": "Order of operations",
+    "pos": 3,
+    "question": "Calculate 25 − 6 × 3 + 2",
+    "parts": [
+     {
+      "type": "num",
+      "label": "Answer:",
+      "unit": "",
+      "answer": 9,
+      "tol": 0
+     }
+    ],
+    "ms": [
+     [
+      "B",
+      "B1",
+      "9",
+      ""
+     ]
+    ],
+    "marks": 1,
+    "workedAnswer": "<b>9</b>",
+    "num": 6
+   }
+  ],
+  "exam": {
+   "question": "Calculate 18 − 4 × 3 + 5",
+   "parts": [
+    {
+     "type": "num",
+     "label": "Answer:",
+     "unit": "",
+     "answer": 11,
+     "tol": 0
+    }
+   ],
+   "marks": 1,
+   "workedAnswer": "<b>11</b>"
+  }
+ }
+}
